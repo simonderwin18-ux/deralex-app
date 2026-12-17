@@ -1,0 +1,13 @@
+export default {
+  async fetch(req, env) {
+    if (req.method !== 'POST') return new Response('Method not allowed', {status:405});
+    const {phone, code} = await req.json();
+    if (!phone || !code) return new Response('Missing fields', {status:400});
+    const r = await fetch('https://api.textbee.dev/api/v1/gateway/send-sms', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json','x-api-key':env.TEXTBEE_API_KEY},
+      body: JSON.stringify({recipients:[phone], message:`DERALEX: Kod ou se ${code}`})
+    });
+    return new Response(r.ok ? 'OK' : 'Error', {status: r.ok ? 200 : 500});
+  }
+};
