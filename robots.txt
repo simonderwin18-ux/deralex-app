@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://simonderwin18-ux.github.io/deralex-app/sitemap.xml
