@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>DERALEX</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:#f4f5f7;color:#111;padding-bottom:75px}
+.header{background:#0b1d33;color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:2px solid #d4a359}
+.logo{font-size:19px;font-weight:800;letter-spacing:1px}
+.logo span{color:#d4a359}
+.header-icons{display:flex;gap:14px;font-size:19px;align-items:center}
+.badge{background:#ff3b30;color:#fff;font-size:10px;font-weight:bold;padding:1px 5px;border-radius:10px;position:relative;top:-8px;left:-6px}
+.container{padding:12px;max-width:520px;margin:auto}
+.search-box{background:#fff;border:1px solid #ddd;border-radius:24px;padding:9px 14px;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.search-box input{border:none;outline:none;width:100%;font-size:14px}
+.banner{background:linear-gradient(135deg,#0b1d33,#5c431c,#d4a359);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px;position:relative}
+.banner .tag{background:#ff3b30;color:#fff;display:inline-block;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:bold;margin-bottom:6px}
+.banner h2{font-size:20px;line-height:1.2;margin-bottom:4px}
+.banner h2 span{color:#f3d08a}
+.banner p{font-size:12px;opacity:.95;margin-bottom:10px}
+.banner button{background:#d4a359;color:#0b1d33;border:none;padding:8px 14px;border-radius:8px;font-weight:bold;font-size:12px}
+.sec-title{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px}
+.sec-title h3{font-size:16px}
+.sec-title a{color:#b8862d;font-size:12px;font-weight:600}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:12px;text-align:center}
+.cat{background:#fff;border-radius:10px;padding:7px 3px;font-size:10px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.cat .ico{font-size:19px;display:block;margin-bottom:2px}
+.flash{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.flash-card{min-width:135px;background:#fff;border-radius:12px;padding:8px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.flash-card img{width:100%;height:100px;object-fit:cover;border-radius:8px}
+.flash-price{color:#ff3b30;font-weight:800;font-size:13px}
+.old-price{text-decoration:line-through;color:#999;font-size:11px;margin-left:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.06);position:relative;display:flex;flex-direction:column}
+.card img{width:100%;height:140px;object-fit:cover}
+.card-body{padding:8px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.card-title{font-size:13px;font-weight:700;color:#222;margin-bottom:2px}
+.card-price{font-size:14px;font-weight:800;color:#ff3b30}
+.card-meta{font-size:11px;color:#666;margin-top:3px}
+.sold{font-size:10px;color:#888;margin-top:2px}
+.add-btn{position:absolute;bottom:8px;right:8px;background:#d4a359;color:#0b1d33;border:none;width:28px;height:28px;border-radius:50%;font-size:18px;font-weight:bold}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0b1d33;display:flex;justify-content:space-around;padding:7px 0;border-top:2px solid #d4a359;z-index:100}
+.nav-item{color:#cbd5e1;font-size:10px;text-align:center;background:none;border:none}
+.nav-item.active{color:#d4a359;font-weight:bold}
+.nav-item .ico{font-size:18px;display:block}
+.btn-primary{background:#0b1d33;color:#fff;border:none;padding:12px;border-radius:10px;width:100%;font-weight:bold;font-size:14px}
+.btn-gold{background:#d4a359;color:#0b1d33;border:none;padding:12px;border-radius:10px;width:100%;font-weight:bold;font-size:14px}
+.btn-red{background:#ff3b30;color:#fff;border:none;padding:10px;border-radius:10px;width:100%;font-weight:bold;font-size:13px}
+.box{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 2px 5px rgba(0,0,0,.05)}
+.input{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;margin-bottom:8px;font-size:14px;background:#fff}
+.pill{display:inline-block;padding:3px 9px;border-radius:10px;font-size:11px;font-weight:bold;background:#fef3c7;color:#92400e}
+.pill-green{background:#dcfce7;color:#166534}
+.pill-red{background:#fee2e2;color:#991b1b}
+.hidden{display:none!important}
+.empty-box{text-align:center;padding:28px 14px;color:#666;background:#fff;border-radius:12px;border:1px dashed #ccc;margin-bottom:12px}
+.chat-box{height:200px;overflow-y:auto;background:#fff;padding:10px;border-radius:12px;margin-bottom:8px;display:flex;flex-direction:column;gap:6px;border:1px solid #eee}
+.msg{max-width:82%;padding:7px 10px;border-radius:10px;font-size:13px}
+.msg.admin{background:#e2e8f0;align-self:flex-start}
+.msg.me{background:#d4a359;color:#0b1d33;align-self:flex-end}
+.auth-wrap{max-width:450px;margin:20px auto;padding:16px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:14px}
+.auth-tabs button{flex:1;padding:10px;border:none;border-radius:8px;font-weight:bold;background:#e2e8f0}
+.auth-tabs button.active{background:#0b1d33;color:#fff}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#0b1d33;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:999;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.size-btn{display:inline-block;padding:6px 12px;border:1px solid #ccc;border-radius:8px;margin:3px;font-size:13px;background:#fff}
+.size-btn.sel{background:#0b1d33;color:#fff;border-color:#0b1d33}
+.timeline{display:flex;flex-direction:column;gap:4px;font-size:12px;margin-top:6px;padding-left:10px;border-left:2px solid #d4a359}
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast hidden"></div>
+
+<!-- ===== EKRAN KONEKSYON / ENSKRIPSYON ===== -->
+<div id="authScreen">
+  <div class="header">
+    <div class="logo">👑 DERA<span>LEX</span> ✦</div>
+  </div>
+  <div class="auth-wrap">
+    <div class="box">
+      <h2 style="margin-bottom:6px">Byenvini nan DERALEX</h2>
+      <p style="font-size:13px;color:#666;margin-bottom:12px">Kreye kont ou oswa konekte pou kòmanse achte bon pri yo.</p>
+      <div class="auth-tabs">
+        <button id="tabBtnLogin" class="active" onclick="switchAuth('login')">Konekte</button>
+        <button id="tabBtnReg" onclick="switchAuth('reg')">Kreye Kont</button>
+      </div>
+      <div id="loginForm">
+        <input class="input" id="liPhone" placeholder="Telefòn (+509...) oswa Imèl">
+        <input class="input" id="liPass" type="password" placeholder="Modpas ou">
+        <button class="btn-gold" onclick="doLogin()">KONEKTE</button>
+      </div>
+      <div id="regForm" class="hidden">
+        <input class="input" id="rgName" placeholder="Non ou konplè">
+        <input class="input" id="rgPhone" placeholder="Telefòn (+509...)">
+        <input class="input" id="rgEmail" placeholder="Imèl (opsyonèl)">
+        <select class="input" id="rgZone">
+          <option value="Pòtoprens">Zòn: Pòtoprens</option>
+          <option value="Delmas">Zòn: Delmas</option>
+          <option value="Petyonvil">Zòn: Petyonvil</option>
+          <option value="Lòt zòn">Lòt zòn</option>
+        </select>
+        <input class="input" id="rgAddr" placeholder="Adrès ou">
+        <input class="input" id="rgPass" type="password" placeholder="Modpas (omwen 4 karaktè)">
+        <button class="btn-gold" onclick="doRegister()">KREYE KONT MWEN</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APLIKASYON PRENSIPAL LA ===== -->
+<div id="appScreen" class="hidden">
+  <div class="header">
+    <div class="logo">👑 DERA<span>LEX</span> ✦</div>
+    <div class="header-icons">
+      <span onclick="showTab('accueil')">🤍</span>
+      <span onclick="showTab('cart')">🛍️<span id="cartBadge" class="badge">0</span></span>
+      <span onclick="showTab('account')">👤</span>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- AKÈY (AP KÒMANSE VID) -->
+    <div id="tab-accueil">
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="searchInput" placeholder="Chèche rad, soulye, sak, bote..." oninput="renderProducts()">
+      </div>
+
+      <div class="banner">
+        <div class="tag">⚡ VANT FLASH • AYITI</div>
+        <h2>BYENVINI NAN <span>DERALEX</span></h2>
+        <p>Tout sa ou bezwen, yon sèl kote. Peman MonCash/NatCash + Livrezon rapid!</p>
+        <button onclick="showTab('kategori')">DEKOUVRI KOLEKSYON NOU YO →</button>
+      </div>
+
+      <div class="sec-title"><h3>Kategori yo</h3><a onclick="showTab('kategori')">Gade tout →</a></div>
+      <div class="cats">
+        <div class="cat" onclick="filterCat('Rad')"><span class="ico">👕</span>Rad</div>
+        <div class="cat" onclick="filterCat('Sak')"><span class="ico">👜</span>Sak</div>
+        <div class="cat" onclick="filterCat('Soulye')"><span class="ico">👟</span>Soulye</div>
+        <div class="cat" onclick="filterCat('Bote')"><span class="ico">💄</span>Bote</div>
+        <div class="cat" onclick="filterCat('Telefòn')"><span class="ico">📱</span>Telefòn</div>
+        <div class="cat" onclick="filterCat('Elektwonik')"><span class="ico">🎧</span>Elektwonik</div>
+      </div>
+
+      <div class="sec-title"><h3>🔥 Flash Sale</h3></div>
+      <div class="flash" id="flashSale"></div>
+
+      <div class="sec-title"><h3>Pwodwi Reyèl yo</h3></div>
+      <div class="grid" id="productGrid"></div>
+    </div>
+
+    <!-- KATEGORI / FILTÈ -->
+    <div id="tab-kategori" class="hidden">
+      <h2 style="margin-bottom:8px">Kategori & Filtè</h2>
+      <div class="box">
+        <div style="display:flex;gap:6px;margin-bottom:8px">
+          <input class="input" id="fMin" type="number" placeholder="Pri min HTG" style="margin:0">
+          <input class="input" id="fMax" type="number" placeholder="Pri max HTG" style="margin:0">
+        </div>
+        <button class="btn-primary" onclick="renderCatProducts()">APLIKE FILTÈ</button>
+      </div>
+      <div class="cats" style="grid-template-columns:repeat(3,1fr);gap:8px">
+        <div class="cat" onclick="filterCat('Rad')" style="padding:12px"><span class="ico">👕</span>Rad</div>
+        <div class="cat" onclick="filterCat('Sak')" style="padding:12px"><span class="ico">👜</span>Sak</div>
+        <div class="cat" onclick="filterCat('Soulye')" style="padding:12px"><span class="ico">👟</span>Soulye</div>
+        <div class="cat" onclick="filterCat('Bote')" style="padding:12px"><span class="ico">💄</span>Bote</div>
+        <div class="cat" onclick="filterCat('Telefòn')" style="padding:12px"><span class="ico">📱</span>Telefòn</div>
+        <div class="cat" onclick="filterCat('Elektwonik')" style="padding:12px"><span class="ico">🎧</span>Elektwonik</div>
+      </div>
+      <div id="catFilterInfo" style="margin:8px 0;font-weight:bold;color:#0b1d33"></div>
+      <div class="grid" id="catProductGrid"></div>
+    </div>
+
+    <!-- DETAY PWODWI -->
+    <div id="tab-detail" class="hidden">
+      <button onclick="showTab('accueil')" style="margin-bottom:8px;border:none;background:none;font-size:14px">← Retounen</button>
+      <div id="detailContent"></div>
+    </div>
+
+    <!-- PANYE -->
+    <div id="tab-cart" class="hidden">
+      <h2 style="margin-bottom:10px">🛍️ Panye Mwen</h2>
+      <div id="cartItems"></div>
+      <div id="cartSummary" class="box hidden">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+          <span>Sous-total:</span><strong id="cartSubtotal">0 HTG</strong>
+        </div>
+        <div style="font-size:12px;color:#666;margin-bottom:10px">
+          Frè livrezon an ap kalkile selon zòn ou.
+        </div>
+        <button class="btn-gold" onclick="showTab('checkout')">KONTINYE POU KÒMANDE →</button>
+      </div>
+    </div>
+
+    <!-- CHECKOUT -->
+    <div id="tab-checkout" class="hidden">
+      <button onclick="showTab('cart')" style="margin-bottom:8px;border:none;background:none;font-size:14px">← Panye</button>
+      <h2 style="margin-bottom:10px">📦 Kòmand & Peman</h2>
+      <div class="box">
+        <input class="input" id="coName" placeholder="Non ou konplè">
+        <input class="input" id="coPhone" placeholder="Telefòn (+509...)">
+        <select class="input" id="coZone" onchange="updateCheckoutTotal()">
+          <option value="Pòtoprens">Pòtoprens</option>
+          <option value="Delmas">Delmas</option>
+          <option value="Petyonvil">Petyonvil</option>
+          <option value="Lòt zòn">Lòt zòn</option>
+        </select>
+        <input class="input" id="coAddress" placeholder="Adrès egzak ou">
+        <div style="font-size:13px;margin-top:6px">
+          Sous-total: <b id="coSub">0 HTG</b> | Livrezon: <b id="coDel">0 HTG</b><br>
+          <span style="font-size:15px">Total: <b id="coTotal" style="color:#ff3b30">0 HTG</b></span>
+        </div>
+      </div>
+      <div class="box">
+        <strong>Peman Manyèl (MonCash / NatCash)</strong>
+        <p style="font-size:13px;color:#444;margin:6px 0">
+          1. Voye total la sou nimewo: <b>+509 4155 2386</b><br>
+          2. Ekri nimewo tranzaksyon an.<br>
+          3. Chwazi foto prèv peman an.
+        </p>
+        <input class="input" id="coTxn" placeholder="Nimewo Tranzaksyon (egz: MC-123456)">
+        <input class="input" type="file" id="coProof" accept="image/*" onchange="handleProofUpload(event)">
+        <div id="proofPreview" style="margin-bottom:8px"></div>
+        <p style="font-size:11px;color:#991b1b;margin-bottom:8px">
+          ⏱️ Kòmand ou ap anile otomatikman si peman an pa verifye nan 24 èdtan.
+        </p>
+        <button class="btn-gold" onclick="submitOrder()">VOYE KÒMAND LAN</button>
+      </div>
+    </div>
+
+    <!-- KONT & SWIV -->
+    <div id="tab-account" class="hidden">
+      <h2 style="margin-bottom:10px">👤 Kont & Swivi Kòmand</h2>
+      <div class="box" id="userBox"></div>
+      <div class="sec-title"><h3>Kòmand Mwen yo</h3></div>
+      <div id="ordersList"></div>
+      <div class="sec-title" style="margin-top:14px"><h3>💬 Chat ak Admin</h3></div>
+      <div id="chatBox" class="chat-box"></div>
+      <div style="display:flex;gap:6px">
+        <input class="input" id="chatInput" placeholder="Ekri mesaj..." style="margin:0">
+        <button class="btn-gold" style="width:75px" onclick="sendMsg()">➤</button>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px">
+        <button class="btn-primary" onclick="openAdmin()">🔐 Mòd Admin</button>
+        <button class="btn-red" onclick="doLogout()">Dekonekte</button>
+      </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="tab-admin" class="hidden">
+      <button onclick="showTab('account')" style="margin-bottom:8px;border:none;background:none;font-size:14px">← Kont</button>
+      <h2 style="margin-bottom:10px">🔐 Admin DERALEX</h2>
+
+      <div class="sec-title"><h3>Kòmand & Peman yo</h3></div>
+      <div id="adminOrders"></div>
+
+      <div class="sec-title" style="margin-top:14px"><h3>💬 Reponn Kliyan (Chat)</h3></div>
+      <div id="adminChatBox" class="chat-box"></div>
+      <div style="display:flex;gap:6px;margin-bottom:14px">
+        <input class="input" id="adminChatInput" placeholder="Reponn kliyan an..." style="margin:0">
+        <button class="btn-gold" style="width:75px" onclick="sendAdminMsg()">➤</button>
+      </div>
+
+      <div class="sec-title"><h3>➕ Ajoute Pwodwi Reyèl (Foto Galri)</h3></div>
+      <div class="box">
+        <input class="input" id="pName" placeholder="Non pwodwi (egz: Rob Flè) ">
+        <input class="input" id="pPrice" type="number" placeholder="Pri (HTG)">
+        <input class="input" id="pOldPrice" type="number" placeholder="Ansyen Pri (opsyonèl)">
+        <select class="input" id="pCat">
+          <option>Rad</option><option>Sak</option><option>Soulye</option>
+          <option>Bote</option><option>Telefòn</option><option>Elektwonik</option>
+        </select>
+        <input class="input" id="pSizes" placeholder="Gwosè yo (egz: S,M,L oswa 38,39,40)">
+        <input class="input" id="pColors" placeholder="Koulè yo (egz: Nwa,Blan,Wouj)">
+        <input class="input" id="pStock" type="number" placeholder="Kantite an stòk">
+        <label style="font-size:13px;font-weight:bold;display:block;margin-bottom:4px">📷 Chwazi Foto Pwodwi nan Galri:</label>
+        <input class="input" type="file" id="pImgFile" accept="image/*" onchange="handleProductImg(event)">
+        <div id="pImgPreview" style="margin-bottom:8px"></div>
+        <input class="input" id="pImg" placeholder="Oswa mete yon lyen foto (URL)">
+        <button class="btn-gold" onclick="addProduct()">+ AJOUTE PWODWI A</button>
+      </div>
+
+      <div class="sec-title" style="margin-top:14px">
+        <h3>📦 Jere Stòk & Pwodwi yo</h3>
+        <a onclick="clearAllProducts()" style="color:#ff3b30;font-size:12px;font-weight:bold;cursor:pointer">Vide Tout</a>
+      </div>
+      <div id="adminStockList"></div>
+    </div>
+
+  </div>
+
+  <!-- NAV ANBA -->
+  <div class="nav">
+    <button class="nav-item active" id="nav-accueil" onclick="showTab('accueil')"><span class="ico">🏠</span>Akèy</button>
+    <button class="nav-item" id="nav-kategori" onclick="showTab('kategori')"><span class="ico">▦</span>Kategori</button>
+    <button class="nav-item" id="nav-cart" onclick="showTab('cart')"><span class="ico">🛒</span>Panye</button>
+    <button class="nav-item" id="nav-account" onclick="showTab('account')"><span class="ico">👤</span>Kont mwen</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({databaseURL:"https://deralex-app-default-rtdb.firebaseio.com"});
+const rtdb=firebase.database();
+const LK='deralex_shein_v1';
+let local=JSON.parse(localStorage.getItem(LK))||{
+  loggedUser:null,
+  cart:[],
+  proofImg:'',
+  products:[],
+  orders:[],
+  messages:[],
+  reviews:[],
+  zoneFees:{'Pòtoprens':200,'Delmas':250,'Petyonvil':300,'Lòt zòn':350}
+};
+function saveLocal(){localStorage.setItem(LK,JSON.stringify(local))}
+function toast(m){
+  const t=document.getElementById('toast');
+  t.textContent=m;t.classList.remove('hidden');
+  setTimeout(()=>t.classList.add('hidden'),2200);
+}
+const toArr=v=>!v?[]:(Array.isArray(v)?v:Object.values(v));
+const sortNewest=arr=>[...arr].sort((a,b)=>Number(b.id)-Number(a.id));
+
+// LIST ANSYEN DEMO YO POU EFASE YO OTOMATIKMAN (KONSAN AKÈY LA KÒMANSE VID)
+const oldDemoNames=['Sak Kwi Elegans','Tenis Sport Deralex','Chemiz Koton Ble','Kazak Elegans Fi','Sandal Fi','Kit Makiyaj'];
+
+let db={
+  products:[], // KÒMANSE VID
+  orders:local.orders||[],
+  messages:local.messages||[],
+  reviews:local.reviews||[],
+  users:{}
+};
+let currentCat='',currentDetailId=null;
+let selectedSize='',selectedColor='',selectedQty=1;
+let newProductImg='';
+
+// FIREBASE SYNC
+rtdb.ref('products').on('value',s=>{
+  let a=toArr(s.val());
+
+  // Netwaye ansyen pwodwi demo 1-6 si yo toujou nan baz la
+  a.forEach(p=>{
+    if(Number(p.id)<=6 && oldDemoNames.includes(p.name)){
+      try{rtdb.ref('products/'+p.id).remove()}catch(e){}
+    }
+  });
+  a=a.filter(p=>!(Number(p.id)<=6 && oldDemoNames.includes(p.name)));
+
+  db.products=a;
+  local.products=a;
+  saveLocal();
+  renderProducts();
+  renderFlash();
+  if(!document.getElementById('tab-kategori').classList.contains('hidden'))renderCatProducts();
+  if(currentDetailId&&!document.getElementById('tab-detail').classList.contains('hidden'))openDetail(currentDetailId);
+  if(!document.getElementById('tab-cart').classList.contains('hidden'))renderCart();
+  if(!document.getElementById('tab-admin').classList.contains('hidden'))renderAdminStock();
+});
+rtdb.ref('orders').on('value',s=>{
+  const a=toArr(s.val());
+  if(a.length)db.orders=a;
+  checkExpiredOrders();
+  local.orders=db.orders;saveLocal();
+  if(!document.getElementById('tab-account').classList.contains('hidden'))renderAccount();
+  if(!document.getElementById('tab-admin').classList.contains('hidden'))renderAdmin();
+});
+rtdb.ref('messages').on('value',s=>{
+  const a=toArr(s.val());
+  if(a.length)db.messages=a;
+  local.messages=db.messages;saveLocal();
+  renderChat();renderAdminChat();
+});
+rtdb.ref('reviews').on('value',s=>{
+  const a=toArr(s.val());
+  if(a.length)db.reviews=a;
+  local.reviews=db.reviews;saveLocal();
+});
+rtdb.ref('users').on('value',s=>{db.users=s.val()||{}});
+
+// AUTH
+function switchAuth(m){
+  document.getElementById('loginForm').classList.toggle('hidden',m!=='login');
+  document.getElementById('regForm').classList.toggle('hidden',m!=='reg');
+  document.getElementById('tabBtnLogin').classList.toggle('active',m==='login');
+  document.getElementById('tabBtnReg').classList.toggle('active',m==='reg');
+}
+function doRegister(){
+  const name=document.getElementById('rgName').value.trim();
+  const phone=document.getElementById('rgPhone').value.trim();
+  const email=document.getElementById('rgEmail').value.trim();
+  const zone=document.getElementById('rgZone').value;
+  const addr=document.getElementById('rgAddr').value.trim();
+  const pass=document.getElementById('rgPass').value.trim();
+  if(!name||!phone||!pass)return toast('Ranpli non, telefòn ak modpas.');
+  const users=toArr(db.users);
+  if(users.find(u=>u.phone===phone))return toast('Telefòn sa deja gen kont.');
+  const u={id:Date.now(),name,phone,email,zone,addr,pass,role:'kliyan',date:new Date().toLocaleDateString('fr-FR')};
+  rtdb.ref('users/'+u.id).set(u);
+  local.loggedUser=u;saveLocal();
+  enterApp();
+}
+function doLogin(){
+  const login=document.getElementById('liPhone').value.trim();
+  const pass=document.getElementById('liPass').value.trim();
+  if(!login||!pass)return toast('Antre telefòn/imèl ak modpas.');
+  const users=toArr(db.users);
+  const u=users.find(x=>(x.phone===login||x.email===login)&&x.pass===pass);
+  if(!u)return toast('Kont oswa modpas pa bon.');
+  local.loggedUser=u;saveLocal();
+  enterApp();
+}
+function doLogout(){
+  local.loggedUser=null;saveLocal();
+  document.getElementById('appScreen').classList.add('hidden');
+  document.getElementById('authScreen').classList.remove('hidden');
+}
+function enterApp(){
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('appScreen').classList.remove('hidden');
+  renderProducts();renderFlash();updateBadge();
+  const u=local.loggedUser;
+  if(u){
+    document.getElementById('coName').value=u.name||'';
+    document.getElementById('coPhone').value=u.phone||'';
+    if(u.zone)document.getElementById('coZone').value=u.zone;
+    document.getElementById('coAddress').value=u.addr||'';
+  }
+  showTab('accueil');
+}
+
+// NAV
+function showTab(t){
+  ['accueil','kategori','detail','cart','checkout','account','admin'].forEach(x=>{
+    const e=document.getElementById('tab-'+x);if(e)e.classList.add('hidden');
+  });
+  document.getElementById('tab-'+t).classList.remove('hidden');
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  const n=document.getElementById('nav-'+t);if(n)n.classList.add('active');
+  if(t==='cart')renderCart();
+  if(t==='account')renderAccount();
+  if(t==='admin'){renderAdmin();renderAdminStock();}
+  if(t==='kategori')renderCatProducts();
+  if(t==='checkout')updateCheckoutTotal();
+  updateBadge();window.scrollTo(0,0);
+}
+function updateBadge(){
+  document.getElementById('cartBadge').textContent=local.cart.reduce((s,i)=>s+(Number(i.qty)||0),0);
+}
+
+// RENDER HOME / FLASH
+function renderFlash(){
+  const el=document.getElementById('flashSale');if(!el)return;
+  const list=sortNewest(db.products).filter(p=>Number(p.stock)>0).slice(0,5);
+  if(!list.length){
+    el.innerHTML='<div style="font-size:12px;color:#777;padding:6px">Poko gen pwodwi an stòk.</div>';
+    return;
+  }
+  el.innerHTML=list.map(p=>`
+    <div class="flash-card" onclick="openDetail(${p.id})">
+      <img src="${p.img}">
+      <div style="font-size:12px;font-weight:700;margin:4px 0">${p.name}</div>
+      <div><span class="flash-price">${Number(p.price).toLocaleString()} HTG</span><span class="old-price">${Number(p.oldPrice||p.price).toLocaleString()}</span></div>
+    </div>`).join('');
+}
+
+function renderProducts(){
+  const q=(document.getElementById('searchInput')?.value||'').toLowerCase();
+  const l=sortNewest(db.products).filter(p=>!q||p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q));
+  const grid=document.getElementById('productGrid');
+  if(!l.length){
+    grid.innerHTML=`<div class="empty-box" style="grid-column:1/-1">
+      <div style="font-size:28px;margin-bottom:6px">🛍️</div>
+      <strong>Poko gen pwodwi nan magazen an</strong><br>
+      <span style="font-size:12px">Admin ap ajoute pwodwi reyèl yo nan Mòd Admin.</span>
+    </div>`;
+    return;
+  }
+  grid.innerHTML=l.map(p=>`
+    <div class="card">
+      <img src="${p.img}" onclick="openDetail(${p.id})">
+      <div class="card-body"><div>
+        <div class="card-title" onclick="openDetail(${p.id})">${p.name}</div>
+        <div class="card-price">${Number(p.price).toLocaleString()} HTG</div>
+        <div class="card-meta">⭐ ${p.rating||4.8} (${p.reviews||0})</div>
+        <div class="sold">${p.sold||0} vann | Stòk: ${p.stock||0}</div>
+      </div></div>
+      <button class="add-btn" onclick="quickAdd(${p.id})">+</button>
+    </div>`).join('');
+}
+
+function quickAdd(id){
+  const p=db.products.find(x=>String(x.id)===String(id));if(!p)return;
+  addToCart(p.id,p.sizes?p.sizes.split(',')[0]:'Unique',p.colors?p.colors.split(',')[0]:'Standard',1);
+}
+function filterCat(c){currentCat=c;showTab('kategori');renderCatProducts()}
+function renderCatProducts(){
+  const min=parseFloat(document.getElementById('fMin').value)||0;
+  const max=parseFloat(document.getElementById('fMax').value)||9999999;
+  const l=sortNewest(db.products).filter(p=>(!currentCat||p.cat===currentCat)&&Number(p.price)>=min&&Number(p.price)<=max);
+  document.getElementById('catFilterInfo').textContent=currentCat?`Kategori: ${currentCat} (${l.length})`:`Tout pwodwi (${l.length})`;
+  const g=document.getElementById('catProductGrid');
+  if(!l.length){
+    g.innerHTML='<div class="empty-box" style="grid-column:1/-1">Pa gen pwodwi nan kategori sa a.</div>';
+    return;
+  }
+  g.innerHTML=l.map(p=>`
+    <div class="card">
+      <img src="${p.img}" onclick="openDetail(${p.id})">
+      <div class="card-body"><div>
+        <div class="card-title">${p.name}</div>
+        <div class="card-price">${Number(p.price).toLocaleString()} HTG</div>
+      </div></div>
+      <button class="add-btn" onclick="quickAdd(${p.id})">+</button>
+    </div>`).join('');
+}
+
+// DETAY
+function openDetail(id){
+  currentDetailId=id;
+  const p=db.products.find(x=>String(x.id)===String(id));if(!p)return;
+  selectedSize=(p.sizes?p.sizes.split(',')[0]:'Unique').trim();
+  selectedColor=(p.colors?p.colors.split(',')[0]:'Standard').trim();
+  selectedQty=1;
+  const rv=db.reviews.filter(r=>String(r.productId)===String(id));
+  document.getElementById('detailContent').innerHTML=`
+    <div class="box">
+      <img src="${p.img}" style="width:100%;height:250px;object-fit:cover;border-radius:10px;margin-bottom:8px">
+      <h2>${p.name}</h2>
+      <div style="font-size:20px;font-weight:800;color:#ff3b30;margin:4px 0">${Number(p.price).toLocaleString()} HTG</div>
+      <div class="card-meta">Kategori: ${p.cat} | ⭐ ${p.rating||5} (${p.reviews||0} revi)</div>
+      <div class="pill ${Number(p.stock)>0?'pill-green':'pill-red'}" style="margin-top:6px">${Number(p.stock)>0?'An stòk ('+p.stock+')':'Fini'}</div>
+      <p style="margin:8px 0;font-size:13px;color:#444">Pwodwi reyèl DERALEX. Peman MonCash/NatCash + Livrezon rapid.</p>
+      <strong style="font-size:13px">Gwosè:</strong><br>
+      <div>${(p.sizes||'Unique').split(',').map(s=>`<span class="size-btn ${s.trim()===selectedSize?'sel':''}" onclick="pickSize('${s.trim()}',this)">${s.trim()}</span>`).join('')}</div>
+      <strong style="font-size:13px;display:block;margin-top:6px">Koulè:</strong><br>
+      <div>${(p.colors||'Standard').split(',').map(c=>`<span class="size-btn ${c.trim()===selectedColor?'sel':''}" onclick="pickColor('${c.trim()}',this)">${c.trim()}</span>`).join('')}</div>
+      <div style="display:flex;align-items:center;gap:10px;margin:10px 0">
+        <strong>Kantite:</strong>
+        <button onclick="changeDetailQty(-1)" style="width:28px;height:28px;border-radius:6px;border:1px solid #ccc">-</button>
+        <span id="detQty">1</span>
+        <button onclick="changeDetailQty(1)" style="width:28px;height:28px;border-radius:6px;border:1px solid #ccc">+</button>
+      </div>
+      <button class="btn-gold" onclick="addDetailToCart()">AJOUTE NAN PANYE</button>
+    </div>
+    <div class="box">
+      <strong>Kite yon revi</strong>
+      <input class="input" id="revName" placeholder="Non ou" value="${local.loggedUser?local.loggedUser.name:''}" style="margin-top:6px">
+      <textarea class="input" id="revText" placeholder="Opinyon ou..."></textarea>
+      <button class="btn-primary" onclick="addReview(${p.id})">VOYE REVI</button>
+    </div>
+    <div class="box">
+      <strong>Revi Kliyan yo (${rv.length})</strong>
+      ${rv.length?rv.map(r=>`<div style="border-top:1px solid #eee;padding:6px 0;font-size:13px"><b>${r.name}:</b> ${r.text}</div>`).join(''):'<p style="font-size:13px;color:#777;margin-top:4px">Poko gen revi.</p>'}
+    </div>`;
+  showTab('detail');
+}
+function pickSize(s,el){selectedSize=s;el.parentElement.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel')}
+function pickColor(c,el){selectedColor=c;el.parentElement.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel')}
+function changeDetailQty(d){selectedQty=Math.max(1,selectedQty+d);document.getElementById('detQty').textContent=selectedQty}
+function addDetailToCart(){addToCart(currentDetailId,selectedSize,selectedColor,selectedQty);showTab('cart')}
+function addReview(pid){
+  const n=document.getElementById('revName').value.trim()||'Kliyan';
+  const t=document.getElementById('revText').value.trim();
+  if(!t)return toast('Ekri yon revi.');
+  const rv={productId:pid,name:n,text:t};
+  db.reviews.push(rv);local.reviews=db.reviews;saveLocal();
+  rtdb.ref('reviews').push(rv);
+  openDetail(pid);
+}
+
+// PANYE
+function addToCart(id,size,color,qty){
+  const p=db.products.find(x=>String(x.id)===String(id));if(!p)return;
+  const stock=Number(p.stock)||0;
+  if(stock<=0)return toast('Pwodwi sa a fini an stòk.');
+  const key=id+'|'+size+'|'+color;
+  const it=local.cart.find(c=>c.key===key);
+  const currentQty=it?Number(it.qty):0;
+  if(currentQty+qty>stock)return toast('Stòk pa ase. Gen sèlman '+stock+' disponib.');
+  if(it)it.qty+=qty;
+  else local.cart.push({key,id,name:p.name,price:Number(p.price),img:p.img,size,color,qty});
+  saveLocal();updateBadge();toast('Ajoute nan panye!');
+}
+function renderCart(){
+  const el=document.getElementById('cartItems'),sum=document.getElementById('cartSummary');
+  if(!local.cart.length){el.innerHTML='<div class="box">Panye ou vid.</div>';sum.classList.add('hidden');return}
+  let tot=0;
+  el.innerHTML=local.cart.map(c=>{
+    tot+=Number(c.price)*Number(c.qty);
+    return `<div class="box" style="display:flex;gap:10px;align-items:center">
+      <img src="${c.img}" style="width:58px;height:58px;object-fit:cover;border-radius:8px">
+      <div style="flex:1">
+        <strong style="font-size:13px">${c.name}</strong>
+        <div style="font-size:11px;color:#666">Gwosè: ${c.size} | Koulè: ${c.color}</div>
+        <div style="font-size:13px;color:#ff3b30;font-weight:bold">${Number(c.price).toLocaleString()} HTG</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+          <button onclick="changeCartQty('${c.key}',-1)" style="width:24px;height:24px">-</button>
+          <span>${c.qty}</span>
+          <button onclick="changeCartQty('${c.key}',1)" style="width:24px;height:24px">+</button>
+          <button onclick="removeCart('${c.key}')" style="border:none;background:none;color:red;margin-left:auto">🗑️</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('cartSubtotal').textContent=tot.toLocaleString()+' HTG';
+  sum.classList.remove('hidden');
+}
+function changeCartQty(key,d){
+  const it=local.cart.find(c=>c.key===key);if(!it)return;
+  if(d>0){
+    const p=db.products.find(x=>String(x.id)===String(it.id));
+    if(p&&it.qty+d>Number(p.stock||0))return toast('Stòk pa ase.');
+  }
+  it.qty+=d;if(it.qty<=0)local.cart=local.cart.filter(c=>c.key!==key);
+  saveLocal();renderCart();updateBadge();
+}
+function removeCart(key){local.cart=local.cart.filter(c=>c.key!==key);saveLocal();renderCart();updateBadge()}
+
+// CHECKOUT & PROOF
+function updateCheckoutTotal(){
+  const sub=local.cart.reduce((s,i)=>s+Number(i.price)*Number(i.qty),0);
+  const zone=document.getElementById('coZone')?.value||'Pòtoprens';
+  const del=Number(local.zoneFees[zone]||200);
+  if(document.getElementById('coSub')){
+    document.getElementById('coSub').textContent=sub.toLocaleString()+' HTG';
+    document.getElementById('coDel').textContent=del.toLocaleString()+' HTG';
+    document.getElementById('coTotal').textContent=(sub+del).toLocaleString()+' HTG';
+  }
+}
+function handleProofUpload(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    const img=new Image();
+    img.onload=function(){
+      const canvas=document.createElement('canvas');
+      const scale=Math.min(500/img.width,500/img.height,1);
+      canvas.width=img.width*scale;canvas.height=img.height*scale;
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      const data=canvas.toDataURL('image/jpeg',0.65);
+      local.proofImg=data;saveLocal();
+      document.getElementById('proofPreview').innerHTML=`<img src="${data}" style="width:90px;height:90px;object-fit:cover;border-radius:8px;border:1px solid #ccc">`;
+      toast('Foto prèv la pare!');
+    };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function submitOrder(){
+  const name=document.getElementById('coName').value.trim();
+  const phone=document.getElementById('coPhone').value.trim();
+  const zone=document.getElementById('coZone').value;
+  const address=document.getElementById('coAddress').value.trim();
+  const txn=document.getElementById('coTxn').value.trim();
+  if(!name||!phone||!address)return toast('Ranpli non, telefòn ak adrès.');
+  if(!local.cart.length)return toast('Panye ou vid.');
+  for(const c of local.cart){
+    const p=db.products.find(x=>String(x.id)===String(c.id));
+    if(p&&Number(c.qty)>Number(p.stock||0))return toast('Stòk pa ase pou '+c.name);
+  }
+  const items=local.cart.map(c=>({id:c.id,name:c.name,price:Number(c.price),qty:Number(c.qty),size:c.size,color:c.color}));
+  const subtotal=items.reduce((s,i)=>s+i.price*i.qty,0);
+  const delivery=Number(local.zoneFees[zone]||200);
+  const now=Date.now();
+  const o={
+    id:now,userId:local.loggedUser?local.loggedUser.id:0,
+    name,phone,zone,address,items,subtotal,delivery,
+    total:subtotal+delivery,txn:txn||'',proofImg:local.proofImg||'',
+    status:txn?'Ap tann verifikasyon peman':'Ap tann peman',
+    createdAt:now,expiresAt:now+24*60*60*1000,
+    date:new Date().toLocaleDateString('fr-FR'),
+    timeline:['Kòmand resevwa']
+  };
+  db.orders.push(o);local.orders=db.orders;
+  local.cart=[];local.proofImg='';saveLocal();updateBadge();
+  try{rtdb.ref('orders/'+o.id).set(o)}catch(e){}
+  toast('Kòmand ou voye!');
+  showTab('account');
+}
+function checkExpiredOrders(){
+  const now=Date.now();
+  db.orders.forEach(o=>{
+    if(o.status&&o.status.indexOf('Anile')===0)return;
+    if(o.expiresAt&&now>o.expiresAt&&(o.status==='Ap tann peman'||o.status==='Ap tann verifikasyon peman')){
+      o.status='Anile (Ekspire 24h)';
+      o.timeline=(o.timeline||[]).concat(['Anile otomatikman apre 24h']);
+      try{rtdb.ref('orders/'+o.id).update({status:o.status,timeline:o.timeline})}catch(e){}
+    }
+  });
+}
+
+// KONT
+function renderAccount(){
+  const u=local.loggedUser;
+  document.getElementById('userBox').innerHTML=u?`
+    <strong>${u.name}</strong>
+    <div style="font-size:12px;color:#555">${u.phone} ${u.email?'| '+u.email:''}</div>
+    <div style="font-size:12px;color:#555">Zòn: ${u.zone||'-'} — ${u.addr||''}</div>
+  `:'Pa gen kont.';
+  const l=db.orders.filter(o=>!u||String(o.userId)===String(u.id)||o.phone===u.phone).sort((a,b)=>b.id-a.id);
+  document.getElementById('ordersList').innerHTML=l.length?l.map(o=>`
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong>Kòmand #${String(o.id).slice(-4)}</strong>
+        <span class="pill ${o.status.indexOf('Anile')===0?'pill-red':''}">${o.status}</span>
+      </div>
+      <div style="font-size:11px;color:#666;margin:3px 0">${o.date} — ${o.zone}</div>
+      <div style="font-size:13px">${toArr(o.items).map(i=>`${i.qty}x ${i.name} (${i.size}/${i.color})`).join(', ')}</div>
+      <div style="font-size:12px;margin-top:4px">Sous-total: <b>${Number(o.subtotal).toLocaleString()} HTG</b> | Livrezon: <b>${Number(o.delivery||0).toLocaleString()} HTG</b></div>
+      <div style="font-size:14px;color:#ff3b30">Total: <b>${Number(o.total).toLocaleString()} HTG</b></div>
+      ${o.txn?`<div style="font-size:12px;color:#0b1d33">TXN: <b>${o.txn}</b></div>`:''}
+      ${o.proofImg?`<div style="margin-top:4px"><img src="${o.proofImg}" style="width:70px;height:70px;object-fit:cover;border-radius:6px"></div>`:''}
+      <div class="timeline">${toArr(o.timeline).map(t=>`<div>✔ ${t}</div>`).join('')}</div>
+      ${o.status==='Ap tann peman'?`
+        <div style="background:#fef3c7;padding:8px;border-radius:8px;margin-top:6px;font-size:12px">
+          Voye <b>${Number(o.total).toLocaleString()} HTG</b> sou MonCash/NatCash <b>+509 4155 2386</b>.
+          <input class="input" id="txn-${o.id}" placeholder="Nimewo tranzaksyon" style="margin-top:4px">
+          <button class="btn-gold" onclick="submitTxn(${o.id})">VOYE PRÈV PEMAN</button>
+        </div>`:''}
+    </div>`).join(''):'<div class="box">Poko gen kòmand.</div>';
+  renderChat();
+}
+function submitTxn(id){
+  const v=document.getElementById('txn-'+id).value.trim();
+  if(!v)return toast('Antre nimewo tranzaksyon an.');
+  const o=db.orders.find(x=>String(x.id)===String(id));
+  if(o){o.txn=v;o.status='Ap tann verifikasyon peman';o.timeline=(o.timeline||[]).concat(['Prèv peman voye']);local.orders=db.orders;saveLocal();
+    try{rtdb.ref('orders/'+id).update({txn:v,status:o.status,timeline:o.timeline})}catch(e){}
+  }
+  renderAccount();
+}
+
+// CHAT
+function renderChat(){
+  const b=document.getElementById('chatBox');if(!b)return;
+  b.innerHTML=db.messages.map(m=>`<div class="msg ${m.from==='me'?'me':'admin'}">${m.text}</div>`).join('');
+  b.scrollTop=b.scrollHeight;
+}
+function sendMsg(){
+  const i=document.getElementById('chatInput'),t=i.value.trim();if(!t)return;
+  const msg={from:'me',text:t,name:local.loggedUser?local.loggedUser.name:'Kliyan'};
+  db.messages.push(msg);local.messages=db.messages;saveLocal();
+  i.value='';renderChat();
+  try{rtdb.ref('messages').push(msg)}catch(e){}
+}
+
+// ADMIN
+function openAdmin(){
+  const p=prompt('Antre kòd Admin (1234):');
+  if(p==='1234')showTab('admin');else toast('Kòd pa bon.');
+}
+function renderAdmin(){
+  const l=db.orders.slice().sort((a,b)=>b.id-a.id);
+  document.getElementById('adminOrders').innerHTML=l.length?l.map(o=>`
+    <div class="box">
+      <strong>#${String(o.id).slice(-4)} — ${o.name} (${o.phone})</strong>
+      <div style="font-size:12px;color:#666">${o.zone} — ${o.address}</div>
+      <div style="font-size:13px;margin:4px 0">${toArr(o.items).map(i=>`${i.qty}x ${i.name} (${i.size}/${i.color})`).join(', ')}</div>
+      <div style="font-size:13px">Sous-total: ${Number(o.subtotal).toLocaleString()} HTG | Livrezon: ${Number(o.delivery||0).toLocaleString()} HTG</div>
+      <div style="font-size:14px">Total: <b>${Number(o.total).toLocaleString()} HTG</b></div>
+      ${o.txn?`<div style="font-size:12px">TXN: <b>${o.txn}</b></div>`:''}
+      ${o.proofImg?`<div style="margin:4px 0"><img src="${o.proofImg}" style="width:90px;height:90px;object-fit:cover;border-radius:8px"></div>`:''}
+      <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap">
+        <span class="pill ${o.status.indexOf('Anile')===0?'pill-red':''}">${o.status}</span>
+        ${o.status==='Ap tann verifikasyon peman'?`<button class="btn-gold" style="padding:5px;width:auto" onclick="setStatus(${o.id},'Peye')">Apwouve Peman ✔</button><button class="btn-red" style="padding:5px;width:auto" onclick="setStatus(${o.id},'Rejte Peman')">Rejte ✖</button>`:''}
+        ${o.status==='Peye'?`<button class="btn-primary" style="padding:5px;width:auto" onclick="setStatus(${o.id},'Ap prepare')">Ap prepare 📦</button>`:''}
+        ${o.status==='Ap prepare'?`<button class="btn-primary" style="padding:5px;width:auto" onclick="setStatus(${o.id},'An livrezon')">An livrezon 🚚</button>`:''}
+        ${o.status==='An livrezon'?`<button class="btn-primary" style="padding:5px;width:auto" onclick="setStatus(${o.id},'Livre')">Livre ✔</button>`:''}
+      </div>
+    </div>`).join(''):'<div class="box">Pa gen kòmand.</div>';
+  renderAdminChat();
+}
+function setStatus(id,s){
+  const o=db.orders.find(x=>String(x.id)===String(id));
+  if(o){
+    const prev=o.status;
+    o.status=s;
+    o.timeline=(o.timeline||[]).concat([s]);
+    local.orders=db.orders;saveLocal();
+    if(s==='Peye'&&prev!=='Peye'){
+      o.items.forEach(it=>{
+        const p=db.products.find(x=>String(x.id)===String(it.id))||db.products.find(x=>x.name===it.name);
+        if(p){
+          p.stock=Math.max(0,Number(p.stock||0)-Number(it.qty||1));
+          p.sold=(Number(p.sold||0)+Number(it.qty||1));
+          try{rtdb.ref('products/'+p.id).update({stock:p.stock,sold:p.sold})}catch(e){}
+        }
+      });
+      local.products=db.products;saveLocal();
+      renderProducts();renderFlash();renderAdminStock();
+    }
+    try{rtdb.ref('orders/'+id).update({status:s,timeline:o.timeline})}catch(e){}
+  }
+  renderAdmin();
+}
+function renderAdminChat(){
+  const b=document.getElementById('adminChatBox');if(!b)return;
+  b.innerHTML=db.messages.map(m=>`<div class="msg ${m.from==='admin'?'me':'admin'}">${m.text}</div>`).join('');
+  b.scrollTop=b.scrollHeight;
+}
+function sendAdminMsg(){
+  const i=document.getElementById('adminChatInput'),t=i.value.trim();if(!t)return;
+  const msg={from:'admin',text:t};
+  db.messages.push(msg);local.messages=db.messages;saveLocal();
+  i.value='';renderAdminChat();
+  try{rtdb.ref('messages').push(msg)}catch(e){}
+}
+
+// UPLOAD FOTO PWODWI SOTI NAN GALRI
+function handleProductImg(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    const img=new Image();
+    img.onload=function(){
+      const canvas=document.createElement('canvas');
+      const maxSize=500;
+      const scale=Math.min(maxSize/img.width,maxSize/img.height,1);
+      canvas.width=Math.round(img.width*scale);
+      canvas.height=Math.round(img.height*scale);
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      const data=canvas.toDataURL('image/jpeg',0.62);
+      newProductImg=data;
+      document.getElementById('pImgPreview').innerHTML=`<img src="${data}" style="width:110px;height:110px;object-fit:cover;border-radius:8px;border:2px solid #d4a359">`;
+      toast('Foto pwodwi a pare!');
+    };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function addProduct(){
+  const name=document.getElementById('pName').value.trim();
+  const price=parseFloat(document.getElementById('pPrice').value);
+  const oldPrice=parseFloat(document.getElementById('pOldPrice').value)||price;
+  const cat=document.getElementById('pCat').value;
+  const sizes=document.getElementById('pSizes').value.trim()||'Unique';
+  const colors=document.getElementById('pColors').value.trim()||'Standard';
+  const stock=parseInt(document.getElementById('pStock').value)||10;
+  const urlImg=document.getElementById('pImg').value.trim();
+  const img=newProductImg||urlImg;
+  if(!name||isNaN(price))return toast('Antre non ak pri.');
+  if(!img)return toast('Chwazi yon foto pou pwodwi a.');
+  const np={id:Date.now(),name,price,oldPrice,cat,sizes,colors,stock,img,rating:5.0,reviews:0,sold:0};
+  db.products.push(np);local.products=db.products;saveLocal();
+  try{rtdb.ref('products/'+np.id).set(np)}catch(e){}
+  document.getElementById('pName').value='';
+  document.getElementById('pPrice').value='';
+  document.getElementById('pOldPrice').value='';
+  document.getElementById('pSizes').value='';
+  document.getElementById('pColors').value='';
+  document.getElementById('pStock').value='';
+  document.getElementById('pImg').value='';
+  document.getElementById('pImgFile').value='';
+  document.getElementById('pImgPreview').innerHTML='';
+  newProductImg='';
+  toast('Pwodwi reyèl la monte sou Akèy la!');
+  renderProducts();renderFlash();renderAdminStock();
+}
+
+// JERE STÒK & PWODWI
+function renderAdminStock(){
+  const el=document.getElementById('adminStockList');if(!el)return;
+  const list=sortNewest(db.products);
+  el.innerHTML=list.length?list.map(p=>`
+    <div class="box" style="display:flex;gap:10px;align-items:center">
+      <img src="${p.img}" style="width:60px;height:60px;object-fit:cover;border-radius:8px">
+      <div style="flex:1">
+        <strong style="font-size:13px">${p.name}</strong>
+        <div style="font-size:11px;color:#666">Stòk: ${p.stock}</div>
+        <div style="display:flex;gap:5px;margin-top:4px;flex-wrap:wrap">
+          <input class="input" id="stk-${p.id}" type="number" value="${p.stock}" style="margin:0;padding:6px;width:65px" placeholder="Stòk">
+          <input class="input" id="prc-${p.id}" type="number" value="${p.price}" style="margin:0;padding:6px;width:85px" placeholder="Pri">
+          <button class="btn-gold" style="padding:6px;width:auto;font-size:12px" onclick="updateProduct(${p.id})">Sove</button>
+          <button class="btn-red" style="padding:6px;width:auto;font-size:12px" onclick="deleteProduct(${p.id})">Efase</button>
+        </div>
+      </div>
+    </div>`).join(''):'<div class="box">Poko gen pwodwi. Ajoute premye pwodwi reyèl ou an anlè a.</div>';
+}
+function updateProduct(id){
+  const p=db.products.find(x=>String(x.id)===String(id));if(!p)return;
+  const stk=parseInt(document.getElementById('stk-'+id).value);
+  const prc=parseFloat(document.getElementById('prc-'+id).value);
+  if(isNaN(stk)||stk<0)return toast('Stòk pa valid.');
+  if(isNaN(prc)||prc<0)return toast('Pri pa valid.');
+  p.stock=stk;p.price=prc;
+  local.products=db.products;saveLocal();
+  try{rtdb.ref('products/'+id).update({stock:stk,price:prc})}catch(e){}
+  toast('Pwodwi mete ajou!');
+  renderAdminStock();renderProducts();renderFlash();
+}
+function deleteProduct(id){
+  if(!confirm('Efase pwodwi sa a nèt?'))return;
+  db.products=db.products.filter(x=>String(x.id)!==String(id));
+  local.products=db.products;saveLocal();
+  try{rtdb.ref('products/'+id).remove()}catch(e){}
+  toast('Pwodwi efase!');
+  renderAdminStock();renderProducts();renderFlash();
+}
+function clearAllProducts(){
+  if(!confirm('Efase TOUT pwodwi yo pou Akèy la vin vid?'))return;
+  db.products=[];
+  local.products=[];saveLocal();
+  try{rtdb.ref('products').remove()}catch(e){}
+  toast('Tout pwodwi efase!');
+  renderAdminStock();renderProducts();renderFlash();
+}
+
+// INIT
+if(local.loggedUser)enterApp();else{
+  document.getElementById('authScreen').classList.remove('hidden');
+  document.getElementById('appScreen').classList.add('hidden');
+}
+</script>
+</body>
+</html>
