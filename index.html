@@ -10,18 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light only;--navy:#0B1B3A;--gold:#D9AE5F;--red:#E53935;--green:#128C4A;--gray:#F3F4F8;--dark:#1a1f2e}
+:root{color-scheme:light only}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background:#F3F4F8;scroll-behavior:smooth}
-body{
-  margin:0;
-  background:#F3F4F8 !important;
-  font-family:Inter,system-ui,sans-serif;
-  color:#0B1B3A !important;
-  padding-bottom:100px;
-  -webkit-text-size-adjust:100%;
-  overscroll-behavior-y:contain;
-}
+body{margin:0;background:#F3F4F8 !important;font-family:Inter,system-ui,sans-serif;color:#0B1B3A !important;padding-bottom:100px;-webkit-text-size-adjust:100%;overscroll-behavior-y:contain}
 .r{width:100%;max-width:430px;min-height:100vh;margin:0 auto;background:#F3F4F8 !important;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .r button{font-family:inherit;cursor:pointer;border:0}
 .c{background:#fff !important;color:#0B1B3A !important;border-radius:16px;box-shadow:0 2px 10px rgba(11,27,58,.07)}
@@ -32,7 +24,6 @@ body{
 .p{padding:8px;display:flex;flex-direction:column;gap:6px;position:relative}
 .ph{position:relative;width:100%;aspect-ratio:1/1;background:#E9ECF3;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#5B6472;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:contain;background:#E9ECF3;cursor:pointer;transition:transform .3s}
-.ph img:hover{transform:scale(1.05)}
 .bd{position:absolute;top:8px;left:8px;background:#E53935;color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;z-index:2}
 .favb{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;font-size:15px;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.1)}
 .t{font-size:14px;font-weight:600;color:#0B1B3A !important;line-height:1.3}
@@ -40,8 +31,7 @@ body{
 .o{font-size:12px;color:#5B6472;text-decoration:line-through}
 .ib{width:44px;height:44px;border:0;border-radius:22px;display:flex;align-items:center;justify-content:center;position:relative}
 .cat{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;cursor:pointer;color:#0B1B3A}
-.cc{width:56px;height:56px;border-radius:18px;background:#fff !important;box-shadow:0 2px 10px rgba(11,27,58,.07);display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform .2s}
-.cc:hover{transform:scale(1.08)}
+.cc{width:56px;height:56px;border-radius:18px;background:#fff !important;box-shadow:0 2px 10px rgba(11,27,58,.07);display:flex;align-items:center;justify-content:center;font-size:24px}
 .tm{background:#0B1B3A;color:#D9AE5F;font-size:14px;font-weight:800;padding:6px 8px;border-radius:8px;min-width:34px;text-align:center}
 .v{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#0F6B3A;background:#E3F6EA;padding:3px 8px;border-radius:6px}
 .n{font-size:12px;color:#5B6472}
@@ -50,16 +40,14 @@ body{
 .nv{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#C9CFDC;background:none;border:0;padding:0;position:relative}
 .nv.on{color:#D9AE5F;font-weight:700}
 .prog{height:8px;background:#E9ECF3;border-radius:4px;overflow:hidden}
-.prog div{height:8px;background:#E53935;border-radius:4px;transition:width .4s}
+.prog div{height:8px;background:#E53935;border-radius:4px}
 .ship-prog{height:8px;background:#fff;border-radius:4px;overflow:hidden}
-.ship-prog div{height:8px;background:#0B1B3A;border-radius:4px;transition:width .4s}
+.ship-prog div{height:8px;background:#0B1B3A;border-radius:4px}
 .btn-navy{height:44px;border:0;border-radius:12px;background:#0B1B3A;color:#D9AE5F;font-size:14px;font-weight:800;width:100%;padding:0 14px}
 .btn-gold{height:44px;border:0;border-radius:12px;background:#D9AE5F;color:#0B1B3A;font-size:14px;font-weight:800;width:100%;padding:0 14px}
 .btn-red{height:42px;border:0;border-radius:10px;background:#E53935;color:#fff;font-size:13px;font-weight:800;width:100%;padding:0 12px}
 .btn-wa{height:42px;border:0;border-radius:10px;background:#128C4A;color:#fff;font-size:13px;font-weight:800;width:100%;padding:0 12px;margin-top:6px}
-.btn-green{height:44px;border:0;border-radius:12px;background:#128C4A;color:#fff;font-size:14px;font-weight:800;width:100%;padding:0 14px}
-.input{width:100%;padding:10px;border:1px solid #d7dce6;border-radius:10px;margin-bottom:8px;font-size:14px;background:#fff !important;color:#0B1B3A !important;outline:none;transition:border .2s}
-.input:focus{border-color:#D9AE5F}
+.input{width:100%;padding:10px;border:1px solid #d7dce6;border-radius:10px;margin-bottom:8px;font-size:14px;background:#fff !important;color:#0B1B3A !important;outline:none}
 .pill{display:inline-block;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:700;background:#FFF6E0;color:#8A6416}
 .pill-g{background:#E3F6EA;color:#0F6B3A}
 .pill-r{background:#fde8e8;color:#C62828}
@@ -69,40 +57,16 @@ body{
 #imgFullOverlay{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:99999;display:none;align-items:center;justify-content:center;padding:12px}
 #imgFullOverlay img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
 .chat-box{height:190px;overflow-y:auto;background:#fff !important;padding:10px;border-radius:12px;margin-bottom:8px;display:flex;flex-direction:column;gap:6px;border:1px solid #eee}
-.msg{max-width:82%;padding:7px 10px;border-radius:10px;font-size:13px}
+.msg{max-width:85%;padding:7px 10px;border-radius:10px;font-size:13px;position:relative}
 .msg.admin{background:#e2e8f0;color:#0B1B3A;align-self:flex-start}
 .msg.me{background:#D9AE5F;color:#0B1B3A;align-self:flex-end}
+.msg .meta{font-size:10px;color:#5B6472;margin-top:2px;display:block}
 .auth-wrap{max-width:430px;margin:16px auto;padding:14px}
 .auth-tabs{display:flex;gap:8px;margin-bottom:12px}
 .auth-tabs button{flex:1;padding:10px;border:none;border-radius:8px;font-weight:700;background:#E9ECF3;color:#0B1B3A}
 .auth-tabs button.active{background:#0B1B3A;color:#D9AE5F}
 .size-btn{display:inline-block;padding:6px 12px;border:1px solid #d7dce6;border-radius:8px;margin:3px;font-size:13px;background:#fff;color:#0B1B3A;cursor:pointer}
 .size-btn.sel{background:#0B1B3A;color:#fff;border-color:#0B1B3A}
-.timeline{display:flex;flex-direction:column;gap:6px;font-size:12px;margin-top:8px;padding-left:14px;border-left:2px solid #D9AE5F;position:relative}
-.timeline-item{position:relative;padding-left:6px}
-.timeline-item::before{content:'●';position:absolute;left:-20px;color:#D9AE5F;font-size:14px}
-.timeline-item.done::before{content:'✓';color:#0F6B3A;font-weight:800}
-.urgent{background:#fde8e8;color:#C62828;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:700;display:inline-block;margin:4px 0}
-.sim-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.flash-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.refcode{background:#0B1B3A;color:#D9AE5F;font-weight:800;padding:9px;border-radius:10px;text-align:center;margin:6px 0;letter-spacing:1px;font-size:16px}
-.wa-float{
-  position:fixed;
-  right:16px;
-  bottom:80px;
-  width:54px;
-  height:54px;
-  border-radius:50%;
-  background:#25D366;
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-shadow:0 6px 20px rgba(37,211,102,.45);
-  z-index:950;
-  border:0;
-}
-.wa-float svg{width:28px;height:28px}
 .steps{display:flex;flex-direction:column;gap:6px;margin-top:10px}
 .step{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;font-size:13px;background:#F8F9FB}
 .step.done{background:#E3F6EA;color:#0F6B3A;font-weight:700}
@@ -110,15 +74,12 @@ body{
 .step .ic{width:26px;height:26px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
 .step.done .ic{background:#0F6B3A;color:#fff}
 .step.active .ic{background:#D9AE5F;color:#fff}
-.carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;scrollbar-width:none}
-.carousel::-webkit-scrollbar{display:none}
-.carousel>*{scroll-snap-align:start;flex:0 0 160px}
-.loading{text-align:center;padding:20px;color:#5B6472;font-size:13px}
-.rating{color:#D9AE5F;font-weight:700}
-.sold{font-size:11px;color:#5B6472}
-.flash-badge{position:absolute;top:8px;left:8px;background:#E53935;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;z-index:2;display:flex;align-items:center;gap:4px}
-.video-box{margin:10px 0;border-radius:12px;overflow:hidden;background:#000}
-.video-box video{width:100%;max-height:300px;display:block}
+.urgent{background:#fde8e8;color:#C62828;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:700;display:inline-block;margin:4px 0}
+.sim-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.flash-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.refcode{background:#0B1B3A;color:#D9AE5F;font-weight:800;padding:9px;border-radius:10px;text-align:center;margin:6px 0;letter-spacing:1px;font-size:16px}
+.wa-float{position:fixed;right:16px;bottom:80px;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(37,211,102,.45);z-index:950;border:0}
+.wa-float svg{width:28px;height:28px}
 .tabs{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{padding:8px 14px;border-radius:20px;background:#E9ECF3;color:#0B1B3A;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;border:0}
@@ -129,6 +90,9 @@ body{
 .stat .lbl{font-size:11px;color:#5B6472;margin-top:2px}
 .back-btn{border:0;background:none;font-size:14px;font-weight:700;margin-bottom:8px;color:#0B1B3A;padding:4px 0}
 .notif-badge{position:absolute;top:-3px;right:-3px;background:#E53935;color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:10px;border:2px solid #0B1B3A;display:flex;align-items:center;justify-content:center}
+.msg-badge{position:absolute;top:-4px;right:-6px;background:#E53935;color:#fff;font-size:9px;font-weight:800;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.vid-box{margin:10px 0;border-radius:12px;overflow:hidden;background:#000}
+.vid-box video{width:100%;max-height:300px;display:block}
 </style>
 </head>
 <body>
@@ -136,7 +100,7 @@ body{
 <div id="toast" class="toast hidden"></div>
 <div id="imgFullOverlay" onclick="this.style.display='none'"><img id="imgFullSrc" src=""></div>
 
-<!-- ===== AUTH SCREEN ===== -->
+<!-- AUTH -->
 <div id="authScreen" class="r">
   <div style="background:#0B1B3A;padding:20px 16px;border-radius:0 0 28px 28px">
     <div style="font-size:28px;font-weight:900;color:#fff;letter-spacing:.5px;text-align:center">DERA<span style="color:#D9AE5F">LEX</span></div>
@@ -174,17 +138,15 @@ body{
   </div>
 </div>
 
-<!-- ===== APP SCREEN ===== -->
+<!-- APP -->
 <div id="appScreen" class="r hidden">
-
-  <!-- HEADER -->
   <div style="background:#0B1B3A;padding:14px 16px 16px;border-radius:0 0 24px 24px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;z-index:100">
     <div style="display:flex;align-items:center;justify-content:space-between">
       <div style="font-size:24px;font-weight:900;color:#fff;letter-spacing:.5px;cursor:pointer" onclick="showTab('accueil')">DERA<span style="color:#D9AE5F">LEX</span></div>
       <div style="display:flex;gap:8px">
         <button class="ib" aria-label="Notifikasyon" style="background:#D9AE5F;box-shadow:0 0 0 4px rgba(217,174,95,.28)" onclick="askNotifPerm()">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B3A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg>
-          <span id="notifCount" class="notif-badge">3</span>
+          <span id="notifCount" class="notif-badge">0</span>
         </button>
         <button class="ib" aria-label="Favori" style="background:rgba(255,255,255,.12)" onclick="showFavs()">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
@@ -202,9 +164,8 @@ body{
     </div>
   </div>
 
-  <!-- ===== TAB AKÈY ===== -->
+  <!-- AKÈY -->
   <div id="tab-accueil">
-
     <div class="c" id="dkNotifCard" style="margin:14px 16px 0;padding:14px;display:flex;flex-direction:column;gap:12px;border:1px solid #D9AE5F">
       <div style="display:flex;gap:12px;align-items:center">
         <div style="width:44px;height:44px;border-radius:14px;background:#0B1B3A;display:flex;align-items:center;justify-content:center;flex:none">
@@ -226,7 +187,7 @@ body{
     </div>
 
     <div style="padding:14px 16px 0">
-      <div style="border-radius:20px;background:#0B1B3A;padding:20px 18px;display:flex;flex-direction:column;gap:10px;height:180px;box-sizing:border-box;justify-content:center;position:relative;overflow:hidden">
+      <div style="border-radius:20px;background:#0B1B3A;padding:20px 18px;display:flex;flex-direction:column;gap:10px;height:180px;justify-content:center;position:relative;overflow:hidden">
         <span style="position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:80px;background:#D9AE5F;opacity:.22"></span>
         <span id="heroTag" style="align-self:flex-start;background:#E53935;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;position:relative">VANT FLASH · AYITI</span>
         <div id="heroTitle" style="font-size:25px;font-weight:800;color:#fff;line-height:1.15;position:relative">Rabè jiska <span style="color:#D9AE5F">40%</span><br>sou nouvo koleksyon</div>
@@ -247,7 +208,7 @@ body{
     </div>
 
     <div class="s">
-      <div class="h">Kategori yo<a onclick="showTab('kategori')" style="font-size:13px;font-weight:600;color:#8A6416;text-decoration:none;cursor:pointer">Gade tout</a></div>
+      <div class="h">Kategori yo<a onclick="showTab('kategori')" style="font-size:13px;font-weight:600;color:#8A6416;cursor:pointer">Gade tout</a></div>
       <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">
         <div class="cat" onclick="filterCat('Rad')"><div class="cc">👕</div>Rad</div>
         <div class="cat" onclick="filterCat('Sak')"><div class="cc">👜</div>Sak</div>
@@ -273,14 +234,14 @@ body{
     </div>
 
     <div class="s">
-      <div class="h"><span>Rekonpans chak jou</span><span id="ptsLabel" style="font-size:13px;font-weight:700;color:#8A6416">120 pwen</span></div>
+      <div class="h"><span>Rekonpans chak jou</span><span id="ptsLabel" style="font-size:13px;font-weight:700;color:#8A6416">0 pwen</span></div>
       <div class="c" style="padding:14px;display:flex;flex-direction:column;gap:12px">
         <div id="rewardDots" style="display:flex;justify-content:space-between"></div>
         <button class="btn-navy" id="checkinBtn" onclick="doCheckin()">Pran 10 pwen jodi a</button>
       </div>
       <div style="margin-top:12px;border-radius:16px;background:#0B1B3A;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px">
         <div>
-          <div style="font-size:12px;color:#C9CFDC">Kòd premye kòmand</div>
+          <div style="font-size:12px;color:#C9CFDC">Koupon premye kòmand</div>
           <div style="font-size:20px;font-weight:800;color:#D9AE5F;letter-spacing:1px">DERALEX10</div>
           <div style="font-size:12px;color:#fff" id="homeRefLine">10% rabè. Envite yon zanmi, nou de jwenn kredi.</div>
           <div style="font-size:11px;color:#D9AE5F;margin-top:2px" id="homeRefCode"></div>
@@ -314,12 +275,12 @@ body{
           <span>✅ Done ou yo pwoteje, nou pa kenbe kat bank</span>
           <span>✅ Retou aksepte nan 7 jou</span>
         </div>
-        <div style="font-size:12px;color:#C9CFDC">Adrès: Pòtoprens, Ayiti. Tel: +509 4155 2386. Facebook, TikTok, Instagram.</div>
+        <div style="font-size:12px;color:#C9CFDC">Adrès: Pòtoprens, Ayiti. Tel: +509 3769 8893. Facebook, TikTok, Instagram.</div>
       </div>
     </div>
   </div>
 
-  <!-- ===== KATEGORI ===== -->
+  <!-- KATEGORI -->
   <div id="tab-kategori" class="hidden" style="padding:14px 16px">
     <h2 style="font-size:18px;margin-bottom:10px">Kategori & Filtè</h2>
     <div class="box">
@@ -347,13 +308,13 @@ body{
     <div class="g" id="catProductGrid"></div>
   </div>
 
-  <!-- ===== DETAY ===== -->
+  <!-- DETAY -->
   <div id="tab-detail" class="hidden" style="padding:14px 16px">
     <button class="back-btn" onclick="showTab('accueil')">← Retounen</button>
     <div id="detailContent"></div>
   </div>
 
-  <!-- ===== PANYE ===== -->
+  <!-- PANYE -->
   <div id="tab-cart" class="hidden" style="padding:14px 16px">
     <h2 style="font-size:18px;margin-bottom:10px">🛍️ Panye Mwen</h2>
     <div id="cartItems"></div>
@@ -366,7 +327,7 @@ body{
     </div>
   </div>
 
-  <!-- ===== CHECKOUT ===== -->
+  <!-- CHECKOUT -->
   <div id="tab-checkout" class="hidden" style="padding:14px 16px">
     <button class="back-btn" onclick="showTab('cart')">← Panye</button>
     <h2 style="font-size:18px;margin-bottom:10px">📦 Kòmand & Peman</h2>
@@ -387,7 +348,7 @@ body{
       </div>
     </div>
     <div class="box">
-      <strong style="font-size:14px">🎟️ Kòd Kipon / Rabè</strong>
+      <strong style="font-size:14px">🎟️ Kòd Koupon / Rabè</strong>
       <div style="display:flex;gap:6px;margin-top:6px">
         <input class="input" id="coCoupon" placeholder="Egz: DERALEX10" style="margin:0;text-transform:uppercase">
         <button class="btn-gold" style="width:105px;height:40px;padding:0" onclick="applyCoupon()">APLIKE</button>
@@ -403,7 +364,7 @@ body{
     <div class="box">
       <strong style="font-size:14px">💳 Peman Manyèl (MonCash / NatCash)</strong>
       <div class="steps">
-        <div class="step done"><span class="ic">1</span> Voye total la sou nimewo: <b>+509 4155 2386</b></div>
+        <div class="step done"><span class="ic">1</span> Voye total la sou nimewo: <b>+509 3769 8893</b></div>
         <div class="step done"><span class="ic">2</span> Ekri nimewo tranzaksyon an</div>
         <div class="step done"><span class="ic">3</span> Chwazi foto prèv peman an</div>
       </div>
@@ -412,18 +373,18 @@ body{
       <div id="proofPreview" style="margin-bottom:8px"></div>
       <p style="font-size:11px;color:#C62828;margin-bottom:8px">⏱️ Kòmand ou ap anile otomatikman si peman an pa verifye nan 24 èdtan.</p>
       <button class="btn-gold" onclick="submitOrder()">VOYE KÒMAND LAN</button>
-      <button class="btn-wa" onclick="window.open('https://wa.me/50941552386?text=Bonjou%20DERALEX%2C%20m%20vle%20voye%20prèv%20peman%20mwen','_blank')">💬 Voye prèv sou WhatsApp</button>
+      <button class="btn-wa" onclick="window.open('https://wa.me/50937698893?text=Bonjou%20DERALEX%2C%20m%20vle%20voye%20prèv%20peman%20mwen','_blank')">💬 Voye prèv sou WhatsApp</button>
     </div>
   </div>
 
-  <!-- ===== KONT MWEN ===== -->
+  <!-- KONT -->
   <div id="tab-account" class="hidden" style="padding:14px 16px">
     <h2 style="font-size:18px;margin-bottom:10px">👤 Kont & Swivi Kòmand</h2>
     <div class="box" id="userBox"></div>
     <div class="box" id="refBoxAccount"></div>
     <div class="h" style="margin-top:10px">Kòmand Mwen yo</div>
     <div id="ordersList"></div>
-    <div class="h" style="margin-top:14px">💬 Chat ak Admin</div>
+    <div class="h" style="margin-top:14px">💬 Chat ak Admin <span id="chatBadge" class="msg-badge hidden">0</span></div>
     <div id="chatBox" class="chat-box"></div>
     <div style="display:flex;gap:6px">
       <input class="input" id="chatInput" placeholder="Ekri mesaj..." style="margin:0">
@@ -435,24 +396,21 @@ body{
     </div>
   </div>
 
-  <!-- ===== ADMIN ===== -->
+  <!-- ADMIN -->
   <div id="tab-admin" class="hidden" style="padding:14px 16px">
     <button class="back-btn" onclick="showTab('account')">← Kont</button>
     <h2 style="font-size:18px;margin-bottom:10px">🔐 Admin DERALEX</h2>
-
     <div class="tabs">
       <button class="tab active" onclick="adminTab('orders')">Kòmand</button>
       <button class="tab" onclick="adminTab('products')">Pwodwi</button>
       <button class="tab" onclick="adminTab('users')">Kliyan</button>
-      <button class="tab" onclick="adminTab('coupons')">Kipon</button>
+      <button class="tab" onclick="adminTab('coupons')">Koupon</button>
       <button class="tab" onclick="adminTab('reports')">Rapò</button>
     </div>
-
     <div id="admin-orders">
       <div class="h">Kòmand & Peman yo</div>
       <div id="adminOrders"></div>
     </div>
-
     <div id="admin-products" class="hidden">
       <div class="h">➕ Ajoute Pwodwi Reyèl</div>
       <div class="box">
@@ -470,9 +428,8 @@ body{
         <input class="input" type="file" id="pImgFile" accept="image/*" onchange="handleProductImg(event)">
         <div id="pImgPreview" style="margin-bottom:8px"></div>
         <input class="input" id="pImg" placeholder="Oswa mete yon lyen foto (URL)">
-        <label style="font-size:13px;font-weight:700;display:block;margin-bottom:4px">🎬 Chwazi Videyo Pwodwi (Opsyonèl):</label>
-        <input class="input" type="file" id="pVideoFile" accept="video/*" onchange="handleProductVideo(event)">
-        <div id="pVideoPreview" style="margin-bottom:6px;font-size:12px;color:#0B1B3A"></div>
+        <label style="font-size:13px;font-weight:700;display:block;margin-bottom:4px">🎬 Videyo Pwodwi (Opsyonèl):</label>
+        <input class="input" id="pVideo" placeholder="Lyen videyo (URL mp4)">
         <button class="btn-gold" onclick="addProduct()">+ AJOUTE PWODWI A</button>
       </div>
       <div class="h" style="margin-top:14px">
@@ -481,31 +438,33 @@ body{
       </div>
       <div id="adminStockList"></div>
     </div>
-
     <div id="admin-users" class="hidden">
-      <div class="h">👥 Kliyan, Kredi & Kòd Referans</div>
+      <div class="h">👥 Kliyan, Kredi & Chat</div>
       <div id="adminUsersBox"></div>
-      <div class="h" style="margin-top:14px">💬 Reponn Kliyan (Chat)</div>
+      <div class="h" style="margin-top:14px">💬 Chat ak <span id="adminChatUserLabel">Kliyan</span></div>
       <div id="adminChatBox" class="chat-box"></div>
       <div style="display:flex;gap:6px;margin-bottom:14px">
         <input class="input" id="adminChatInput" placeholder="Reponn kliyan an..." style="margin:0">
         <button class="btn-gold" style="width:75px;height:40px;padding:0" onclick="sendAdminMsg()">➤</button>
       </div>
+      <div class="h" style="margin-top:14px">📋 Dènye Aktivite Kliyan yo</div>
+      <div id="adminActivityBox"></div>
     </div>
-
     <div id="admin-coupons" class="hidden">
-      <div class="h">🎟️ Kipon</div>
+      <div class="h">🎟️ Koupon</div>
       <div class="box">
         <input class="input" id="cpCode" placeholder="Kòd (egz: DERALEX10)">
-        <input class="input" id="cpType" placeholder="Tip (percent/fixed)">
-        <input class="input" id="cpValue" type="number" placeholder="Valè (%)">
+        <select class="input" id="cpType">
+          <option value="percent">Pousantaj (%)</option>
+          <option value="fixed">Montan fiks (HTG)</option>
+        </select>
+        <input class="input" id="cpValue" type="number" placeholder="Valè">
         <input class="input" id="cpMin" type="number" placeholder="Minimòm HTG">
-        <input class="input" id="cpMax" type="number" placeholder="Maksimòm HTG">
-        <button class="btn-gold" onclick="addCoupon()">+ AJOUTE KIPON</button>
+        <input class="input" id="cpMax" type="number" placeholder="Maksimòm rabè HTG">
+        <button class="btn-gold" onclick="addCoupon()">+ AJOUTE KOUPON</button>
       </div>
       <div id="adminCouponsList"></div>
     </div>
-
     <div id="admin-reports" class="hidden">
       <div class="h">📊 Rapò & Estatistik</div>
       <div class="stat-grid" id="adminStats"></div>
@@ -516,7 +475,7 @@ body{
     </div>
   </div>
 
-  <!-- ===== BOTTOM NAV ===== -->
+  <!-- BOTTOM NAV -->
   <div style="background:#0B1B3A;height:68px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;border-radius:20px 20px 0 0;position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;z-index:100">
     <button class="nv on" id="nav-accueil" onclick="showTab('accueil')">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 12 3l9 8v10H3z"/></svg>Akèy
@@ -532,15 +491,25 @@ body{
     </button>
   </div>
 
-  <button class="wa-float" aria-label="Kontakte nou sou WhatsApp" onclick="window.open('https://wa.me/50941552386?text=Bonjou%20DERALEX','_blank')">
+  <button class="wa-float" aria-label="WhatsApp" onclick="window.open('https://wa.me/50937698893?text=Bonjou%20DERALEX','_blank')">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </button>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script>
-// ============================================================
-// DERALEX — KÒD PRENSIPAL (localStorage + tout fonksyon yo)
-// ============================================================
+const firebaseConfig = {
+  apiKey: "AIzaSyDnDuLE89UNsDC88MzYpPkTPObu15BU1Rc",
+  authDomain: "deralex-app-2.firebaseapp.com",
+  databaseURL: "https://deralex-app-2-default-rtdb.firebaseio.com",
+  projectId: "deralex-app-2",
+  storageBucket: "deralex-app-2.firebasestorage.app",
+  messagingSenderId: "198213634310",
+  appId: "1:198213634310:web:f3d2f9266c35ed44eb3687"
+};
+firebase.initializeApp(firebaseConfig);
+const rtdb = firebase.database();
 
 const CFG = {
   REF_BONUS: 100,
@@ -549,35 +518,37 @@ const CFG = {
   COUPON_MAX: 500,
   COUPON_MIN: 1000,
   FREE_SHIP_MIN: 3500,
+  ADMIN_PHONE: '50937698893',
   ADMIN_CODE: '1234',
+  PAY_PHONE: '+509 3769 8893',
   ZONE_FEES: {'Pòtoprens':200,'Delmas':250,'Petyonvil':300,'Lòt zòn':350},
   PAGE_SIZE: 20,
   POINTS_PER_HTG: 1
 };
 
-const STORE_KEY = 'deralex_v5';
-let state = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
-  loggedUser: null, cart: [], favs: [], products: [], orders: [], messages: [],
-  reviews: [], users: [], coupons: [], proofImg: '', adminLogs: []
+let state = {
+  loggedUser: null, cart: [], favs: [], products: [], orders: [], reviews: [],
+  users: [], coupons: [], chats: {}, activity: [], proofImg: ''
 };
-['favs','products','orders','messages','reviews','users','coupons','adminLogs'].forEach(k=>{ if(!state[k]) state[k]=[]; });
-function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
-
+state.cart = JSON.parse(localStorage.getItem('deralex_cart') || '[]');
+state.favs = JSON.parse(localStorage.getItem('deralex_favs') || '[]');
 let currentCat = '', currentDetailId = null, selectedSize = '', selectedColor = '', selectedQty = 1;
-let newProductImg = '', newProductVideo = null, appliedCoupon = null, useCredit = false, submitting = false, slideIdx = 0;
-let pageOffset = 0, currentFilteredProducts = [];
+let newProductImg = '', appliedCoupon = null, useCredit = false, submitting = false, slideIdx = 0;
+let pageOffset = 0, currentFilteredProducts = [], adminChatUid = null;
+let chatLastSeen = Number(localStorage.getItem('deralex_chat_seen') || 0);
 
-function toast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.remove('hidden');
-  clearTimeout(window.__tt); window.__tt = setTimeout(() => t.classList.add('hidden'), 2600);
-}
 const toArr = v => !v ? [] : (Array.isArray(v) ? v : Object.values(v));
 const fmt = n => Number(n || 0).toLocaleString('fr-FR') + ' HTG';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const nowTs = () => Date.now();
+const cleanPhone = p => String(p || '').replace(/\D/g, '');
+function isAdminPhone(p){ const c = cleanPhone(p); return c.includes(CFG.ADMIN_PHONE) || c.endsWith('37698893'); }
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(window.__tt); window.__tt = setTimeout(() => t.classList.add('hidden'), 2800);
+}
 
-// NOTIFIKASYON
 let audioCtx = null;
 function playBeep(){
   try{
@@ -592,11 +563,31 @@ function playBeep(){
     o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.4);
   } catch(e){}
 }
-function sendNotify(title, body){
+function notifyAction(title, body, opts={}){
   try{ if (navigator.vibrate) navigator.vibrate([180, 80, 180]); } catch(e){}
-  playBeep(); toast(title + ' — ' + body);
+  playBeep();
+  toast(title + ' — ' + body);
   if ('Notification' in window && Notification.permission === 'granted'){
     try{ new Notification(title, { body: body }); } catch(e){}
+  }
+  if (opts.toChat && state.loggedUser && state.loggedUser.id){
+    const uid = String(state.loggedUser.id);
+    rtdb.ref('chats/' + uid).push({
+      from: opts.from || 'system',
+      text: body,
+      at: nowTs(),
+      date: new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})
+    });
+  }
+  if (opts.toAdmin !== false){
+    rtdb.ref('activity').push({
+      uid: state.loggedUser ? state.loggedUser.id : 0,
+      name: state.loggedUser ? state.loggedUser.name : 'Kliyan',
+      phone: state.loggedUser ? state.loggedUser.phone : '',
+      action: title,
+      details: body,
+      at: nowTs()
+    });
   }
 }
 function askNotifPerm(){
@@ -605,20 +596,89 @@ function askNotifPerm(){
   Notification.requestPermission().then(p => {
     if (p === 'granted'){
       const nc = document.getElementById('dkNotifCard'); if (nc) nc.style.display = 'none';
-      sendNotify('DERALEX', 'Notifikasyon ou aktive!');
+      notifyAction('DERALEX', 'Notifikasyon ou aktive!', {toAdmin:false});
     }
   });
 }
 function snoozeNotif(){
   localStorage.setItem('deralex_snooze', String(Date.now() + 864e5));
   const nc = document.getElementById('dkNotifCard'); if (nc) nc.style.display = 'none';
+  toast('Nou pral raple w demen.');
 }
 if ((('Notification' in window) && Notification.permission === 'granted') ||
     Number(localStorage.getItem('deralex_snooze') || 0) > Date.now()){
   const nc = document.getElementById('dkNotifCard'); if (nc) nc.style.display = 'none';
 }
 
-// AUTH
+rtdb.ref('products').on('value', s => {
+  state.products = toArr(s.val()).sort((x, y) => Number(y.id) - Number(x.id));
+  renderAllHome();
+  if (!document.getElementById('tab-kategori').classList.contains('hidden')) renderCatProducts();
+  if (!document.getElementById('tab-admin').classList.contains('hidden')) renderAdminStock();
+});
+rtdb.ref('users').on('value', s => {
+  state.users = toArr(s.val());
+  if (state.loggedUser){
+    const fresh = state.users.find(u => String(u.id) === String(state.loggedUser.id));
+    if (fresh){ state.loggedUser = Object.assign({}, state.loggedUser, fresh); localStorage.setItem('deralex_user', JSON.stringify(state.loggedUser)); updateHomeRef(); updateAccountRef(); }
+  }
+  if (!document.getElementById('tab-admin').classList.contains('hidden')) renderAdminUsers();
+});
+rtdb.ref('orders').on('value', s => {
+  state.orders = toArr(s.val()).sort((a, b) => Number(b.id) - Number(a.id));
+  renderHomeTrack(); updateBadges();
+  if (!document.getElementById('tab-account').classList.contains('hidden')) renderAccount();
+  if (!document.getElementById('tab-admin').classList.contains('hidden')) { renderAdmin(); renderAdminStats(); }
+});
+rtdb.ref('reviews').on('value', s => {
+  state.reviews = toArr(s.val());
+  renderHomeReviews();
+});
+rtdb.ref('coupons').on('value', s => {
+  state.coupons = toArr(s.val());
+  if (!document.getElementById('tab-admin').classList.contains('hidden')) renderAdminCoupons();
+});
+rtdb.ref('activity').limitToLast(50).on('value', s => {
+  state.activity = toArr(s.val()).sort((a,b) => Number(b.at) - Number(a.at));
+  if (!document.getElementById('tab-admin').classList.contains('hidden')) renderAdminActivity();
+});
+
+let chatRef = null;
+function listenChatForUser(uid){
+  if (chatRef){ chatRef.off(); chatRef = null; }
+  if (!uid) return;
+  chatRef = rtdb.ref('chats/' + uid);
+  chatRef.on('value', s => {
+    state.chats[uid] = toArr(s.val()).sort((a,b)=>Number(a.at)-Number(b.at));
+    renderChat();
+    if (adminChatUid && String(adminChatUid) === String(uid)) renderAdminChat();
+    checkNewMessages();
+  });
+}
+function checkNewMessages(){
+  if (!state.loggedUser) return;
+  const uid = String(state.loggedUser.id);
+  const msgs = state.chats[uid] || [];
+  const incoming = msgs.filter(m => (m.from === 'admin' || m.from === 'system') && Number(m.at) > chatLastSeen);
+  if (incoming.length > 0 && Date.now() - chatLastSeen > 2000){
+    const last = incoming[incoming.length - 1];
+    try{ if (navigator.vibrate) navigator.vibrate([150, 70, 150]); } catch(e){}
+    playBeep();
+    toast('💬 Admin: ' + last.text.slice(0, 50));
+    if ('Notification' in window && Notification.permission === 'granted'){
+      try{ new Notification('DERALEX — Mesaj nouvo', { body: last.text }); } catch(e){}
+    }
+    chatLastSeen = nowTs();
+    localStorage.setItem('deralex_chat_seen', String(chatLastSeen));
+  }
+  const badge = document.getElementById('chatBadge');
+  if (badge){
+    const unread = msgs.filter(m => (m.from === 'admin' || m.from === 'system') && Number(m.at) > chatLastSeen).length;
+    if (unread > 0){ badge.textContent = unread; badge.classList.remove('hidden'); }
+    else badge.classList.add('hidden');
+  }
+}
+
 function switchAuth(m){
   document.getElementById('loginForm').classList.toggle('hidden', m !== 'login');
   document.getElementById('regForm').classList.toggle('hidden', m !== 'reg');
@@ -639,31 +699,50 @@ function doRegister(){
   const pass = document.getElementById('rgPass').value.trim();
   const refCode = (document.getElementById('rgRef').value || '').trim().toUpperCase();
   if (!name || !phone || !pass) return toast('Ranpli non, telefòn ak modpas.');
-  if (state.users.some(u => u.phone === phone)) return toast('Telefòn sa deja gen kont.');
-  const ref = refCode ? state.users.find(u => u.referralCode === refCode) : null;
+  if (state.users.some(u => cleanPhone(u.phone) === cleanPhone(phone))) return toast('Telefòn sa deja gen kont.');
+  const ref = refCode ? state.users.find(u => (u.referralCode || '').toUpperCase() === refCode) : null;
+  const id = nowTs();
   const u = {
-    id: nowTs(), name, phone, email, zone, addr, pass, role: 'kliyan',
-    referralCode: genRef(name, phone, nowTs()),
+    id, name, phone, email, zone, addr, pass,
+    role: isAdminPhone(phone) ? 'admin' : 'kliyan',
+    referralCode: genRef(name, phone, id),
     referredBy: ref ? ref.id : null, referredByName: ref ? ref.name : '',
     credit: 0, points: 0, couponUsed: false, hasOrder: false,
     date: new Date().toLocaleDateString('fr-FR')
   };
-  state.users.push(u);
-  state.loggedUser = u; save(); enterApp();
-  if (ref) setTimeout(() => toast('🎉 Kòd referans valab! Ou resevwa ' + fmt(CFG.REF_BONUS) + ' kredi apre premye kòmand.'), 350);
+  rtdb.ref('users/' + id).set(u).then(() => {
+    state.loggedUser = u;
+    localStorage.setItem('deralex_user', JSON.stringify(u));
+    rtdb.ref('chats/' + id).push({
+      from: 'admin',
+      text: '👋 Byenvini ' + name + ' nan DERALEX! Nou la pou ede w ak nenpòt kesyon.',
+      at: nowTs(), date: new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})
+    });
+    notifyAction('✅ Kont kreye', 'Byenvini ' + name + '! Kont ou kreye ak siksè.', {toAdmin:true, toChat:false});
+    listenChatForUser(id);
+    enterApp();
+    if (ref) setTimeout(() => toast('🎉 Kòd referans valab! Ou resevwa ' + fmt(CFG.REF_BONUS) + ' kredi apre premye kòmand.'), 500);
+  }).catch(e => toast('Erè: ' + e.message));
 }
 function doLogin(){
   const login = document.getElementById('liPhone').value.trim();
   const pass = document.getElementById('liPass').value.trim();
   if (!login || !pass) return toast('Antre telefòn/imèl ak modpas.');
-  const u = state.users.find(x => (x.phone === login || x.email === login) && x.pass === pass);
+  const u = state.users.find(x => (cleanPhone(x.phone) === cleanPhone(login) || x.email === login) && x.pass === pass);
   if (!u) return toast('Kont oswa modpas pa bon.');
-  state.loggedUser = u; save(); enterApp();
+  state.loggedUser = u;
+  localStorage.setItem('deralex_user', JSON.stringify(u));
+  listenChatForUser(u.id);
+  enterApp();
+  notifyAction('✅ Konekte', 'Ou konekte ak siksè, ' + u.name + '!', {toAdmin:true, toChat:false});
 }
 function doLogout(){
-  state.loggedUser = null; save();
+  const name = state.loggedUser ? state.loggedUser.name : '';
+  state.loggedUser = null;
+  localStorage.removeItem('deralex_user');
   document.getElementById('appScreen').classList.add('hidden');
   document.getElementById('authScreen').classList.remove('hidden');
+  toast('👋 Ou dekonekte. N ap tann ou, ' + name + '!');
 }
 function enterApp(){
   document.getElementById('authScreen').classList.add('hidden');
@@ -674,11 +753,11 @@ function enterApp(){
     if (document.getElementById('coPhone')) document.getElementById('coPhone').value = u.phone || '';
     if (document.getElementById('coZone') && u.zone) document.getElementById('coZone').value = u.zone;
     if (document.getElementById('coAddress')) document.getElementById('coAddress').value = u.addr || '';
+    listenChatForUser(u.id);
   }
   renderAllHome(); showTab('accueil');
 }
 
-// NAVIGASYON
 function showTab(t){
   ['accueil','kategori','detail','cart','checkout','account','admin'].forEach(x => {
     const e = document.getElementById('tab-' + x); if (e) e.classList.add('hidden');
@@ -687,8 +766,8 @@ function showTab(t){
   document.querySelectorAll('.nv').forEach(b => b.classList.remove('on'));
   const n = document.getElementById('nav-' + t); if (n) n.classList.add('on');
   if (t === 'cart') renderCart();
-  if (t === 'account'){ renderAccount(); updateAccountRef(); }
-  if (t === 'admin'){ renderAdmin(); renderAdminUsers(); renderAdminStock(); renderAdminChat(); renderAdminStats(); renderAdminCoupons(); }
+  if (t === 'account'){ renderAccount(); updateAccountRef(); renderChat(); }
+  if (t === 'admin'){ renderAdmin(); renderAdminUsers(); renderAdminStock(); renderAdminStats(); renderAdminCoupons(); renderAdminActivity(); }
   if (t === 'kategori') renderCatProducts();
   if (t === 'checkout') updateCheckoutTotal();
   if (t === 'accueil') renderAllHome();
@@ -707,7 +786,6 @@ function updateBadges(){
   updateShip();
 }
 
-// RABÈ / FAVORIS / HERO / TIMER
 function discInfo(p){
   const pr = Number(p.price || 0), old = Number(p.oldPrice || 0);
   if (old > pr && pr > 0) return { on:true, pct: Math.round(((old - pr) / old) * 100), old };
@@ -717,7 +795,10 @@ function toggleFav(id, ev){
   if (ev) ev.stopPropagation(); id = String(id);
   if (state.favs.includes(id)) state.favs = state.favs.filter(x => x !== id);
   else state.favs.push(id);
-  save(); renderAllHome();
+  localStorage.setItem('deralex_favs', JSON.stringify(state.favs));
+  const p = state.products.find(x => String(x.id) === id);
+  toast(state.favs.includes(id) ? '❤️ ' + (p ? p.name : 'Pwodwi') + ' ajoute nan favoris!' : '🤍 Retire nan favoris.');
+  renderAllHome();
   if (!document.getElementById('tab-kategori').classList.contains('hidden')) renderCatProducts();
 }
 function showFavs(){
@@ -752,27 +833,20 @@ setInterval(() => {
   if (s) s.textContent = String(d % 60).padStart(2, '0');
 }, 1000);
 
-// RENDER
 function renderAllHome(){
   renderFlash(); renderProducts(); updateShip(); renderRewards();
   updateHomeRef(); renderHomeTrack(); renderHomeReviews(); updateBadges();
 }
 function renderFlash(){
   const el = document.getElementById('flashSale'); if (!el) return;
-  const list = state.products.filter(p => Number(p.stock) > 0).sort((a,b)=>b.id-a.id).slice(0, 4);
-  if (!list.length){ el.innerHTML = '<div class="c" style="padding:12px;font-size:12px;color:#666;grid-column:1/-1">Poko gen pwodwi an stòk.</div>'; return; }
+  const list = state.products.filter(p => Number(p.stock) > 0).slice(0, 4);
+  if (!list.length){ el.innerHTML = '<div class="c" style="padding:12px;font-size:12px;color:#666;grid-column:1/-1">Poko gen pwodwi. Admin ap ajoute yo.</div>'; return; }
   el.innerHTML = list.map(p => {
     const d = discInfo(p), st = Number(p.stock || 0), pct = Math.min(100, Math.max(25, st * 8));
     return `<div class="c p" onclick="openDetail(${p.id})">
-      <div class="ph">
-        <img src="${p.img}" loading="lazy">
-        ${d.on ? `<span class="bd">-${d.pct}%</span>` : ''}
-      </div>
+      <div class="ph"><img src="${p.img}" loading="lazy">${d.on ? `<span class="bd">-${d.pct}%</span>` : ''}</div>
       <div class="t">${esc(p.name)}</div>
-      <div style="display:flex;gap:6px;align-items:baseline">
-        <span class="pr">${fmt(p.price)}</span>
-        ${d.on ? `<span class="o">${Number(d.old).toLocaleString()}</span>` : ''}
-      </div>
+      <div style="display:flex;gap:6px;align-items:baseline"><span class="pr">${fmt(p.price)}</span>${d.on ? `<span class="o">${Number(d.old).toLocaleString()}</span>` : ''}</div>
       <div class="prog"><div style="width:${pct}%"></div></div>
       <span class="n">Sèlman ${st} rete</span>
     </div>`;
@@ -783,39 +857,24 @@ function cardHtml(p){
   const fav = state.favs.includes(String(p.id));
   const rev = Number(p.reviews || 0);
   return `<div class="c p">
-    <div class="ph">
-      <img src="${p.img}" loading="lazy" onclick="openDetail(${p.id})">
-      ${d.on ? `<span class="bd">-${d.pct}%</span>` : ''}
-      <button class="favb" onclick="toggleFav(${p.id},event)">${fav ? '❤️' : '🤍'}</button>
-    </div>
+    <div class="ph"><img src="${p.img}" loading="lazy" onclick="openDetail(${p.id})">${d.on ? `<span class="bd">-${d.pct}%</span>` : ''}<button class="favb" onclick="toggleFav(${p.id},event)">${fav ? '❤️' : '🤍'}</button></div>
     <div class="t" onclick="openDetail(${p.id})">${esc(p.name)}</div>
     <div style="display:flex;gap:4px;color:#8A6416;font-size:12px;font-weight:700">⭐ ${p.rating || 5} <span class="n">(${rev} revizyon)</span></div>
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <span style="font-size:16px;font-weight:800">${fmt(p.price)}</span>
-      <button onclick="quickAdd(${p.id})" style="width:44px;height:44px;border-radius:22px;background:#D9AE5F;color:#0B1B3A;font-size:22px;font-weight:700">+</button>
-    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:16px;font-weight:800">${fmt(p.price)}</span><button onclick="quickAdd(${p.id})" style="width:44px;height:44px;border-radius:22px;background:#D9AE5F;color:#0B1B3A;font-size:22px;font-weight:700">+</button></div>
   </div>`;
 }
 function renderProducts(){
   const q = (document.getElementById('searchInput')?.value || '').toLowerCase();
-  const all = state.products.filter(p =>
-    !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)
-  ).sort((a,b)=>b.id-a.id);
-  currentFilteredProducts = all;
-  pageOffset = 0;
+  const all = state.products.filter(p => !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q));
+  currentFilteredProducts = all; pageOffset = 0;
   const g = document.getElementById('productGrid'); if (!g) return;
-  if (!all.length){
-    g.innerHTML = '<div class="c" style="padding:16px;font-size:13px;color:#666;grid-column:1/-1">Poko gen pwodwi.</div>';
-    document.getElementById('loadMoreBox').innerHTML = ''; return;
-  }
+  if (!all.length){ g.innerHTML = '<div class="c" style="padding:16px;font-size:13px;color:#666;grid-column:1/-1">Poko gen pwodwi. Admin ap ajoute yo nan Mòd Admin.</div>'; document.getElementById('loadMoreBox').innerHTML = ''; return; }
   g.innerHTML = all.slice(0, CFG.PAGE_SIZE).map(cardHtml).join('');
   updateLoadMore();
 }
 function updateLoadMore(){
   const box = document.getElementById('loadMoreBox'); if (!box) return;
-  if (currentFilteredProducts.length > CFG.PAGE_SIZE){
-    box.innerHTML = '<button class="btn-navy" onclick="loadMore()" style="width:auto;padding:0 30px">Chaje plis pwodwi</button>';
-  } else { box.innerHTML = ''; }
+  box.innerHTML = currentFilteredProducts.length > CFG.PAGE_SIZE ? '<button class="btn-navy" onclick="loadMore()" style="width:auto;padding:0 30px">Chaje plis</button>' : '';
 }
 function loadMore(){
   pageOffset += CFG.PAGE_SIZE;
@@ -825,29 +884,20 @@ function loadMore(){
   updateLoadMore();
 }
 let searchTimeout;
-function debouncedSearch(){
-  clearTimeout(searchTimeout);
-  searchTimeout = setTimeout(renderProducts, 250);
-}
-function filterCat(c){
-  currentCat = c; showTab('kategori'); renderCatProducts();
-}
+function debouncedSearch(){ clearTimeout(searchTimeout); searchTimeout = setTimeout(renderProducts, 250); }
+function filterCat(c){ currentCat = c; showTab('kategori'); renderCatProducts(); }
 function renderCatProducts(){
   const min = parseFloat(document.getElementById('fMin').value) || 0;
   const max = parseFloat(document.getElementById('fMax').value) || 9999999;
   const sort = document.getElementById('fSort').value;
-  let l = state.products.filter(p =>
-    (!currentCat || p.cat === currentCat) && Number(p.price) >= min && Number(p.price) <= max
-  );
+  let l = state.products.filter(p => (!currentCat || p.cat === currentCat) && Number(p.price) >= min && Number(p.price) <= max);
   if (sort === 'priceAsc') l.sort((a,b)=>a.price-b.price);
   else if (sort === 'priceDesc') l.sort((a,b)=>b.price-a.price);
   else if (sort === 'popular') l.sort((a,b)=>(b.sold||0)-(a.sold||0));
   else l.sort((a,b)=>b.id-a.id);
-  document.getElementById('catFilterInfo').textContent =
-    currentCat ? `Kategori: ${currentCat} (${l.length})` : `Tout pwodwi (${l.length})`;
+  document.getElementById('catFilterInfo').textContent = currentCat ? `Kategori: ${currentCat} (${l.length})` : `Tout pwodwi (${l.length})`;
   const g = document.getElementById('catProductGrid');
-  g.innerHTML = l.length ? l.map(cardHtml).join('') :
-    '<div class="c" style="padding:14px;grid-column:1/-1">Pa gen pwodwi nan kategori sa a.</div>';
+  g.innerHTML = l.length ? l.map(cardHtml).join('') : '<div class="c" style="padding:14px;grid-column:1/-1">Pa gen pwodwi nan kategori sa a.</div>';
 }
 function updateShip(){
   const sub = state.cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 0), 0);
@@ -858,36 +908,29 @@ function updateShip(){
   if (prog) prog.style.width = pct + '%';
 }
 
-// REKONPANS
-const RKEY = 'deralex_rewards_v5';
-let rstate = JSON.parse(localStorage.getItem(RKEY) || 'null') || { points:120, lastCheckin:'', streak: 0 };
+const RKEY = 'deralex_rewards';
+let rstate = JSON.parse(localStorage.getItem(RKEY) || 'null') || { points:0, lastCheckin:'', streak: 0 };
 function saveR(){ localStorage.setItem(RKEY, JSON.stringify(rstate)); }
 function renderRewards(){
   const pts = document.getElementById('ptsLabel'), dots = document.getElementById('rewardDots'), btn = document.getElementById('checkinBtn');
   if (!pts || !dots || !btn) return;
-  pts.textContent = (rstate.points + (state.loggedUser?.points || 0)) + ' pwen';
+  const total = (rstate.points || 0) + (state.loggedUser?.points || 0);
+  pts.textContent = total + ' pwen';
   const today = new Date().toISOString().slice(0, 10);
   const idx = Math.min(6, Math.max(0, rstate.streak || 0));
-  dots.innerHTML = [0,1,2,3,4,5,6].map(i =>
-    `<span class="dot ${i < idx ? 'dd' : ''}" style="${i === idx ? 'border:2px solid #D9AE5F;background:#fff;color:#0B1B3A' : ''}">${i + 1}</span>`
-  ).join('');
-  if (rstate.lastCheckin === today){
-    btn.textContent = '✔ Ou pran pwen jodi a deja'; btn.disabled = true;
-  } else {
-    btn.textContent = 'Pran 10 pwen jodi a'; btn.disabled = false;
-  }
+  dots.innerHTML = [0,1,2,3,4,5,6].map(i => `<span class="dot ${i < idx ? 'dd' : ''}" style="${i === idx ? 'border:2px solid #D9AE5F;background:#fff;color:#0B1B3A' : ''}">${i + 1}</span>`).join('');
+  if (rstate.lastCheckin === today){ btn.textContent = '✔ Ou pran pwen jodi a deja'; btn.disabled = true; }
+  else { btn.textContent = 'Pran 10 pwen jodi a'; btn.disabled = false; }
 }
 function doCheckin(){
   const today = new Date().toISOString().slice(0, 10);
-  if (rstate.lastCheckin === today) return;
+  if (rstate.lastCheckin === today) return toast('Ou pran pwen jodi a deja.');
   rstate.points += 10;
-  if (state.loggedUser){ state.loggedUser.points = (state.loggedUser.points || 0) + 10; save(); }
   if (rstate.streak < 7) rstate.streak++;
   rstate.lastCheckin = today; saveR(); renderRewards();
-  toast('+10 pwen! Total: ' + (rstate.points + (state.loggedUser?.points || 0)) + ' pwen');
+  notifyAction('🎁 +10 pwen', 'Total: ' + ((rstate.points || 0) + (state.loggedUser?.points || 0)) + ' pwen', {toAdmin:true, toChat:false});
 }
 
-// REFERANS
 function updateHomeRef(){
   const line = document.getElementById('homeRefLine'), codeEl = document.getElementById('homeRefCode');
   if (!line || !codeEl) return;
@@ -895,10 +938,7 @@ function updateHomeRef(){
   if (u){
     line.textContent = `Kredi ou: ${fmt(u.credit || 0)} · Pataje kòd ou, nou de jwenn ${fmt(CFG.REF_BONUS)}!`;
     codeEl.textContent = u.referralCode ? `Kòd ou: ${u.referralCode}` : '';
-  } else {
-    line.textContent = '10% rabè. Envite yon zanmi, nou de jwenn kredi.';
-    codeEl.textContent = '';
-  }
+  } else { line.textContent = '10% rabè. Envite yon zanmi, nou de jwenn kredi.'; codeEl.textContent = ''; }
 }
 function shareMyRef(){
   const code = (state.loggedUser && state.loggedUser.referralCode) ? state.loggedUser.referralCode : CFG.COUPON_CODE;
@@ -907,7 +947,7 @@ function shareMyRef(){
 }
 function copyRef(code){
   if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(code).then(() => toast('Kòd kopye!')).catch(() => prompt('Kopye kòd la:', code));
+    navigator.clipboard.writeText(code).then(() => toast('📋 Kòd kopye!')).catch(() => prompt('Kopye kòd la:', code));
   } else prompt('Kopye kòd la:', code);
 }
 function updateAccountRef(){
@@ -920,7 +960,6 @@ function updateAccountRef(){
     <div style="display:flex;gap:6px"><button class="btn-navy" style="height:40px;font-size:12px" onclick="copyRef('${esc(code)}')">📋 Kopye</button><button class="btn-wa" style="height:40px;font-size:12px;margin:0" onclick="shareMyRef()">💬 Pataje</button></div>`;
 }
 
-// SWIVI KÒMAND
 const ORDER_STEPS = [
   { key:'pending', label:'Peman ap tann', icon:'⏳' },
   { key:'confirmed', label:'Peman konfime', icon:'✅' },
@@ -928,40 +967,25 @@ const ORDER_STEPS = [
   { key:'shipped', label:'An livrezon', icon:'🚚' },
   { key:'delivered', label:'Livre', icon:'🏠' }
 ];
-function stepIndex(status){
-  const i = ORDER_STEPS.findIndex(s => s.key === status);
-  return i < 0 ? 0 : i;
-}
+function stepIndex(s){ const i = ORDER_STEPS.findIndex(x => x.key === s); return i < 0 ? 0 : i; }
+function orderStatusLabel(s){ return { pending:'Ap tann peman', confirmed:'Konfime', preparing:'Ap prepare', shipped:'An livrezon', delivered:'Livre', rejected:'Rejte' }[s] || s; }
 function renderHomeTrack(){
   const box = document.getElementById('homeOrderTrack'); if (!box) return;
   const u = state.loggedUser;
-  const l = state.orders.filter(o => u && (String(o.userId) === String(u.id) || o.phone === u.phone)).sort((a,b)=>b.id-a.id);
+  const l = state.orders.filter(o => u && (String(o.userId) === String(u.id) || cleanPhone(o.phone) === cleanPhone(u.phone)));
   if (!l.length){ box.innerHTML = '<span class="n">Poko gen kòmand. Lè w pase yon kòmand, w ap swiv li isit la.</span>'; return; }
   const o = l[0], idx = stepIndex(o.status);
   box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><span class="t">Kòmand #${String(o.id).slice(-4)}</span><span class="pill pill-b">${esc(orderStatusLabel(o.status))}</span></div>
-    <div style="display:flex;justify-content:space-between;gap:4px;margin-top:6px">${ORDER_STEPS.map((s, i) => `<div style="flex:1;text-align:center">
-      <div style="width:30px;height:30px;margin:0 auto;border-radius:50%;background:${i<=idx?'#0F6B3A':'#E9ECF3'};color:${i<=idx?'#fff':'#5B6472'};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800">${i<idx?'✓':s.icon}</div>
-      <div style="font-size:9px;margin-top:2px;color:${i<=idx?'#0B1B3A':'#5B6472'};font-weight:${i===idx?'800':'500'}">${esc(s.label)}</div>
-    </div>`).join('')}</div>
-    <span class="n">Ou pral resevwa yon mesaj WhatsApp lè peman an apwouve.</span>`;
-}
-function orderStatusLabel(s){
-  return { pending:'Ap tann peman', confirmed:'Konfime', preparing:'Ap prepare', shipped:'An livrezon', delivered:'Livre', rejected:'Rejte' }[s] || s;
+    <div style="display:flex;justify-content:space-between;gap:4px;margin-top:6px">${ORDER_STEPS.map((s, i) => `<div style="flex:1;text-align:center"><div style="width:30px;height:30px;margin:0 auto;border-radius:50%;background:${i<=idx?'#0F6B3A':'#E9ECF3'};color:${i<=idx?'#fff':'#5B6472'};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800">${i<idx?'✓':s.icon}</div><div style="font-size:9px;margin-top:2px;color:${i<=idx?'#0B1B3A':'#5B6472'};font-weight:${i===idx?'800':'500'}">${esc(s.label)}</div></div>`).join('')}</div>
+    <span class="n">Ou pral resevwa yon notifikasyon lè peman an apwouve.</span>`;
 }
 function renderHomeReviews(){
   const box = document.getElementById('homeReviews'); if (!box) return;
   const revs = toArr(state.reviews).slice(-1).reverse();
   if (!revs.length){ box.innerHTML = '<span class="n">Poko gen revi kliyan.</span>'; return; }
-  box.innerHTML = revs.map(r => `
-    <div style="display:flex;gap:10px;align-items:center">
-      <div style="width:46px;height:46px;border-radius:23px;background:#E9ECF3;display:flex;align-items:center;justify-content:center;font-weight:800">${esc((r.name || 'K')[0].toUpperCase())}</div>
-      <div><div class="t">${esc(r.name || 'Kliyan')}</div><span class="v">Achte verifye</span></div>
-    </div>
-    <div style="font-size:13px;line-height:1.45">${esc(r.text || '')}</div>
-  `).join('');
+  box.innerHTML = revs.map(r => `<div style="display:flex;gap:10px;align-items:center"><div style="width:46px;height:46px;border-radius:23px;background:#E9ECF3;display:flex;align-items:center;justify-content:center;font-weight:800">${esc((r.name || 'K')[0].toUpperCase())}</div><div><div class="t">${esc(r.name || 'Kliyan')}</div><span class="v">Achte verifye</span></div></div><div style="font-size:13px;line-height:1.45">${esc(r.text || '')}</div>`).join('');
 }
 
-// DETAY
 function openDetail(id){
   currentDetailId = id;
   const p = state.products.find(x => String(x.id) === String(id)); if (!p) return;
@@ -972,9 +996,8 @@ function openDetail(id){
   const d = discInfo(p), st = Number(p.stock || 0);
   document.getElementById('detailContent').innerHTML = `
     <div class="box">
-      <div class="ph" style="aspect-ratio:1/1;margin-bottom:8px">
-        <img src="${p.img}" onclick="openFullImg('${p.img}')">
-      </div>
+      <div class="ph" style="aspect-ratio:1/1;margin-bottom:8px"><img src="${p.img}" onclick="openFullImg('${p.img}')"></div>
+      ${p.video ? `<div class="vid-box"><div style="font-size:12px;color:#fff;background:#0B1B3A;padding:4px 8px">🎬 Videyo Pwodwi a</div><video controls playsinline preload="metadata" src="${p.video}"></video></div>` : ''}
       <h2 style="font-size:18px">${esc(p.name)}</h2>
       <div style="font-size:20px;font-weight:800;color:#C62828;margin:4px 0">${fmt(p.price)} ${d.on ? `<span class="o" style="margin-left:6px">${fmt(d.old)}</span> <span class="bd" style="position:static;display:inline-block">-${d.pct}%</span>` : ''}</div>
       <div class="n">Kategori: ${esc(p.cat)} | ⭐ ${p.rating || 5} (${p.reviews || 0} revi) | Vann: ${p.sold || 0}</div>
@@ -1027,11 +1050,11 @@ function addReview(pid){
   const n = document.getElementById('revName').value.trim() || 'Kliyan';
   const t = document.getElementById('revText').value.trim();
   if (!t) return toast('Ekri yon revi.');
-  state.reviews.push({ productId: pid, name: n, text: t, date: new Date().toLocaleDateString('fr-FR') });
-  save(); openDetail(pid);
+  rtdb.ref('reviews').push({ productId: pid, name: n, text: t, at: nowTs(), date: new Date().toLocaleDateString('fr-FR') });
+  notifyAction('⭐ Revi voye', 'Mèsi pou revi ou sou pwodwi a!', {toAdmin:true, toChat:false});
+  openDetail(pid);
 }
 
-// PANYE
 function quickAdd(id){
   const p = state.products.find(x => String(x.id) === String(id)); if (!p) return;
   addToCart(p.id, p.sizes ? p.sizes.split(',')[0] : 'Unique', p.colors ? p.colors.split(',')[0] : 'Standard', 1);
@@ -1044,7 +1067,9 @@ function addToCart(id, size, color, qty){
   const it = state.cart.find(c => c.key === key); const cur = it ? Number(it.qty) : 0;
   if (cur + qty > st) return toast('Stòk pa ase. Gen sèlman ' + st + ' disponib.');
   if (it) it.qty += qty; else state.cart.push({ key, id, name: p.name, price: Number(p.price), img: p.img, size, color, qty });
-  save(); updateBadges(); toast('Ajoute nan panye!');
+  localStorage.setItem('deralex_cart', JSON.stringify(state.cart));
+  updateBadges();
+  notifyAction('🛒 Panye', p.name + ' (' + qty + ') ajoute nan panye!', {toAdmin:true, toChat:false});
 }
 function renderCart(){
   const el = document.getElementById('cartItems'), sum = document.getElementById('cartSummary');
@@ -1074,25 +1099,42 @@ function changeCartQty(key, d){
   const it = state.cart.find(c => c.key === key); if (!it) return;
   if (d > 0){ const p = state.products.find(x => String(x.id) === String(it.id)); if (p && Number(it.qty) + d > Number(p.stock || 0)) return toast('Stòk pa ase.'); }
   it.qty += d; if (it.qty <= 0) state.cart = state.cart.filter(c => c.key !== key);
-  save(); renderCart(); updateBadges();
+  localStorage.setItem('deralex_cart', JSON.stringify(state.cart));
+  renderCart(); updateBadges();
 }
-function removeCart(key){ state.cart = state.cart.filter(c => c.key !== key); save(); renderCart(); updateBadges(); }
+function removeCart(key){
+  const it = state.cart.find(c => c.key === key);
+  state.cart = state.cart.filter(c => c.key !== key);
+  localStorage.setItem('deralex_cart', JSON.stringify(state.cart));
+  renderCart(); updateBadges();
+  if (it) toast('🗑️ ' + it.name + ' retire nan panye.');
+}
 
-// CHECKOUT
-async function applyCoupon(){
+function applyCoupon(){
   const info = document.getElementById('coCouponInfo');
   const code = (document.getElementById('coCoupon').value || '').trim().toUpperCase();
   appliedCoupon = null;
-  if (!code){ info.textContent = 'Antre yon kòd kipon.'; info.style.color = '#C62828'; updateCheckoutTotal(); return; }
-  if (code !== CFG.COUPON_CODE){ info.textContent = 'Kòd kipon sa a pa bon.'; info.style.color = '#C62828'; updateCheckoutTotal(); return; }
+  if (!code){ info.textContent = 'Antre yon kòd koupon.'; info.style.color = '#C62828'; updateCheckoutTotal(); return; }
   const sub = state.cart.reduce((s, i) => s + Number(i.price) * Number(i.qty), 0);
-  if (sub < CFG.COUPON_MIN){ info.textContent = `Kòmand ou dwe rive omwen ${fmt(CFG.COUPON_MIN)}.`; info.style.color = '#C62828'; updateCheckoutTotal(); return; }
   const u = state.loggedUser;
-  if (!u){ info.textContent = 'Konekte anvan.'; info.style.color = '#C62828'; return; }
-  if (u.couponUsed){ info.textContent = 'Kòd DERALEX10 se pou premye kòmand sèlman. Ou deja itilize l.'; info.style.color = '#C62828'; updateCheckoutTotal(); return; }
-  const disc = Math.min(CFG.COUPON_MAX, Math.round(sub * CFG.COUPON_PCT / 100));
-  appliedCoupon = { code: CFG.COUPON_CODE, discount: disc };
-  info.textContent = `✅ Kòd ${CFG.COUPON_CODE} aplike! Rabè: -${fmt(disc)}`; info.style.color = '#0F6B3A';
+  if (code === CFG.COUPON_CODE){
+    if (!u){ info.textContent = 'Konekte anvan.'; info.style.color = '#C62828'; return; }
+    if (sub < CFG.COUPON_MIN){ info.textContent = `Kòmand ou dwe rive omwen ${fmt(CFG.COUPON_MIN)}.`; info.style.color = '#C62828'; updateCheckoutTotal(); return; }
+    if (u.couponUsed){ info.textContent = 'Kòd DERALEX10 se pou premye kòmand sèlman. Ou deja itilize l.'; info.style.color = '#C62828'; updateCheckoutTotal(); return; }
+    const disc = Math.min(CFG.COUPON_MAX, Math.round(sub * CFG.COUPON_PCT / 100));
+    appliedCoupon = { code: CFG.COUPON_CODE, discount: disc };
+    info.textContent = `✅ Koupon ${CFG.COUPON_CODE} aplike! Rabè: -${fmt(disc)}`; info.style.color = '#0F6B3A';
+    notifyAction('🎟️ Koupon aplike', `Koupon ${CFG.COUPON_CODE} aplike! Rabè: -${fmt(disc)}`, {toAdmin:false});
+    updateCheckoutTotal(); return;
+  }
+  const c = state.coupons.find(x => (x.code || '').toUpperCase() === code && x.active !== false);
+  if (!c){ info.textContent = 'Kòd koupon sa a pa bon.'; info.style.color = '#C62828'; updateCheckoutTotal(); return; }
+  if (sub < Number(c.minOrder || 0)){ info.textContent = `Kòmand ou dwe rive omwen ${fmt(c.minOrder)}.`; info.style.color = '#C62828'; updateCheckoutTotal(); return; }
+  let disc = c.type === 'fixed' ? Number(c.value || 0) : Math.round(sub * Number(c.value || 0) / 100);
+  if (Number(c.maxDiscount || 0) > 0) disc = Math.min(disc, Number(c.maxDiscount));
+  appliedCoupon = { code: c.code, discount: disc };
+  info.textContent = `✅ Koupon ${c.code} aplike! Rabè: -${fmt(disc)}`; info.style.color = '#0F6B3A';
+  notifyAction('🎟️ Koupon aplike', `Koupon ${c.code} aplike! Rabè: -${fmt(disc)}`, {toAdmin:false});
   updateCheckoutTotal();
 }
 function toggleUseCredit(c){ useCredit = !!c; updateCheckoutTotal(); }
@@ -1101,7 +1143,6 @@ function updateCheckoutTotal(){
   const zone = document.getElementById('coZone')?.value || 'Pòtoprens';
   const del = Number(CFG.ZONE_FEES[zone] || 200);
   if (appliedCoupon && sub < CFG.COUPON_MIN){ appliedCoupon = null; }
-  else if (appliedCoupon){ appliedCoupon.discount = Math.min(CFG.COUPON_MAX, Math.round(sub * CFG.COUPON_PCT / 100)); }
   const cdisc = appliedCoupon ? appliedCoupon.discount : 0;
   const after = Math.max(0, sub - cdisc);
   const avail = Number(state.loggedUser?.credit || 0) + Number((state.loggedUser?.points || 0) * CFG.POINTS_PER_HTG);
@@ -1117,9 +1158,7 @@ function updateCheckoutTotal(){
     document.getElementById('coDel').textContent = fmt(del);
     document.getElementById('coTotal').textContent = fmt(total);
     const rows = document.getElementById('coBreakdownRows');
-    if (rows) rows.innerHTML =
-      (cdisc > 0 ? `<div style="color:#0F6B3A">🎟️ Kipon ${CFG.COUPON_CODE}: -${fmt(cdisc)}</div>` : '') +
-      (cused > 0 ? `<div style="color:#0F6B3A">💳 Kredi/Pwen: -${fmt(cused)}</div>` : '');
+    if (rows) rows.innerHTML = (cdisc > 0 ? `<div style="color:#0F6B3A">🎟️ Koupon: -${fmt(cdisc)}</div>` : '') + (cused > 0 ? `<div style="color:#0F6B3A">💳 Kredi/Pwen: -${fmt(cused)}</div>` : '');
   }
 }
 function handleProofUpload(e){
@@ -1132,9 +1171,9 @@ function handleProofUpload(e){
       c.width = img.width * sc; c.height = img.height * sc;
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       const data = c.toDataURL('image/jpeg', 0.65);
-      state.proofImg = data; save();
+      state.proofImg = data;
       document.getElementById('proofPreview').innerHTML = `<img src="${data}" style="width:85px;height:85px;object-fit:cover;border-radius:8px">`;
-      toast('Foto prèv pare!');
+      toast('📷 Foto prèv pare!');
     };
     img.src = ev.target.result;
   };
@@ -1149,60 +1188,64 @@ function submitOrder(){
   const txn = document.getElementById('coTxn').value.trim();
   if (!name || !phone || !address) return toast('Ranpli non, telefòn ak adrès.');
   if (!state.cart.length) return toast('Panye ou vid.');
-  if (state.orders.some(o => o.txn && o.txn === txn)) return toast('Nimewo tranzaksyon sa a deja itilize.');
+  if (txn && state.orders.some(o => o.txn && o.txn === txn)) return toast('Nimewo tranzaksyon sa a deja itilize.');
   submitting = true;
-  const btn = document.querySelector('#tab-checkout button[onclick="submitOrder()"]');
-  if (btn){ btn.disabled = true; btn.textContent = 'Ap voye...'; }
   const u = state.loggedUser;
   const items = state.cart.map(c => ({ id: c.id, name: c.name, price: Number(c.price), qty: Number(c.qty), size: c.size, color: c.color }));
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
   const delivery = Number(CFG.ZONE_FEES[zone] || 200);
   let discount = 0;
-  if (appliedCoupon && subtotal >= CFG.COUPON_MIN) discount = Math.min(CFG.COUPON_MAX, Math.round(subtotal * CFG.COUPON_PCT / 100));
+  if (appliedCoupon) discount = appliedCoupon.discount;
   const after = Math.max(0, subtotal - discount);
   const avail = Number(u?.credit || 0) + Number((u?.points || 0) * CFG.POINTS_PER_HTG);
   const creditUsed = (useCredit && avail > 0) ? Math.min(avail, after) : 0;
   const total = Math.max(0, after - creditUsed) + delivery;
-  const now = nowTs();
+  const id = nowTs();
+  const usedCouponCode = appliedCoupon ? appliedCoupon.code : '';
   const o = {
-    id: now, userId: u ? u.id : 0, name, phone, zone, address, items,
-    subtotal, delivery, discount, coupon: appliedCoupon ? appliedCoupon.code : '',
+    id, userId: u ? u.id : 0, name, phone, zone, address, items,
+    subtotal, delivery, discount, coupon: usedCouponCode,
     creditUsed, total, txn, proofImg: state.proofImg || '',
-    status: txn ? 'pending' : 'pending',
-    createdAt: now, expiresAt: now + 864e5,
-    date: new Date().toLocaleDateString('fr-FR'),
-    history: [{ status:'pending', at: now, by: 'kliyan' }]
+    status: 'pending', createdAt: id, date: new Date().toLocaleDateString('fr-FR'),
+    history: [{ status:'pending', at: id, by: 'kliyan' }]
   };
-  state.orders.push(o);
-  if (creditUsed > 0 && u){
-    const totalAvail = Number(u.credit || 0) + Number((u.points || 0) * CFG.POINTS_PER_HTG);
-    const usePts = Math.min(Number(u.points || 0) * CFG.POINTS_PER_HTG, creditUsed);
-    const useC = creditUsed - usePts;
-    u.points = Math.max(0, Number(u.points || 0) - Math.floor(usePts / CFG.POINTS_PER_HTG));
-    u.credit = Math.max(0, Number(u.credit || 0) - useC);
-    state.loggedUser = u;
-  }
-  items.forEach(it => {
-    const p = state.products.find(x => String(x.id) === String(it.id));
-    if (p){ p.stock = Math.max(0, Number(p.stock || 0) - Number(it.qty || 1)); }
-  });
-  state.cart = []; state.proofImg = ''; appliedCoupon = null; useCredit = false;
-  if (u){ u.hasOrder = true; u.couponUsed = appliedCoupon?.code === CFG.COUPON_CODE; }
-  save(); updateBadges();
-  document.getElementById('proofPreview').innerHTML = '';
-  document.getElementById('coTxn').value = '';
-  submitting = false;
-  if (btn){ btn.disabled = false; btn.textContent = 'VOYE KÒMAND LAN'; }
-  toast('Kòmand ou voye!'); showTab('account');
+  rtdb.ref('orders/' + id).set(o).then(() => {
+    if (creditUsed > 0 && u){
+      const usePts = Math.min(Number(u.points || 0) * CFG.POINTS_PER_HTG, creditUsed);
+      const useC = creditUsed - usePts;
+      const newPoints = Math.max(0, Number(u.points || 0) - Math.floor(usePts / CFG.POINTS_PER_HTG));
+      const newCredit = Math.max(0, Number(u.credit || 0) - useC);
+      rtdb.ref('users/' + u.id).update({ points: newPoints, credit: newCredit, hasOrder: true, couponUsed: u.couponUsed || (usedCouponCode === CFG.COUPON_CODE) });
+    } else if (u && usedCouponCode === CFG.COUPON_CODE){
+      rtdb.ref('users/' + u.id).update({ hasOrder: true, couponUsed: true });
+    } else if (u){
+      rtdb.ref('users/' + u.id).update({ hasOrder: true });
+    }
+    items.forEach(it => {
+      const p = state.products.find(x => String(x.id) === String(it.id));
+      if (p){
+        const newStock = Math.max(0, Number(p.stock || 0) - Number(it.qty || 1));
+        const newSold = Number(p.sold || 0) + Number(it.qty || 1);
+        rtdb.ref('products/' + p.id).update({ stock: newStock, sold: newSold });
+      }
+    });
+    state.cart = []; state.proofImg = ''; appliedCoupon = null; useCredit = false;
+    localStorage.setItem('deralex_cart', '[]');
+    document.getElementById('proofPreview').innerHTML = '';
+    document.getElementById('coTxn').value = '';
+    submitting = false;
+    updateBadges();
+    notifyAction('✅ Kòmand pase', `Kòmand #${String(id).slice(-4)} pase ak siksè! Nou pral verifye peman an.`, {toAdmin:true, toChat:true, from:'admin'});
+    showTab('account');
+  }).catch(e => { submitting = false; toast('Erè: ' + e.message); });
 }
 
-// KONT
 function renderAccount(){
   const u = state.loggedUser;
   document.getElementById('userBox').innerHTML = u
     ? `<strong>${esc(u.name)}</strong><div class="n">${esc(u.phone)} ${u.email ? '| ' + esc(u.email) : ''}</div><div class="n">Zòn: ${esc(u.zone || '-')} — ${esc(u.addr || '')}</div><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill pill-g">💳 ${fmt(u.credit || 0)}</span><span class="pill">⭐ ${u.points || 0} pwen</span></div>`
     : 'Pa gen kont.';
-  const l = state.orders.filter(o => !u || String(o.userId) === String(u.id) || o.phone === u.phone).sort((a,b)=>b.id-a.id);
+  const l = state.orders.filter(o => !u || String(o.userId) === String(u.id) || cleanPhone(o.phone) === cleanPhone(u.phone));
   document.getElementById('ordersList').innerHTML = l.length
     ? l.map(o => {
         const idx = stepIndex(o.status);
@@ -1214,38 +1257,61 @@ function renderAccount(){
           <div class="n" style="margin:3px 0">${esc(o.date)} — ${esc(o.zone)}</div>
           <div style="font-size:13px">${toArr(o.items).map(i => `${i.qty}x ${esc(i.name)} (${esc(i.size)}/${esc(i.color)})`).join(', ')}</div>
           <div style="font-size:12px;margin-top:4px">Sous-total: <b>${fmt(o.subtotal)}</b> | Livrezon: <b>${fmt(o.delivery)}</b></div>
-          ${Number(o.discount || 0) > 0 ? `<div style="font-size:12px;color:#0F6B3A">🎟️ Kipon ${esc(o.coupon || '')}: -${fmt(o.discount)}</div>` : ''}
-          ${Number(o.creditUsed || 0) > 0 ? `<div style="font-size:12px;color:#0F6B3A">💳 Kredi/Pwen: -${fmt(o.creditUsed)}</div>` : ''}
+          ${Number(o.discount || 0) > 0 ? `<div style="font-size:12px;color:#0F6B3A">🎟️ Koupon ${esc(o.coupon || '')}: -${fmt(o.discount)}</div>` : ''}
+          ${Number(o.creditUsed || 0) > 0 ? `<div style="font-size:12px;color:#0F6B3A">💳 Kredi: -${fmt(o.creditUsed)}</div>` : ''}
           <div style="font-size:14px;color:#C62828">Total: <b>${fmt(o.total)}</b></div>
           ${o.txn ? `<div style="font-size:12px">TXN: <b>${esc(o.txn)}</b></div>` : ''}
-          ${o.proofImg ? `<div style="margin-top:4px"><img src="${o.proofImg}" style="width:68px;height:68px;object-fit:cover;border-radius:6px"></div>` : ''}
+          ${o.proofImg ? `<div style="margin-top:4px"><img src="${o.proofImg}" style="width:68px;height:68px;object-fit:cover;border-radius:6px" onclick="openFullImg('${o.proofImg}')"></div>` : ''}
           <div class="steps">
             ${ORDER_STEPS.map((s, i) => `<div class="step ${i < idx ? 'done' : i === idx ? 'active' : ''}">
               <span class="ic">${i < idx ? '✓' : s.icon}</span><span>${esc(s.label)}</span>
             </div>`).join('')}
           </div>
           ${o.status === 'rejected' ? `<div class="pill pill-r" style="margin-top:6px">Rejte: ${esc(o.rejectReason || 'Peman pa verifye')}</div>` : ''}
-          ${o.status === 'delivered' ? `<button class="btn-gold" style="margin-top:8px;height:38px;font-size:12px" onclick="openDetail(${o.items[0].id})">Kite yon revi</button>` : ''}
         </div>`;
       }).join('')
     : '<div class="box">Poko gen kòmand.</div>';
   renderChat();
 }
 
-// CHAT
 function renderChat(){
-  const b = document.getElementById('chatBox'); if (!b) return;
-  b.innerHTML = state.messages.map(m => `<div class="msg ${m.from === 'me' ? 'me' : 'admin'}">${esc(m.text)}</div>`).join('');
+  const b = document.getElementById('chatBox'); if (!b || !state.loggedUser) return;
+  const uid = String(state.loggedUser.id);
+  const msgs = state.chats[uid] || [];
+  b.innerHTML = msgs.map(m => {
+    const isMe = m.from === 'me';
+    const who = m.from === 'admin' ? '🛡️ Admin' : (m.from === 'system' ? '⚙️ Sistèm' : '👤 Ou');
+    return `<div class="msg ${isMe ? 'me' : 'admin'}">
+      <div style="font-size:10px;font-weight:800;opacity:.7">${who}</div>
+      <div>${esc(m.text)}</div>
+      <span class="meta">${esc(m.date || '')}</span>
+    </div>`;
+  }).join('');
   b.scrollTop = b.scrollHeight;
 }
 function sendMsg(){
-  const i = document.getElementById('chatInput'); const t = i.value.trim(); if (!t) return;
-  state.messages.push({ from:'me', text:t, name: state.loggedUser ? state.loggedUser.name : 'Kliyan' });
-  save(); i.value = ''; renderChat();
+  const i = document.getElementById('chatInput'); const t = i.value.trim(); if (!t || !state.loggedUser) return;
+  const uid = String(state.loggedUser.id);
+  const msg = {
+    from: 'me', text: t,
+    at: nowTs(),
+    date: new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})
+  };
+  rtdb.ref('chats/' + uid).push(msg).then(() => {
+    i.value = '';
+    rtdb.ref('activity').push({
+      uid: state.loggedUser.id, name: state.loggedUser.name, phone: state.loggedUser.phone,
+      action: '💬 Mesaj kliyan', details: t, at: nowTs()
+    });
+    toast('💬 Mesaj ou voye bay Admin!');
+  });
 }
 
-// ADMIN
 function openAdmin(){
+  const u = state.loggedUser;
+  if (u && (u.role === 'admin' || isAdminPhone(u.phone))){
+    showTab('admin'); return;
+  }
   const p = prompt('Antre kòd Admin (1234):');
   if (p === CFG.ADMIN_CODE) showTab('admin'); else toast('Kòd pa bon.');
 }
@@ -1266,7 +1332,7 @@ function renderAdmin(){
         <div class="n">${esc(o.zone)} — ${esc(o.address)}</div>
         <div style="font-size:13px;margin:3px 0">${toArr(o.items).map(i => `${i.qty}x ${esc(i.name)} (${esc(i.size)}/${esc(i.color)})`).join(', ')}</div>
         <div style="font-size:12px">Sous-total: ${fmt(o.subtotal)} | Livrezon: ${fmt(o.delivery)} | Total: <b>${fmt(o.total)}</b></div>
-        ${Number(o.discount || 0) > 0 ? `<div style="font-size:12px">Kipon: ${esc(o.coupon)} (-${fmt(o.discount)})</div>` : ''}
+        ${Number(o.discount || 0) > 0 ? `<div style="font-size:12px">Koupon: ${esc(o.coupon)} (-${fmt(o.discount)})</div>` : ''}
         ${o.txn ? `<div style="font-size:12px">TXN: <b>${esc(o.txn)}</b></div>` : ''}
         ${o.proofImg ? `<div style="margin:4px 0"><img src="${o.proofImg}" style="width:85px;height:85px;object-fit:cover;border-radius:8px" onclick="openFullImg('${o.proofImg}')"></div>` : ''}
         <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap">
@@ -1282,17 +1348,27 @@ function renderAdmin(){
 function setStatus(id, s){
   const o = state.orders.find(x => String(x.id) === String(id)); if (!o) return;
   o.status = s; o.history = (o.history || []).concat([{ status:s, at: nowTs(), by: 'admin' }]);
+  rtdb.ref('orders/' + id).update({ status: s, history: o.history });
+  const labels = { confirmed:'Peman ou konfime! Kòmand #'+String(id).slice(-4)+' ap prepare.', preparing:'Kòmand #'+String(id).slice(-4)+' ap prepare.', shipped:'Kòmand #'+String(id).slice(-4)+' an livrezon!', delivered:'Kòmand #'+String(id).slice(-4)+' livre! Mèsi paske w fè DERALEX konfyans.' };
+  const uid = String(o.userId);
+  if (uid && uid !== '0'){
+    rtdb.ref('chats/' + uid).push({
+      from: 'admin', text: labels[s] || ('Estati kòmand #'+String(id).slice(-4)+': '+orderStatusLabel(s)),
+      at: nowTs(), date: new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})
+    });
+  }
   if (s === 'delivered' && o.userId){
     const u = state.users.find(x => String(x.id) === String(o.userId));
     if (u && u.referredBy && !u.referralRewarded){
       const ref = state.users.find(x => String(x.id) === String(u.referredBy));
-      if (ref){ ref.credit = Number(ref.credit || 0) + CFG.REF_BONUS; }
-      u.referralRewarded = true;
-      toast('Referans ' + u.name + ' resevwa ' + fmt(CFG.REF_BONUS) + ' kredi!');
+      if (ref){
+        rtdb.ref('users/' + ref.id + '/credit').transaction(cur => Number(cur || 0) + CFG.REF_BONUS);
+        rtdb.ref('users/' + u.id + '/referralRewarded').set(true);
+      }
     }
   }
-  save(); renderAdmin(); renderHomeTrack();
-  sendNotify('DERALEX', 'Kòmand #' + String(id).slice(-4) + ' — ' + orderStatusLabel(s));
+  toast('Estati kòmand mete ajou: ' + orderStatusLabel(s));
+  renderAdmin(); renderHomeTrack();
 }
 function rejectOrder(id){
   const r = prompt('Rezon pou rejte? (egz: Peman pa verifye)');
@@ -1300,42 +1376,84 @@ function rejectOrder(id){
   const o = state.orders.find(x => String(x.id) === String(id)); if (!o) return;
   o.status = 'rejected'; o.rejectReason = r;
   o.history = (o.history || []).concat([{ status:'rejected', at: nowTs(), by: 'admin', reason: r }]);
-  save(); renderAdmin(); renderHomeTrack();
-  sendNotify('DERALEX', 'Kòmand #' + String(id).slice(-4) + ' rejte: ' + r);
-}
-function renderAdminChat(){
-  const b = document.getElementById('adminChatBox'); if (!b) return;
-  b.innerHTML = state.messages.map(m => `<div class="msg ${m.from === 'admin' ? 'me' : 'admin'}">${esc(m.text)}</div>`).join('');
-  b.scrollTop = b.scrollHeight;
-}
-function sendAdminMsg(){
-  const i = document.getElementById('adminChatInput'); const t = i.value.trim(); if (!t) return;
-  state.messages.push({ from:'admin', text:t }); save(); i.value = ''; renderAdminChat();
+  rtdb.ref('orders/' + id).update({ status:'rejected', rejectReason: r, history: o.history });
+  const uid = String(o.userId);
+  if (uid && uid !== '0'){
+    rtdb.ref('chats/' + uid).push({
+      from: 'admin', text: '❌ Kòmand #'+String(id).slice(-4)+' rejte: ' + r,
+      at: nowTs(), date: new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})
+    });
+  }
+  toast('Kòmand rejte.');
+  renderAdmin(); renderHomeTrack();
 }
 function renderAdminUsers(){
   const users = state.users.slice().sort((a,b)=>Number(b.id)-Number(a.id));
   document.getElementById('adminUsersBox').innerHTML = users.length
     ? users.map(u => `
       <div class="box" style="padding:10px">
-        <div style="display:flex;justify-content:space-between"><strong>${esc(u.name || 'Kliyan')}</strong><span class="pill pill-g">${fmt(u.credit || 0)}</span></div>
+        <div style="display:flex;justify-content:space-between"><strong>${esc(u.name || 'Kliyan')} ${u.role==='admin'?'🛡️':''}</strong><span class="pill pill-g">${fmt(u.credit || 0)}</span></div>
         <div class="n">📞 ${esc(u.phone || '-')} | ⭐ ${u.points || 0} pwen</div>
         <div style="font-size:12px">🎁 Kòd: <b>${esc(u.referralCode || '-')}</b>${u.referredByName ? ' | Envite pa: ' + esc(u.referredByName) : ''}</div>
-        <div style="display:flex;gap:5px;margin-top:5px">
+        <div style="display:flex;gap:5px;margin-top:5px;flex-wrap:wrap">
           <button class="btn-gold" style="height:30px;width:auto;padding:0 8px;font-size:11px" onclick="adminCredit('${esc(u.id)}',100)">+100 HTG</button>
           <button class="btn-red" style="height:30px;width:auto;padding:0 8px;font-size:11px" onclick="adminCredit('${esc(u.id)}',-100)">-100 HTG</button>
+          <button class="btn-navy" style="height:30px;width:auto;padding:0 10px;font-size:11px" onclick="selectAdminChat('${esc(u.id)}','${esc(u.name)}')">💬 Chat</button>
         </div>
       </div>`).join('')
     : '<div class="box">Poko gen kliyan.</div>';
 }
+function selectAdminChat(uid, name){
+  adminChatUid = uid;
+  document.getElementById('adminChatUserLabel').textContent = name;
+  rtdb.ref('chats/' + uid).once('value').then(s => {
+    state.chats[uid] = toArr(s.val()).sort((a,b)=>Number(a.at)-Number(b.at));
+    renderAdminChat();
+  });
+  rtdb.ref('chats/' + uid).on('value', s => {
+    if (String(adminChatUid) === String(uid)){
+      state.chats[uid] = toArr(s.val()).sort((a,b)=>Number(a.at)-Number(b.at));
+      renderAdminChat();
+    }
+  });
+  toast('💬 Chat ak ' + name + ' louvri.');
+}
+function renderAdminChat(){
+  const b = document.getElementById('adminChatBox'); if (!b) return;
+  if (!adminChatUid){ b.innerHTML = '<span class="n">Klike "💬 Chat" sou yon kliyan pou w reponn li.</span>'; return; }
+  const msgs = state.chats[adminChatUid] || [];
+  b.innerHTML = msgs.map(m => {
+    const isAdmin = m.from !== 'me';
+    const who = m.from === 'me' ? '👤 Kliyan' : (m.from === 'system' ? '⚙️ Sistèm' : '🛡️ Ou (Admin)');
+    return `<div class="msg ${isAdmin ? 'me' : 'admin'}"><div style="font-size:10px;font-weight:800;opacity:.7">${who}</div><div>${esc(m.text)}</div><span class="meta">${esc(m.date || '')}</span></div>`;
+  }).join('');
+  b.scrollTop = b.scrollHeight;
+}
+function sendAdminMsg(){
+  if (!adminChatUid) return toast('Chwazi yon kliyan anvan.');
+  const i = document.getElementById('adminChatInput'); const t = i.value.trim(); if (!t) return;
+  rtdb.ref('chats/' + adminChatUid).push({
+    from: 'admin', text: t, at: nowTs(),
+    date: new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})
+  }).then(() => { i.value = ''; toast('✅ Repons voye bay kliyan an!'); });
+}
+function renderAdminActivity(){
+  const box = document.getElementById('adminActivityBox'); if (!box) return;
+  const l = state.activity.slice(0, 20);
+  box.innerHTML = l.length ? l.map(a => `<div class="box" style="padding:8px;font-size:12px">
+    <strong>${esc(a.name)}</strong> (${esc(a.phone||'')}) — <span class="pill">${esc(a.action)}</span>
+    <div>${esc(a.details)}</div>
+    <div class="n">${new Date(a.at).toLocaleString('fr-FR')}</div>
+  </div>`).join('') : '<div class="box">Poko gen aktivite.</div>';
+}
 function adminCredit(uid, d){
   const u = state.users.find(x => String(x.id) === String(uid)); if (!u) return;
-  u.credit = Math.max(0, Number(u.credit || 0) + d);
-  if (state.loggedUser && String(state.loggedUser.id) === String(uid)) state.loggedUser.credit = u.credit;
-  save(); renderAdminUsers(); updateHomeRef(); updateAccountRef();
-  toast('Kredi mete ajou!');
+  const newVal = Math.max(0, Number(u.credit || 0) + d);
+  rtdb.ref('users/' + uid + '/credit').set(newVal);
+  toast('💳 Kredi ' + u.name + ' mete ajou: ' + fmt(newVal));
+  if (String(state.loggedUser?.id) === String(uid)){ state.loggedUser.credit = newVal; updateHomeRef(); updateAccountRef(); }
 }
 
-// PWODWI
 function handleProductImg(e){
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
@@ -1348,17 +1466,11 @@ function handleProductImg(e){
       const data = c.toDataURL('image/jpeg', 0.62);
       newProductImg = data;
       document.getElementById('pImgPreview').innerHTML = `<img src="${data}" style="width:100px;height:100px;object-fit:cover;border-radius:8px;border:2px solid #D9AE5F">`;
-      toast('Foto pwodwi pare!');
+      toast('📷 Foto pwodwi pare!');
     };
     img.src = ev.target.result;
   };
   r.readAsDataURL(f);
-}
-function handleProductVideo(e){
-  const f = e.target.files[0]; if (!f) return;
-  if (f.size > 45 * 1024 * 1024){ toast('Videyo twò gwo (max 45 MB).'); e.target.value = ''; return; }
-  newProductVideo = f;
-  document.getElementById('pVideoPreview').innerHTML = 'Videyo pare: <b>' + esc(f.name) + '</b>';
 }
 function addProduct(){
   const name = document.getElementById('pName').value.trim();
@@ -1370,20 +1482,21 @@ function addProduct(){
   const stock = parseInt(document.getElementById('pStock').value) || 10;
   const urlImg = document.getElementById('pImg').value.trim();
   const img = newProductImg || urlImg;
+  const video = document.getElementById('pVideo').value.trim();
   if (!name || isNaN(price)) return toast('Antre non ak pri.');
   if (!img) return toast('Chwazi yon foto.');
   const np = {
-    id: nowTs(), name, price, oldPrice, cat, sizes, colors, stock, img,
+    id: nowTs(), name, price, oldPrice, cat, sizes, colors, stock, img, video,
     rating: 5, reviews: 0, sold: 0, active: true
   };
-  state.products.push(np); save();
-  ['pName','pPrice','pOldPrice','pSizes','pColors','pStock','pImg','pImgFile','pVideoFile'].forEach(id => {
-    const el = document.getElementById(id); if (el) el.value = '';
-  });
-  document.getElementById('pImgPreview').innerHTML = '';
-  document.getElementById('pVideoPreview').innerHTML = '';
-  newProductImg = ''; newProductVideo = null;
-  toast('Pwodwi a monte!'); renderAllHome(); renderAdminStock();
+  rtdb.ref('products/' + np.id).set(np).then(() => {
+    ['pName','pPrice','pOldPrice','pSizes','pColors','pStock','pImg','pImgFile','pVideo'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.value = '';
+    });
+    document.getElementById('pImgPreview').innerHTML = '';
+    newProductImg = '';
+    toast('✅ Pwodwi "' + name + '" monte! Li parèt sou Akèy la.');
+  }).catch(e => toast('Erè: ' + e.message));
 }
 function renderAdminStock(){
   const l = state.products.slice().sort((a,b)=>b.id-a.id);
@@ -1393,7 +1506,7 @@ function renderAdminStock(){
         <div class="ph" style="width:56px;height:56px;flex:none"><img src="${p.img}"></div>
         <div style="flex:1">
           <strong style="font-size:13px">${esc(p.name)}</strong>
-          <div class="n">Stòk: ${p.stock}</div>
+          <div class="n">Stòk: ${p.stock} | Pri: ${fmt(p.price)}</div>
           <div style="display:flex;gap:4px;margin-top:4px;flex-wrap:wrap">
             <input class="input" id="stk-${p.id}" type="number" value="${p.stock}" style="margin:0;padding:5px;width:60px">
             <input class="input" id="prc-${p.id}" type="number" value="${p.price}" style="margin:0;padding:5px;width:80px">
@@ -1409,29 +1522,29 @@ function updateProduct(id){
   const stk = parseInt(document.getElementById('stk-' + id).value);
   const prc = parseFloat(document.getElementById('prc-' + id).value);
   if (isNaN(stk) || stk < 0 || isNaN(prc) || prc < 0) return toast('Valè pa bon.');
-  p.stock = stk; p.price = prc; save();
-  toast('Mete ajou!'); renderAdminStock(); renderAllHome();
+  rtdb.ref('products/' + id).update({ stock: stk, price: prc }).then(() => toast('✅ Pwodwi mete ajou!'));
 }
 function deleteProduct(id){
   if (!confirm('Efase pwodwi sa a?')) return;
-  state.products = state.products.filter(x => String(x.id) !== String(id)); save();
-  toast('Efase!'); renderAdminStock(); renderAllHome();
+  rtdb.ref('products/' + id).remove().then(() => toast('🗑️ Pwodwi efase!'));
 }
 function clearAllProducts(){
   if (!confirm('Efase TOUT pwodwi yo?')) return;
-  state.products = []; save(); toast('Tout efase!'); renderAdminStock(); renderAllHome();
+  rtdb.ref('products').remove().then(() => toast('🗑️ Tout pwodwi efase!'));
 }
 
-// KIPON
 function addCoupon(){
   const code = document.getElementById('cpCode').value.trim().toUpperCase();
-  const type = document.getElementById('cpType').value.trim() || 'percent';
+  const type = document.getElementById('cpType').value;
   const value = parseFloat(document.getElementById('cpValue').value);
   const min = parseFloat(document.getElementById('cpMin').value) || 0;
   const max = parseFloat(document.getElementById('cpMax').value) || 0;
   if (!code || isNaN(value)) return toast('Ranpli kòd ak valè.');
-  state.coupons.push({ id: nowTs(), code, type, value, minOrder: min, maxDiscount: max, active: true });
-  save(); renderAdminCoupons(); toast('Kipon ajoute!');
+  rtdb.ref('coupons/' + code).set({ id: nowTs(), code, type, value, minOrder: min, maxDiscount: max, active: true }).then(() => {
+    document.getElementById('cpCode').value = '';
+    document.getElementById('cpValue').value = '';
+    toast('✅ Koupon ' + code + ' ajoute!');
+  });
 }
 function renderAdminCoupons(){
   const l = state.coupons || [];
@@ -1440,7 +1553,7 @@ function renderAdminCoupons(){
       <div style="display:flex;justify-content:space-between"><strong>${esc(c.code)}</strong><span class="pill pill-g">${c.type === 'percent' ? c.value + '%' : fmt(c.value)}</span></div>
       <div class="n">Min: ${fmt(c.minOrder)} | Max: ${fmt(c.maxDiscount)}</div>
     </div>`).join('')
-    : '<div class="box">Poko gen kipon.</div>';
+    : '<div class="box">Poko gen koupon.</div>';
 }
 function renderAdminStats(){
   const today = new Date().toLocaleDateString('fr-FR');
@@ -1464,21 +1577,16 @@ function renderAdminStats(){
     : '<div class="box">Tout stòk bon.</div>';
 }
 
-// DEMO
-function seedDemo(){
-  if (state.products.length) return;
-  state.products = [
-    { id: 1001, name: 'Sac à dos Cat', price: 2000, oldPrice: 2800, cat: 'Sak', sizes: 'Unique', colors: 'Nwa', stock: 6, img: 'https://placehold.co/400x400/E9ECF3/5B6472?text=Sac+Cat', rating: 5, reviews: 12, sold: 30, active: true },
-    { id: 1002, name: 'Ròb nwa ak blan', price: 1000, oldPrice: 1500, cat: 'Rad', sizes: 'S,M,L', colors: 'Nwa,Blan', stock: 3, img: 'https://placehold.co/400x400/E9ECF3/5B6472?text=Rob', rating: 4.8, reviews: 7, sold: 18, active: true }
-  ];
-  save();
-}
-
-// INIT
-seedDemo();
 renderAllHome(); updateBadges(); renderRewards();
-if (state.loggedUser){ enterApp(); }
-else { document.getElementById('authScreen').classList.remove('hidden'); document.getElementById('appScreen').classList.add('hidden'); }
+const savedU = JSON.parse(localStorage.getItem('deralex_user') || 'null');
+if (savedU){
+  state.loggedUser = savedU;
+  listenChatForUser(savedU.id);
+  enterApp();
+} else {
+  document.getElementById('authScreen').classList.remove('hidden');
+  document.getElementById('appScreen').classList.add('hidden');
+}
 </script>
 </body>
 </html>
