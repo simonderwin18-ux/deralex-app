@@ -3,26 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
-<title>DERALEX</title>
+<title>DERALEX — Achte Bon Pri</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0B1B3A">
 <meta name="color-scheme" content="light only">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light only}
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:#F3F4F8}
+:root{color-scheme:light only;--navy:#0B1B3A;--gold:#D9AE5F;--red:#E53935;--green:#128C4A;--gray:#F3F4F8;--dark:#1a1f2e}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#F3F4F8;scroll-behavior:smooth}
 body{
   margin:0;
   background:#F3F4F8 !important;
   font-family:Inter,system-ui,sans-serif;
   color:#0B1B3A !important;
-  padding-bottom:96px;
+  padding-bottom:100px;
   -webkit-text-size-adjust:100%;
+  overscroll-behavior-y:contain;
 }
 .r{width:100%;max-width:430px;min-height:100vh;margin:0 auto;background:#F3F4F8 !important;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.r button{font-family:inherit;cursor:pointer}
+.r button{font-family:inherit;cursor:pointer;border:0}
 .c{background:#fff !important;color:#0B1B3A !important;border-radius:16px;box-shadow:0 2px 10px rgba(11,27,58,.07)}
 .box{background:#fff !important;color:#0B1B3A !important;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(11,27,58,.06)}
 .s{padding:22px 16px 0}
@@ -30,37 +31,42 @@ body{
 .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .p{padding:8px;display:flex;flex-direction:column;gap:6px;position:relative}
 .ph{position:relative;width:100%;aspect-ratio:1/1;background:#E9ECF3;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#5B6472;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:contain;background:#E9ECF3;cursor:pointer}
-.bd{position:absolute;top:8px;left:8px;background:#E53935;color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;z-index:2}
-.favb{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:14px;z-index:2}
-.t{font-size:14px;font-weight:600;color:#0B1B3A !important}
+.ph img{width:100%;height:100%;object-fit:contain;background:#E9ECF3;cursor:pointer;transition:transform .3s}
+.ph img:hover{transform:scale(1.05)}
+.bd{position:absolute;top:8px;left:8px;background:#E53935;color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;z-index:2}
+.favb{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;font-size:15px;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.t{font-size:14px;font-weight:600;color:#0B1B3A !important;line-height:1.3}
 .pr{font-size:16px;font-weight:800;color:#C62828}
 .o{font-size:12px;color:#5B6472;text-decoration:line-through}
 .ib{width:44px;height:44px;border:0;border-radius:22px;display:flex;align-items:center;justify-content:center;position:relative}
 .cat{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;cursor:pointer;color:#0B1B3A}
-.cc{width:56px;height:56px;border-radius:18px;background:#fff !important;box-shadow:0 2px 10px rgba(11,27,58,.07);display:flex;align-items:center;justify-content:center;font-size:24px}
-.tm{background:#0B1B3A;color:#D9AE5F;font-size:14px;font-weight:800;padding:6px 8px;border-radius:8px}
+.cc{width:56px;height:56px;border-radius:18px;background:#fff !important;box-shadow:0 2px 10px rgba(11,27,58,.07);display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform .2s}
+.cc:hover{transform:scale(1.08)}
+.tm{background:#0B1B3A;color:#D9AE5F;font-size:14px;font-weight:800;padding:6px 8px;border-radius:8px;min-width:34px;text-align:center}
 .v{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#0F6B3A;background:#E3F6EA;padding:3px 8px;border-radius:6px}
 .n{font-size:12px;color:#5B6472}
 .dot{width:34px;height:34px;border-radius:17px;background:#E9ECF3;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#5B6472}
 .dd{background:#D9AE5F;color:#0B1B3A}
-.nv{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#C9CFDC;background:none;border:0;padding:0}
+.nv{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#C9CFDC;background:none;border:0;padding:0;position:relative}
 .nv.on{color:#D9AE5F;font-weight:700}
 .prog{height:8px;background:#E9ECF3;border-radius:4px;overflow:hidden}
-.prog div{height:8px;background:#E53935;border-radius:4px}
+.prog div{height:8px;background:#E53935;border-radius:4px;transition:width .4s}
 .ship-prog{height:8px;background:#fff;border-radius:4px;overflow:hidden}
-.ship-prog div{height:8px;background:#0B1B3A;border-radius:4px}
+.ship-prog div{height:8px;background:#0B1B3A;border-radius:4px;transition:width .4s}
 .btn-navy{height:44px;border:0;border-radius:12px;background:#0B1B3A;color:#D9AE5F;font-size:14px;font-weight:800;width:100%;padding:0 14px}
 .btn-gold{height:44px;border:0;border-radius:12px;background:#D9AE5F;color:#0B1B3A;font-size:14px;font-weight:800;width:100%;padding:0 14px}
 .btn-red{height:42px;border:0;border-radius:10px;background:#E53935;color:#fff;font-size:13px;font-weight:800;width:100%;padding:0 12px}
 .btn-wa{height:42px;border:0;border-radius:10px;background:#128C4A;color:#fff;font-size:13px;font-weight:800;width:100%;padding:0 12px;margin-top:6px}
-.input{width:100%;padding:10px;border:1px solid #d7dce6;border-radius:10px;margin-bottom:8px;font-size:14px;background:#fff !important;color:#0B1B3A !important;outline:none}
+.btn-green{height:44px;border:0;border-radius:12px;background:#128C4A;color:#fff;font-size:14px;font-weight:800;width:100%;padding:0 14px}
+.input{width:100%;padding:10px;border:1px solid #d7dce6;border-radius:10px;margin-bottom:8px;font-size:14px;background:#fff !important;color:#0B1B3A !important;outline:none;transition:border .2s}
+.input:focus{border-color:#D9AE5F}
 .pill{display:inline-block;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:700;background:#FFF6E0;color:#8A6416}
 .pill-g{background:#E3F6EA;color:#0F6B3A}
 .pill-r{background:#fde8e8;color:#C62828}
+.pill-b{background:#E3ECF7;color:#0B4A8C}
 .hidden{display:none!important}
-.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#0B1B3A;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:90%;text-align:center}
-#imgFullOverlay{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99999;display:none;align-items:center;justify-content:center;padding:12px}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#0B1B3A;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:90%;text-align:center;font-weight:600}
+#imgFullOverlay{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:99999;display:none;align-items:center;justify-content:center;padding:12px}
 #imgFullOverlay img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
 .chat-box{height:190px;overflow-y:auto;background:#fff !important;padding:10px;border-radius:12px;margin-bottom:8px;display:flex;flex-direction:column;gap:6px;border:1px solid #eee}
 .msg{max-width:82%;padding:7px 10px;border-radius:10px;font-size:13px}
@@ -72,7 +78,10 @@ body{
 .auth-tabs button.active{background:#0B1B3A;color:#D9AE5F}
 .size-btn{display:inline-block;padding:6px 12px;border:1px solid #d7dce6;border-radius:8px;margin:3px;font-size:13px;background:#fff;color:#0B1B3A;cursor:pointer}
 .size-btn.sel{background:#0B1B3A;color:#fff;border-color:#0B1B3A}
-.timeline{display:flex;flex-direction:column;gap:4px;font-size:12px;margin-top:6px;padding-left:10px;border-left:2px solid #D9AE5F}
+.timeline{display:flex;flex-direction:column;gap:6px;font-size:12px;margin-top:8px;padding-left:14px;border-left:2px solid #D9AE5F;position:relative}
+.timeline-item{position:relative;padding-left:6px}
+.timeline-item::before{content:'●';position:absolute;left:-20px;color:#D9AE5F;font-size:14px}
+.timeline-item.done::before{content:'✓';color:#0F6B3A;font-weight:800}
 .urgent{background:#fde8e8;color:#C62828;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:700;display:inline-block;margin:4px 0}
 .sim-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .flash-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -80,18 +89,46 @@ body{
 .wa-float{
   position:fixed;
   right:16px;
-  bottom:82px;
-  height:44px;
-  padding:0 16px;
-  border-radius:22px;
-  border:0;
-  background:#128C4A;
+  bottom:80px;
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  background:#25D366;
   color:#fff;
-  font-size:13px;
-  font-weight:800;
-  box-shadow:0 6px 16px rgba(0,0,0,.3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 20px rgba(37,211,102,.45);
   z-index:950;
+  border:0;
 }
+.wa-float svg{width:28px;height:28px}
+.steps{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.step{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;font-size:13px;background:#F8F9FB}
+.step.done{background:#E3F6EA;color:#0F6B3A;font-weight:700}
+.step.active{background:#FFF6E0;color:#8A6416;font-weight:700;border:1px solid #D9AE5F}
+.step .ic{width:26px;height:26px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.step.done .ic{background:#0F6B3A;color:#fff}
+.step.active .ic{background:#D9AE5F;color:#fff}
+.carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.carousel>*{scroll-snap-align:start;flex:0 0 160px}
+.loading{text-align:center;padding:20px;color:#5B6472;font-size:13px}
+.rating{color:#D9AE5F;font-weight:700}
+.sold{font-size:11px;color:#5B6472}
+.flash-badge{position:absolute;top:8px;left:8px;background:#E53935;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;z-index:2;display:flex;align-items:center;gap:4px}
+.video-box{margin:10px 0;border-radius:12px;overflow:hidden;background:#000}
+.video-box video{width:100%;max-height:300px;display:block}
+.tabs{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:8px 14px;border-radius:20px;background:#E9ECF3;color:#0B1B3A;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;border:0}
+.tab.active{background:#0B1B3A;color:#D9AE5F}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(11,27,58,.06)}
+.stat .num{font-size:22px;font-weight:800;color:#0B1B3A}
+.stat .lbl{font-size:11px;color:#5B6472;margin-top:2px}
+.back-btn{border:0;background:none;font-size:14px;font-weight:700;margin-bottom:8px;color:#0B1B3A;padding:4px 0}
+.notif-badge{position:absolute;top:-3px;right:-3px;background:#E53935;color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:10px;border:2px solid #0B1B3A;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -101,11 +138,12 @@ body{
 
 <!-- ===== AUTH SCREEN ===== -->
 <div id="authScreen" class="r">
-  <div style="background:#0B1B3A;padding:14px 16px 16px;border-radius:0 0 24px 24px">
-    <div style="font-size:24px;font-weight:800;color:#fff;letter-spacing:.5px">DERA<span style="color:#D9AE5F">LEX</span></div>
+  <div style="background:#0B1B3A;padding:20px 16px;border-radius:0 0 28px 28px">
+    <div style="font-size:28px;font-weight:900;color:#fff;letter-spacing:.5px;text-align:center">DERA<span style="color:#D9AE5F">LEX</span></div>
+    <div style="text-align:center;font-size:12px;color:#C9CFDC;margin-top:4px">Achte Bon Pri · Ayiti</div>
   </div>
   <div class="auth-wrap">
-    <div class="c" style="padding:16px">
+    <div class="c" style="padding:18px">
       <h2 style="font-size:19px;margin-bottom:4px">Byenvini nan DERALEX</h2>
       <p class="n" style="margin-bottom:12px">Kreye kont ou oswa konekte pou kòmanse achte bon pri yo.</p>
       <div class="auth-tabs">
@@ -142,24 +180,24 @@ body{
   <!-- HEADER -->
   <div style="background:#0B1B3A;padding:14px 16px 16px;border-radius:0 0 24px 24px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;z-index:100">
     <div style="display:flex;align-items:center;justify-content:space-between">
-      <div style="font-size:24px;font-weight:800;color:#fff;letter-spacing:.5px;cursor:pointer" onclick="showTab('accueil')">DERA<span style="color:#D9AE5F">LEX</span></div>
+      <div style="font-size:24px;font-weight:900;color:#fff;letter-spacing:.5px;cursor:pointer" onclick="showTab('accueil')">DERA<span style="color:#D9AE5F">LEX</span></div>
       <div style="display:flex;gap:8px">
         <button class="ib" aria-label="Notifikasyon" style="background:#D9AE5F;box-shadow:0 0 0 4px rgba(217,174,95,.28)" onclick="askNotifPerm()">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B3A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg>
-          <span id="notifCount" style="position:absolute;top:-3px;right:-3px;background:#E53935;color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:10px;border:2px solid #0B1B3A;display:flex;align-items:center;justify-content:center">3</span>
+          <span id="notifCount" class="notif-badge">3</span>
         </button>
         <button class="ib" aria-label="Favori" style="background:rgba(255,255,255,.12)" onclick="showFavs()">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
         </button>
         <button class="ib" aria-label="Panye" style="background:rgba(255,255,255,.12)" onclick="showTab('cart')">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9H8z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
-          <span id="cartBadge" style="position:absolute;top:-3px;right:-3px;background:#E53935;color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:10px;border:2px solid #0B1B3A;display:flex;align-items:center;justify-content:center">0</span>
+          <span id="cartBadge" class="notif-badge">0</span>
         </button>
       </div>
     </div>
     <div style="background:#fff;border-radius:14px;height:48px;display:flex;align-items:center;gap:10px;padding:0 10px 0 14px">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6472" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <input id="searchInput" placeholder="Chèche ròb, sak, soulye, telefòn..." oninput="renderProducts()" style="border:0;outline:none;flex:1;font-size:14px;color:#0B1B3A;background:transparent">
+      <input id="searchInput" placeholder="Chèche ròb, sak, soulye, telefòn..." oninput="debouncedSearch()" style="border:0;outline:none;flex:1;font-size:14px;color:#0B1B3A;background:transparent">
       <button onclick="showTab('kategori')" style="background:#0B1B3A;color:#D9AE5F;font-size:12px;font-weight:700;padding:7px 10px;border-radius:8px;border:0">Filt</button>
     </div>
   </div>
@@ -167,7 +205,6 @@ body{
   <!-- ===== TAB AKÈY ===== -->
   <div id="tab-accueil">
 
-    <!-- Notification card -->
     <div class="c" id="dkNotifCard" style="margin:14px 16px 0;padding:14px;display:flex;flex-direction:column;gap:12px;border:1px solid #D9AE5F">
       <div style="display:flex;gap:12px;align-items:center">
         <div style="width:44px;height:44px;border-radius:14px;background:#0B1B3A;display:flex;align-items:center;justify-content:center;flex:none">
@@ -179,7 +216,7 @@ body{
         </div>
       </div>
       <div style="display:flex;gap:10px;align-items:center">
-        <button onclick="askNotifPerm()" style="flex:1;height:44px;border:0;border-radius:12px;background:#D9AE5F;color:#0B1B3A;font-size:14px;font-weight:800">Aktive notifikasyon</button>
+        <button onclick="askNotifPerm()" style="flex:1;height:44px;border-radius:12px;background:#D9AE5F;color:#0B1B3A;font-size:14px;font-weight:800">Aktive notifikasyon</button>
         <span style="display:flex;align-items:center;gap:8px;font-size:12px;color:#5B6472;cursor:pointer" onclick="snoozeNotif()">Pita
           <span style="width:44px;height:26px;border-radius:13px;background:#B8BDC9;position:relative;display:inline-block">
             <span style="position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:10px;background:#fff"></span>
@@ -188,13 +225,12 @@ body{
       </div>
     </div>
 
-    <!-- Hero Slider -->
     <div style="padding:14px 16px 0">
-      <div style="border-radius:20px;background:#0B1B3A;padding:20px 18px;display:flex;flex-direction:column;gap:10px;height:176px;box-sizing:border-box;justify-content:center;position:relative;overflow:hidden">
+      <div style="border-radius:20px;background:#0B1B3A;padding:20px 18px;display:flex;flex-direction:column;gap:10px;height:180px;box-sizing:border-box;justify-content:center;position:relative;overflow:hidden">
         <span style="position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:80px;background:#D9AE5F;opacity:.22"></span>
         <span id="heroTag" style="align-self:flex-start;background:#E53935;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;position:relative">VANT FLASH · AYITI</span>
         <div id="heroTitle" style="font-size:25px;font-weight:800;color:#fff;line-height:1.15;position:relative">Rabè jiska <span style="color:#D9AE5F">40%</span><br>sou nouvo koleksyon</div>
-        <button id="heroBtn" onclick="showTab('kategori')" style="align-self:flex-start;background:#D9AE5F;color:#0B1B3A;border:0;border-radius:10px;height:42px;padding:0 18px;font-size:13px;font-weight:800;position:relative">Achte kounye a</button>
+        <button id="heroBtn" onclick="showTab('kategori')" style="align-self:flex-start;background:#D9AE5F;color:#0B1B3A;border-radius:10px;height:42px;padding:0 18px;font-size:13px;font-weight:800;position:relative">Achte kounye a</button>
       </div>
       <div id="heroDots" style="display:flex;justify-content:center;gap:6px;padding:10px 0 0">
         <span onclick="setSlide(0)" style="width:20px;height:6px;border-radius:3px;background:#0B1B3A;cursor:pointer"></span>
@@ -203,23 +239,13 @@ body{
       </div>
     </div>
 
-    <!-- Trust Bar -->
     <div class="c" style="margin:12px 16px 0;padding:12px 6px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;text-align:center">
-      <div class="cat">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B1B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h5l3 3v4h-8"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Livrezon rapid
-      </div>
-      <div class="cat">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B1B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Peman<br>sekirize
-      </div>
-      <div class="cat">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B1B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Retou fasil
-      </div>
-      <div class="cat">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B1B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Sipò<br>WhatsApp
-      </div>
+      <div class="cat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B1B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h5l3 3v4h-8"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Livrezon rapid</div>
+      <div class="cat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B1B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Peman<br>sekirize</div>
+      <div class="cat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B1B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Retou fasil</div>
+      <div class="cat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B1B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Sipò<br>WhatsApp</div>
     </div>
 
-    <!-- Categories -->
     <div class="s">
       <div class="h">Kategori yo<a onclick="showTab('kategori')" style="font-size:13px;font-weight:600;color:#8A6416;text-decoration:none;cursor:pointer">Gade tout</a></div>
       <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">
@@ -232,10 +258,9 @@ body{
       </div>
     </div>
 
-    <!-- Flash Sale -->
     <div class="s">
       <div class="h">
-        <span>Flash Sale</span>
+        <span>🔥 Flash Sale</span>
         <span style="display:flex;gap:4px;align-items:center">
           <span class="tm" id="tmH">05</span>:<span class="tm" id="tmM">23</span>:<span class="tm" id="tmS">10</span>
         </span>
@@ -247,7 +272,6 @@ body{
       </div>
     </div>
 
-    <!-- Rewards + Coupon -->
     <div class="s">
       <div class="h"><span>Rekonpans chak jou</span><span id="ptsLabel" style="font-size:13px;font-weight:700;color:#8A6416">120 pwen</span></div>
       <div class="c" style="padding:14px;display:flex;flex-direction:column;gap:12px">
@@ -261,29 +285,26 @@ body{
           <div style="font-size:12px;color:#fff" id="homeRefLine">10% rabè. Envite yon zanmi, nou de jwenn kredi.</div>
           <div style="font-size:11px;color:#D9AE5F;margin-top:2px" id="homeRefCode"></div>
         </div>
-        <button onclick="shareMyRef()" style="height:44px;padding:0 14px;border:0;border-radius:12px;background:#D9AE5F;color:#0B1B3A;font-size:13px;font-weight:800;flex:none">Envite</button>
+        <button onclick="shareMyRef()" style="height:44px;padding:0 14px;border-radius:12px;background:#D9AE5F;color:#0B1B3A;font-size:13px;font-weight:800;flex:none">Envite</button>
       </div>
     </div>
 
-    <!-- Nouvo Piblikasyon -->
     <div class="s">
       <div class="h">Nouvo piblikasyon</div>
       <div class="g" id="productGrid"></div>
+      <div id="loadMoreBox" style="text-align:center;margin-top:12px"></div>
     </div>
 
-    <!-- Kòmand ou an kou -->
     <div class="s">
       <div class="h">Kòmand ou an kou</div>
       <div class="c" style="padding:14px;display:flex;flex-direction:column;gap:10px" id="homeOrderTrack"></div>
     </div>
 
-    <!-- Kliyan nou yo di -->
     <div class="s">
       <div class="h">Kliyan nou yo di</div>
       <div class="c" style="padding:14px;display:flex;flex-direction:column;gap:10px" id="homeReviews"></div>
     </div>
 
-    <!-- Security -->
     <div class="s" style="padding-bottom:20px">
       <div style="border-radius:18px;background:#0B1B3A;padding:16px;color:#fff;display:flex;flex-direction:column;gap:12px">
         <span style="font-size:15px;font-weight:800;color:#D9AE5F">Poukisa fè DERALEX konfyans?</span>
@@ -306,6 +327,12 @@ body{
         <input class="input" id="fMin" type="number" placeholder="Pri min HTG" style="margin:0">
         <input class="input" id="fMax" type="number" placeholder="Pri max HTG" style="margin:0">
       </div>
+      <select class="input" id="fSort">
+        <option value="new">Pi nouvo</option>
+        <option value="priceAsc">Pri: ba → wo</option>
+        <option value="priceDesc">Pri: wo → ba</option>
+        <option value="popular">Pi vann</option>
+      </select>
       <button class="btn-navy" onclick="renderCatProducts()">APLIKE FILTÈ</button>
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
@@ -322,7 +349,7 @@ body{
 
   <!-- ===== DETAY ===== -->
   <div id="tab-detail" class="hidden" style="padding:14px 16px">
-    <button onclick="showTab('accueil')" style="border:0;background:none;font-size:14px;font-weight:700;margin-bottom:8px;color:#0B1B3A">← Retounen</button>
+    <button class="back-btn" onclick="showTab('accueil')">← Retounen</button>
     <div id="detailContent"></div>
   </div>
 
@@ -341,7 +368,7 @@ body{
 
   <!-- ===== CHECKOUT ===== -->
   <div id="tab-checkout" class="hidden" style="padding:14px 16px">
-    <button onclick="showTab('cart')" style="border:0;background:none;font-size:14px;font-weight:700;margin-bottom:8px;color:#0B1B3A">← Panye</button>
+    <button class="back-btn" onclick="showTab('cart')">← Panye</button>
     <h2 style="font-size:18px;margin-bottom:10px">📦 Kòmand & Peman</h2>
     <div class="box">
       <input class="input" id="coName" placeholder="Non ou konplè">
@@ -374,17 +401,18 @@ body{
       </div>
     </div>
     <div class="box">
-      <strong style="font-size:14px">Peman Manyèl (MonCash / NatCash)</strong>
-      <p style="font-size:13px;color:#444;margin:6px 0;line-height:1.45">
-        1. Voye total la sou nimewo: <b>+509 4155 2386</b><br>
-        2. Ekri nimewo tranzaksyon an.<br>
-        3. Chwazi foto prèv peman an.
-      </p>
-      <input class="input" id="coTxn" placeholder="Nimewo Tranzaksyon (egz: MC-123456)">
+      <strong style="font-size:14px">💳 Peman Manyèl (MonCash / NatCash)</strong>
+      <div class="steps">
+        <div class="step done"><span class="ic">1</span> Voye total la sou nimewo: <b>+509 4155 2386</b></div>
+        <div class="step done"><span class="ic">2</span> Ekri nimewo tranzaksyon an</div>
+        <div class="step done"><span class="ic">3</span> Chwazi foto prèv peman an</div>
+      </div>
+      <input class="input" id="coTxn" placeholder="Nimewo Tranzaksyon (egz: MC-123456)" style="margin-top:10px">
       <input class="input" type="file" id="coProof" accept="image/*" onchange="handleProofUpload(event)">
       <div id="proofPreview" style="margin-bottom:8px"></div>
       <p style="font-size:11px;color:#C62828;margin-bottom:8px">⏱️ Kòmand ou ap anile otomatikman si peman an pa verifye nan 24 èdtan.</p>
       <button class="btn-gold" onclick="submitOrder()">VOYE KÒMAND LAN</button>
+      <button class="btn-wa" onclick="window.open('https://wa.me/50941552386?text=Bonjou%20DERALEX%2C%20m%20vle%20voye%20prèv%20peman%20mwen','_blank')">💬 Voye prèv sou WhatsApp</button>
     </div>
   </div>
 
@@ -409,46 +437,83 @@ body{
 
   <!-- ===== ADMIN ===== -->
   <div id="tab-admin" class="hidden" style="padding:14px 16px">
-    <button onclick="showTab('account')" style="border:0;background:none;font-size:14px;font-weight:700;margin-bottom:8px;color:#0B1B3A">← Kont</button>
+    <button class="back-btn" onclick="showTab('account')">← Kont</button>
     <h2 style="font-size:18px;margin-bottom:10px">🔐 Admin DERALEX</h2>
 
-    <div class="h">Kòmand & Peman yo</div>
-    <div id="adminOrders"></div>
-
-    <div class="h" style="margin-top:14px">👥 Kliyan, Kredi & Kòd Referans</div>
-    <div id="adminUsersBox"></div>
-
-    <div class="h" style="margin-top:14px">💬 Reponn Kliyan (Chat)</div>
-    <div id="adminChatBox" class="chat-box"></div>
-    <div style="display:flex;gap:6px;margin-bottom:14px">
-      <input class="input" id="adminChatInput" placeholder="Reponn kliyan an..." style="margin:0">
-      <button class="btn-gold" style="width:75px;height:40px;padding:0" onclick="sendAdminMsg()">➤</button>
+    <div class="tabs">
+      <button class="tab active" onclick="adminTab('orders')">Kòmand</button>
+      <button class="tab" onclick="adminTab('products')">Pwodwi</button>
+      <button class="tab" onclick="adminTab('users')">Kliyan</button>
+      <button class="tab" onclick="adminTab('coupons')">Kipon</button>
+      <button class="tab" onclick="adminTab('reports')">Rapò</button>
     </div>
 
-    <div class="h">➕ Ajoute Pwodwi Reyèl</div>
-    <div class="box">
-      <input class="input" id="pName" placeholder="Non pwodwi (egz: Rob Flè)">
-      <input class="input" id="pPrice" type="number" placeholder="Pri (HTG)">
-      <input class="input" id="pOldPrice" type="number" placeholder="Ansyen Pri (opsyonèl)">
-      <select class="input" id="pCat">
-        <option>Rad</option><option>Sak</option><option>Soulye</option>
-        <option>Bote</option><option>Telefòn</option><option>Elektwonik</option>
-      </select>
-      <input class="input" id="pSizes" placeholder="Gwosè yo (egz: S,M,L oswa 38,39,40)">
-      <input class="input" id="pColors" placeholder="Koulè yo (egz: Nwa,Blan,Wouj)">
-      <input class="input" id="pStock" type="number" placeholder="Kantite an stòk">
-      <label style="font-size:13px;font-weight:700;display:block;margin-bottom:4px">📷 Chwazi Foto Pwodwi:</label>
-      <input class="input" type="file" id="pImgFile" accept="image/*" onchange="handleProductImg(event)">
-      <div id="pImgPreview" style="margin-bottom:8px"></div>
-      <input class="input" id="pImg" placeholder="Oswa mete yon lyen foto (URL)">
-      <button class="btn-gold" onclick="addProduct()">+ AJOUTE PWODWI A</button>
+    <div id="admin-orders">
+      <div class="h">Kòmand & Peman yo</div>
+      <div id="adminOrders"></div>
     </div>
 
-    <div class="h" style="margin-top:14px">
-      <span>📦 Jere Stòk & Pwodwi yo</span>
-      <a onclick="clearAllProducts()" style="color:#E53935;font-size:12px;font-weight:700;cursor:pointer">Vide Tout</a>
+    <div id="admin-products" class="hidden">
+      <div class="h">➕ Ajoute Pwodwi Reyèl</div>
+      <div class="box">
+        <input class="input" id="pName" placeholder="Non pwodwi (egz: Rob Flè)">
+        <input class="input" id="pPrice" type="number" placeholder="Pri (HTG)">
+        <input class="input" id="pOldPrice" type="number" placeholder="Ansyen Pri (opsyonèl)">
+        <select class="input" id="pCat">
+          <option>Rad</option><option>Sak</option><option>Soulye</option>
+          <option>Bote</option><option>Telefòn</option><option>Elektwonik</option>
+        </select>
+        <input class="input" id="pSizes" placeholder="Gwosè yo (egz: S,M,L oswa 38,39,40)">
+        <input class="input" id="pColors" placeholder="Koulè yo (egz: Nwa,Blan,Wouj)">
+        <input class="input" id="pStock" type="number" placeholder="Kantite an stòk">
+        <label style="font-size:13px;font-weight:700;display:block;margin-bottom:4px">📷 Chwazi Foto Pwodwi:</label>
+        <input class="input" type="file" id="pImgFile" accept="image/*" onchange="handleProductImg(event)">
+        <div id="pImgPreview" style="margin-bottom:8px"></div>
+        <input class="input" id="pImg" placeholder="Oswa mete yon lyen foto (URL)">
+        <label style="font-size:13px;font-weight:700;display:block;margin-bottom:4px">🎬 Chwazi Videyo Pwodwi (Opsyonèl):</label>
+        <input class="input" type="file" id="pVideoFile" accept="video/*" onchange="handleProductVideo(event)">
+        <div id="pVideoPreview" style="margin-bottom:6px;font-size:12px;color:#0B1B3A"></div>
+        <button class="btn-gold" onclick="addProduct()">+ AJOUTE PWODWI A</button>
+      </div>
+      <div class="h" style="margin-top:14px">
+        <span>📦 Jere Stòk & Pwodwi yo</span>
+        <a onclick="clearAllProducts()" style="color:#E53935;font-size:12px;font-weight:700;cursor:pointer">Vide Tout</a>
+      </div>
+      <div id="adminStockList"></div>
     </div>
-    <div id="adminStockList"></div>
+
+    <div id="admin-users" class="hidden">
+      <div class="h">👥 Kliyan, Kredi & Kòd Referans</div>
+      <div id="adminUsersBox"></div>
+      <div class="h" style="margin-top:14px">💬 Reponn Kliyan (Chat)</div>
+      <div id="adminChatBox" class="chat-box"></div>
+      <div style="display:flex;gap:6px;margin-bottom:14px">
+        <input class="input" id="adminChatInput" placeholder="Reponn kliyan an..." style="margin:0">
+        <button class="btn-gold" style="width:75px;height:40px;padding:0" onclick="sendAdminMsg()">➤</button>
+      </div>
+    </div>
+
+    <div id="admin-coupons" class="hidden">
+      <div class="h">🎟️ Kipon</div>
+      <div class="box">
+        <input class="input" id="cpCode" placeholder="Kòd (egz: DERALEX10)">
+        <input class="input" id="cpType" placeholder="Tip (percent/fixed)">
+        <input class="input" id="cpValue" type="number" placeholder="Valè (%)">
+        <input class="input" id="cpMin" type="number" placeholder="Minimòm HTG">
+        <input class="input" id="cpMax" type="number" placeholder="Maksimòm HTG">
+        <button class="btn-gold" onclick="addCoupon()">+ AJOUTE KIPON</button>
+      </div>
+      <div id="adminCouponsList"></div>
+    </div>
+
+    <div id="admin-reports" class="hidden">
+      <div class="h">📊 Rapò & Estatistik</div>
+      <div class="stat-grid" id="adminStats"></div>
+      <div class="h">🏆 Pwodwi ki pi vann</div>
+      <div id="adminTopProducts"></div>
+      <div class="h">⚠️ Stòk ki ba</div>
+      <div id="adminLowStock"></div>
+    </div>
   </div>
 
   <!-- ===== BOTTOM NAV ===== -->
@@ -467,15 +532,16 @@ body{
     </button>
   </div>
 
-  <button class="wa-float" onclick="window.open('https://wa.me/50941552386?text=Bonjou%20DERALEX','_blank')">WhatsApp</button>
+  <button class="wa-float" aria-label="Kontakte nou sou WhatsApp" onclick="window.open('https://wa.me/50941552386?text=Bonjou%20DERALEX','_blank')">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </button>
 </div>
 
 <script>
-/* ============================================================
-   DERALEX — APP COMPLÈT (localStorage) — SAN SMS VERIFIKASYON
-   ============================================================ */
+// ============================================================
+// DERALEX — KÒD PRENSIPAL (localStorage + tout fonksyon yo)
+// ============================================================
 
-// ---------- 1. KONFIGIRASYON ----------
 const CFG = {
   REF_BONUS: 100,
   COUPON_CODE: 'DERALEX10',
@@ -484,77 +550,51 @@ const CFG = {
   COUPON_MIN: 1000,
   FREE_SHIP_MIN: 3500,
   ADMIN_CODE: '1234',
-  ZONE_FEES: {'Pòtoprens':200,'Delmas':250,'Petyonvil':300,'Lòt zòn':350}
+  ZONE_FEES: {'Pòtoprens':200,'Delmas':250,'Petyonvil':300,'Lòt zòn':350},
+  PAGE_SIZE: 20,
+  POINTS_PER_HTG: 1
 };
 
-const STORE_KEY = 'deralex_v4';
+const STORE_KEY = 'deralex_v5';
 let state = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
-  loggedUser: null,
-  cart: [],
-  favs: [],
-  products: [],
-  orders: [],
-  messages: [],
-  reviews: [],
-  users: [],
-  proofImg: ''
+  loggedUser: null, cart: [], favs: [], products: [], orders: [], messages: [],
+  reviews: [], users: [], coupons: [], proofImg: '', adminLogs: []
 };
-if (!state.favs) state.favs = [];
-if (!state.products) state.products = [];
-if (!state.orders) state.orders = [];
-if (!state.messages) state.messages = [];
-if (!state.reviews) state.reviews = [];
-if (!state.users) state.users = [];
-
+['favs','products','orders','messages','reviews','users','coupons','adminLogs'].forEach(k=>{ if(!state[k]) state[k]=[]; });
 function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
 
-let currentCat = '';
-let currentDetailId = null;
-let selectedSize = '';
-let selectedColor = '';
-let selectedQty = 1;
-let newProductImg = '';
-let appliedCoupon = null;
-let useCredit = false;
-let submitting = false;
-let slideIdx = 0;
+let currentCat = '', currentDetailId = null, selectedSize = '', selectedColor = '', selectedQty = 1;
+let newProductImg = '', newProductVideo = null, appliedCoupon = null, useCredit = false, submitting = false, slideIdx = 0;
+let pageOffset = 0, currentFilteredProducts = [];
 
-// ---------- 2. ITILITÈ ----------
 function toast(msg){
   const t = document.getElementById('toast');
-  if (!t) { alert(msg); return; }
-  t.textContent = msg;
-  t.classList.remove('hidden');
-  clearTimeout(window.__tt);
-  window.__tt = setTimeout(() => t.classList.add('hidden'), 2600);
+  t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(window.__tt); window.__tt = setTimeout(() => t.classList.add('hidden'), 2600);
 }
 const toArr = v => !v ? [] : (Array.isArray(v) ? v : Object.values(v));
 const fmt = n => Number(n || 0).toLocaleString('fr-FR') + ' HTG';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const sortNewest = a => [...a].sort((x, y) => Number(y.id) - Number(x.id));
 const nowTs = () => Date.now();
 
-// ---------- 3. NOTIFIKASYON ----------
+// NOTIFIKASYON
 let audioCtx = null;
 function playBeep(){
   try{
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
-    const o = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
     o.type = 'sine';
     o.frequency.setValueAtTime(880, audioCtx.currentTime);
     o.frequency.setValueAtTime(1150, audioCtx.currentTime + 0.15);
     g.gain.setValueAtTime(0.22, audioCtx.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(); o.stop(audioCtx.currentTime + 0.4);
+    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.4);
   } catch(e){}
 }
 function sendNotify(title, body){
   try{ if (navigator.vibrate) navigator.vibrate([180, 80, 180]); } catch(e){}
-  playBeep();
-  toast(title + ' — ' + body);
+  playBeep(); toast(title + ' — ' + body);
   if ('Notification' in window && Notification.permission === 'granted'){
     try{ new Notification(title, { body: body }); } catch(e){}
   }
@@ -564,24 +604,21 @@ function askNotifPerm(){
   if (!('Notification' in window)) return toast('Navigatè a pa sipòte notifikasyon.');
   Notification.requestPermission().then(p => {
     if (p === 'granted'){
-      const nc = document.getElementById('dkNotifCard');
-      if (nc) nc.style.display = 'none';
+      const nc = document.getElementById('dkNotifCard'); if (nc) nc.style.display = 'none';
       sendNotify('DERALEX', 'Notifikasyon ou aktive!');
     }
   });
 }
 function snoozeNotif(){
   localStorage.setItem('deralex_snooze', String(Date.now() + 864e5));
-  const nc = document.getElementById('dkNotifCard');
-  if (nc) nc.style.display = 'none';
+  const nc = document.getElementById('dkNotifCard'); if (nc) nc.style.display = 'none';
 }
 if ((('Notification' in window) && Notification.permission === 'granted') ||
     Number(localStorage.getItem('deralex_snooze') || 0) > Date.now()){
-  const nc = document.getElementById('dkNotifCard');
-  if (nc) nc.style.display = 'none';
+  const nc = document.getElementById('dkNotifCard'); if (nc) nc.style.display = 'none';
 }
 
-// ---------- 4. AUTH (SAN SMS) ----------
+// AUTH
 function switchAuth(m){
   document.getElementById('loginForm').classList.toggle('hidden', m !== 'login');
   document.getElementById('regForm').classList.toggle('hidden', m !== 'reg');
@@ -605,21 +642,15 @@ function doRegister(){
   if (state.users.some(u => u.phone === phone)) return toast('Telefòn sa deja gen kont.');
   const ref = refCode ? state.users.find(u => u.referralCode === refCode) : null;
   const u = {
-    id: nowTs(),
-    name, phone, email, zone, addr, pass,
-    role: 'kliyan',
+    id: nowTs(), name, phone, email, zone, addr, pass, role: 'kliyan',
     referralCode: genRef(name, phone, nowTs()),
-    referredBy: ref ? ref.id : null,
-    referredByName: ref ? ref.name : '',
-    credit: ref ? CFG.REF_BONUS : 0,
+    referredBy: ref ? ref.id : null, referredByName: ref ? ref.name : '',
+    credit: 0, points: 0, couponUsed: false, hasOrder: false,
     date: new Date().toLocaleDateString('fr-FR')
   };
   state.users.push(u);
-  if (ref) ref.credit = Number(ref.credit || 0) + CFG.REF_BONUS;
-  state.loggedUser = u;
-  save();
-  enterApp();
-  if (ref) setTimeout(() => toast('🎉 Kòd referans valab! Ou resevwa ' + fmt(CFG.REF_BONUS) + ' kredi.'), 350);
+  state.loggedUser = u; save(); enterApp();
+  if (ref) setTimeout(() => toast('🎉 Kòd referans valab! Ou resevwa ' + fmt(CFG.REF_BONUS) + ' kredi apre premye kòmand.'), 350);
 }
 function doLogin(){
   const login = document.getElementById('liPhone').value.trim();
@@ -627,13 +658,10 @@ function doLogin(){
   if (!login || !pass) return toast('Antre telefòn/imèl ak modpas.');
   const u = state.users.find(x => (x.phone === login || x.email === login) && x.pass === pass);
   if (!u) return toast('Kont oswa modpas pa bon.');
-  state.loggedUser = u;
-  save();
-  enterApp();
+  state.loggedUser = u; save(); enterApp();
 }
 function doLogout(){
-  state.loggedUser = null;
-  save();
+  state.loggedUser = null; save();
   document.getElementById('appScreen').classList.add('hidden');
   document.getElementById('authScreen').classList.remove('hidden');
 }
@@ -647,29 +675,24 @@ function enterApp(){
     if (document.getElementById('coZone') && u.zone) document.getElementById('coZone').value = u.zone;
     if (document.getElementById('coAddress')) document.getElementById('coAddress').value = u.addr || '';
   }
-  renderAllHome();
-  showTab('accueil');
+  renderAllHome(); showTab('accueil');
 }
 
-// ---------- 5. NAVIGASYON ----------
+// NAVIGASYON
 function showTab(t){
   ['accueil','kategori','detail','cart','checkout','account','admin'].forEach(x => {
-    const e = document.getElementById('tab-' + x);
-    if (e) e.classList.add('hidden');
+    const e = document.getElementById('tab-' + x); if (e) e.classList.add('hidden');
   });
-  const target = document.getElementById('tab-' + t);
-  if (target) target.classList.remove('hidden');
+  document.getElementById('tab-' + t).classList.remove('hidden');
   document.querySelectorAll('.nv').forEach(b => b.classList.remove('on'));
-  const n = document.getElementById('nav-' + t);
-  if (n) n.classList.add('on');
+  const n = document.getElementById('nav-' + t); if (n) n.classList.add('on');
   if (t === 'cart') renderCart();
   if (t === 'account'){ renderAccount(); updateAccountRef(); }
-  if (t === 'admin'){ renderAdmin(); renderAdminUsers(); renderAdminStock(); renderAdminChat(); }
+  if (t === 'admin'){ renderAdmin(); renderAdminUsers(); renderAdminStock(); renderAdminChat(); renderAdminStats(); renderAdminCoupons(); }
   if (t === 'kategori') renderCatProducts();
   if (t === 'checkout') updateCheckoutTotal();
   if (t === 'accueil') renderAllHome();
-  updateBadges();
-  window.scrollTo(0, 0);
+  updateBadges(); window.scrollTo(0, 0);
 }
 function updateBadges(){
   const b = document.getElementById('cartBadge');
@@ -677,35 +700,30 @@ function updateBadges(){
   if (b) b.textContent = count;
   const nc = document.getElementById('notifCount');
   if (nc){
-    const pending = state.orders.filter(o =>
-      o.status === 'An atant verifikasyon' || o.status === 'Ap tann verifikasyon peman'
-    ).length;
+    const pending = state.orders.filter(o => o.status === 'pending').length;
     nc.style.display = pending > 0 ? 'flex' : 'none';
     nc.textContent = pending;
   }
   updateShip();
 }
 
-// ---------- 6. RABÈ / FAVORIS / HERO / TIMER ----------
+// RABÈ / FAVORIS / HERO / TIMER
 function discInfo(p){
   const pr = Number(p.price || 0), old = Number(p.oldPrice || 0);
   if (old > pr && pr > 0) return { on:true, pct: Math.round(((old - pr) / old) * 100), old };
   return { on:false, pct:0, old:pr };
 }
 function toggleFav(id, ev){
-  if (ev) ev.stopPropagation();
-  id = String(id);
+  if (ev) ev.stopPropagation(); id = String(id);
   if (state.favs.includes(id)) state.favs = state.favs.filter(x => x !== id);
   else state.favs.push(id);
-  save();
-  renderAllHome();
+  save(); renderAllHome();
   if (!document.getElementById('tab-kategori').classList.contains('hidden')) renderCatProducts();
 }
 function showFavs(){
   const favs = state.products.filter(p => state.favs.includes(String(p.id)));
   if (!favs.length) return toast('Poko gen favoris. Klike kè a sou yon pwodwi.');
-  currentCat = '';
-  showTab('kategori');
+  currentCat = ''; showTab('kategori');
   document.getElementById('catFilterInfo').textContent = '❤️ Favoris ou (' + favs.length + ')';
   document.getElementById('catProductGrid').innerHTML = favs.map(cardHtml).join('');
 }
@@ -715,13 +733,10 @@ const heroSlides = [
   { tag:'KÒD REFERANS', title:'Envite yon zanmi<br>nou de jwenn <span style="color:#D9AE5F">100 HTG</span>', btn:'Pataje kòd mwen', fn:"shareMyRef()" }
 ];
 function setSlide(i){
-  slideIdx = (i + 3) % 3;
-  const s = heroSlides[slideIdx];
+  slideIdx = (i + 3) % 3; const s = heroSlides[slideIdx];
   document.getElementById('heroTag').textContent = s.tag;
   document.getElementById('heroTitle').innerHTML = s.title;
-  const b = document.getElementById('heroBtn');
-  b.textContent = s.btn;
-  b.setAttribute('onclick', s.fn);
+  const b = document.getElementById('heroBtn'); b.textContent = s.btn; b.setAttribute('onclick', s.fn);
   document.querySelectorAll('#heroDots span').forEach((d, idx) => {
     d.style.width = idx === slideIdx ? '20px' : '6px';
     d.style.background = idx === slideIdx ? '#0B1B3A' : '#B8BDC9';
@@ -729,8 +744,7 @@ function setSlide(i){
 }
 setInterval(() => setSlide(slideIdx + 1), 5000);
 setInterval(() => {
-  const now = new Date(), end = new Date(now);
-  end.setHours(23, 59, 59, 999);
+  const now = new Date(), end = new Date(now); end.setHours(23, 59, 59, 999);
   let d = Math.max(0, Math.floor((end - now) / 1000));
   const h = document.getElementById('tmH'), m = document.getElementById('tmM'), s = document.getElementById('tmS');
   if (h) h.textContent = String(Math.floor(d / 3600)).padStart(2, '0');
@@ -738,30 +752,20 @@ setInterval(() => {
   if (s) s.textContent = String(d % 60).padStart(2, '0');
 }, 1000);
 
-// ---------- 7. RENDER AKÈY ----------
+// RENDER
 function renderAllHome(){
-  renderFlash();
-  renderProducts();
-  updateShip();
-  renderRewards();
-  updateHomeRef();
-  renderHomeTrack();
-  renderHomeReviews();
-  updateBadges();
+  renderFlash(); renderProducts(); updateShip(); renderRewards();
+  updateHomeRef(); renderHomeTrack(); renderHomeReviews(); updateBadges();
 }
 function renderFlash(){
-  const el = document.getElementById('flashSale');
-  if (!el) return;
-  const list = sortNewest(state.products).filter(p => Number(p.stock) > 0).slice(0, 4);
-  if (!list.length){
-    el.innerHTML = '<div class="c" style="padding:12px;font-size:12px;color:#666;grid-column:1/-1">Poko gen pwodwi an stòk.</div>';
-    return;
-  }
+  const el = document.getElementById('flashSale'); if (!el) return;
+  const list = state.products.filter(p => Number(p.stock) > 0).sort((a,b)=>b.id-a.id).slice(0, 4);
+  if (!list.length){ el.innerHTML = '<div class="c" style="padding:12px;font-size:12px;color:#666;grid-column:1/-1">Poko gen pwodwi an stòk.</div>'; return; }
   el.innerHTML = list.map(p => {
     const d = discInfo(p), st = Number(p.stock || 0), pct = Math.min(100, Math.max(25, st * 8));
     return `<div class="c p" onclick="openDetail(${p.id})">
       <div class="ph">
-        <img src="${p.img}">
+        <img src="${p.img}" loading="lazy">
         ${d.on ? `<span class="bd">-${d.pct}%</span>` : ''}
       </div>
       <div class="t">${esc(p.name)}</div>
@@ -780,48 +784,70 @@ function cardHtml(p){
   const rev = Number(p.reviews || 0);
   return `<div class="c p">
     <div class="ph">
-      <img src="${p.img}" onclick="openDetail(${p.id})">
+      <img src="${p.img}" loading="lazy" onclick="openDetail(${p.id})">
       ${d.on ? `<span class="bd">-${d.pct}%</span>` : ''}
       <button class="favb" onclick="toggleFav(${p.id},event)">${fav ? '❤️' : '🤍'}</button>
     </div>
     <div class="t" onclick="openDetail(${p.id})">${esc(p.name)}</div>
-    <div style="display:flex;gap:4px;color:#8A6416;font-size:12px;font-weight:700">${p.rating || 5} <span class="n">(${rev} revizyon)</span></div>
+    <div style="display:flex;gap:4px;color:#8A6416;font-size:12px;font-weight:700">⭐ ${p.rating || 5} <span class="n">(${rev} revizyon)</span></div>
     <div style="display:flex;justify-content:space-between;align-items:center">
       <span style="font-size:16px;font-weight:800">${fmt(p.price)}</span>
-      <button onclick="quickAdd(${p.id})" style="width:44px;height:44px;border-radius:22px;border:0;background:#D9AE5F;color:#0B1B3A;font-size:22px;font-weight:700">+</button>
+      <button onclick="quickAdd(${p.id})" style="width:44px;height:44px;border-radius:22px;background:#D9AE5F;color:#0B1B3A;font-size:22px;font-weight:700">+</button>
     </div>
   </div>`;
 }
 function renderProducts(){
   const q = (document.getElementById('searchInput')?.value || '').toLowerCase();
-  const list = sortNewest(state.products).filter(p =>
+  const all = state.products.filter(p =>
     !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)
-  );
-  const g = document.getElementById('productGrid');
-  if (!g) return;
-  if (!list.length){
-    g.innerHTML = '<div class="c" style="padding:16px;font-size:13px;color:#666;grid-column:1/-1">Poko gen pwodwi. Admin ap ajoute yo nan Mòd Admin.</div>';
-    return;
+  ).sort((a,b)=>b.id-a.id);
+  currentFilteredProducts = all;
+  pageOffset = 0;
+  const g = document.getElementById('productGrid'); if (!g) return;
+  if (!all.length){
+    g.innerHTML = '<div class="c" style="padding:16px;font-size:13px;color:#666;grid-column:1/-1">Poko gen pwodwi.</div>';
+    document.getElementById('loadMoreBox').innerHTML = ''; return;
   }
-  g.innerHTML = list.map(cardHtml).join('');
+  g.innerHTML = all.slice(0, CFG.PAGE_SIZE).map(cardHtml).join('');
+  updateLoadMore();
+}
+function updateLoadMore(){
+  const box = document.getElementById('loadMoreBox'); if (!box) return;
+  if (currentFilteredProducts.length > CFG.PAGE_SIZE){
+    box.innerHTML = '<button class="btn-navy" onclick="loadMore()" style="width:auto;padding:0 30px">Chaje plis pwodwi</button>';
+  } else { box.innerHTML = ''; }
+}
+function loadMore(){
+  pageOffset += CFG.PAGE_SIZE;
+  const g = document.getElementById('productGrid');
+  const next = currentFilteredProducts.slice(pageOffset, pageOffset + CFG.PAGE_SIZE);
+  g.insertAdjacentHTML('beforeend', next.map(cardHtml).join(''));
+  updateLoadMore();
+}
+let searchTimeout;
+function debouncedSearch(){
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(renderProducts, 250);
 }
 function filterCat(c){
-  currentCat = c;
-  showTab('kategori');
-  renderCatProducts();
+  currentCat = c; showTab('kategori'); renderCatProducts();
 }
 function renderCatProducts(){
   const min = parseFloat(document.getElementById('fMin').value) || 0;
   const max = parseFloat(document.getElementById('fMax').value) || 9999999;
-  const l = sortNewest(state.products).filter(p =>
+  const sort = document.getElementById('fSort').value;
+  let l = state.products.filter(p =>
     (!currentCat || p.cat === currentCat) && Number(p.price) >= min && Number(p.price) <= max
   );
+  if (sort === 'priceAsc') l.sort((a,b)=>a.price-b.price);
+  else if (sort === 'priceDesc') l.sort((a,b)=>b.price-a.price);
+  else if (sort === 'popular') l.sort((a,b)=>(b.sold||0)-(a.sold||0));
+  else l.sort((a,b)=>b.id-a.id);
   document.getElementById('catFilterInfo').textContent =
     currentCat ? `Kategori: ${currentCat} (${l.length})` : `Tout pwodwi (${l.length})`;
   const g = document.getElementById('catProductGrid');
-  g.innerHTML = l.length
-    ? l.map(cardHtml).join('')
-    : '<div class="c" style="padding:14px;grid-column:1/-1">Pa gen pwodwi nan kategori sa a.</div>';
+  g.innerHTML = l.length ? l.map(cardHtml).join('') :
+    '<div class="c" style="padding:14px;grid-column:1/-1">Pa gen pwodwi nan kategori sa a.</div>';
 }
 function updateShip(){
   const sub = state.cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 0), 0);
@@ -832,38 +858,36 @@ function updateShip(){
   if (prog) prog.style.width = pct + '%';
 }
 
-// ---------- 8. REKONPANS ----------
-const RKEY = 'deralex_rewards_v4';
-let rstate = JSON.parse(localStorage.getItem(RKEY) || 'null') || { points:120, lastCheckin:'' };
+// REKONPANS
+const RKEY = 'deralex_rewards_v5';
+let rstate = JSON.parse(localStorage.getItem(RKEY) || 'null') || { points:120, lastCheckin:'', streak: 0 };
 function saveR(){ localStorage.setItem(RKEY, JSON.stringify(rstate)); }
 function renderRewards(){
   const pts = document.getElementById('ptsLabel'), dots = document.getElementById('rewardDots'), btn = document.getElementById('checkinBtn');
   if (!pts || !dots || !btn) return;
-  pts.textContent = rstate.points + ' pwen';
+  pts.textContent = (rstate.points + (state.loggedUser?.points || 0)) + ' pwen';
   const today = new Date().toISOString().slice(0, 10);
-  const idx = Math.min(6, Math.max(0, Math.floor(rstate.points / 10) % 7));
+  const idx = Math.min(6, Math.max(0, rstate.streak || 0));
   dots.innerHTML = [0,1,2,3,4,5,6].map(i =>
-    `<span class="dot ${i <= idx ? 'dd' : ''}" style="${i === idx ? 'border:2px solid #D9AE5F;background:#fff;color:#0B1B3A' : ''}">${i + 1}</span>`
+    `<span class="dot ${i < idx ? 'dd' : ''}" style="${i === idx ? 'border:2px solid #D9AE5F;background:#fff;color:#0B1B3A' : ''}">${i + 1}</span>`
   ).join('');
   if (rstate.lastCheckin === today){
-    btn.textContent = '✔ Ou pran pwen jodi a deja';
-    btn.disabled = true;
+    btn.textContent = '✔ Ou pran pwen jodi a deja'; btn.disabled = true;
   } else {
-    btn.textContent = 'Pran 10 pwen jodi a';
-    btn.disabled = false;
+    btn.textContent = 'Pran 10 pwen jodi a'; btn.disabled = false;
   }
 }
 function doCheckin(){
   const today = new Date().toISOString().slice(0, 10);
   if (rstate.lastCheckin === today) return;
   rstate.points += 10;
-  rstate.lastCheckin = today;
-  saveR();
-  renderRewards();
-  toast('+10 pwen! Total: ' + rstate.points + ' pwen');
+  if (state.loggedUser){ state.loggedUser.points = (state.loggedUser.points || 0) + 10; save(); }
+  if (rstate.streak < 7) rstate.streak++;
+  rstate.lastCheckin = today; saveR(); renderRewards();
+  toast('+10 pwen! Total: ' + (rstate.points + (state.loggedUser?.points || 0)) + ' pwen');
 }
 
-// ---------- 9. REFERANS ----------
+// REFERANS
 function updateHomeRef(){
   const line = document.getElementById('homeRefLine'), codeEl = document.getElementById('homeRefCode');
   if (!line || !codeEl) return;
@@ -887,49 +911,47 @@ function copyRef(code){
   } else prompt('Kopye kòd la:', code);
 }
 function updateAccountRef(){
-  const box = document.getElementById('refBoxAccount');
-  if (!box) return;
-  const u = state.loggedUser;
-  if (!u){ box.innerHTML = ''; return; }
+  const box = document.getElementById('refBoxAccount'); if (!box) return;
+  const u = state.loggedUser; if (!u){ box.innerHTML = ''; return; }
   const code = u.referralCode || '', credit = Number(u.credit || 0);
   box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><strong>🎁 Kòd Referans Ou</strong><span class="pill pill-g">Kredi: ${fmt(credit)}</span></div>
     <div class="refcode">${esc(code || 'Ap prepare...')}</div>
-    <p class="n" style="margin-bottom:6px">Pataje kòd sa a bay yon zanmi. Lè li kreye kont epi li antre l, nou de jwenn ${fmt(CFG.REF_BONUS)} kredi!</p>
+    <p class="n" style="margin-bottom:6px">Pataje kòd sa a bay yon zanmi. Lè li fè premye kòmand li, nou de jwenn ${fmt(CFG.REF_BONUS)} kredi!</p>
     <div style="display:flex;gap:6px"><button class="btn-navy" style="height:40px;font-size:12px" onclick="copyRef('${esc(code)}')">📋 Kopye</button><button class="btn-wa" style="height:40px;font-size:12px;margin:0" onclick="shareMyRef()">💬 Pataje</button></div>`;
 }
 
-// ---------- 10. SWIVI KÒMAND (AKÈY) ----------
+// SWIVI KÒMAND
+const ORDER_STEPS = [
+  { key:'pending', label:'Peman ap tann', icon:'⏳' },
+  { key:'confirmed', label:'Peman konfime', icon:'✅' },
+  { key:'preparing', label:'Ap prepare', icon:'📦' },
+  { key:'shipped', label:'An livrezon', icon:'🚚' },
+  { key:'delivered', label:'Livre', icon:'🏠' }
+];
+function stepIndex(status){
+  const i = ORDER_STEPS.findIndex(s => s.key === status);
+  return i < 0 ? 0 : i;
+}
 function renderHomeTrack(){
-  const box = document.getElementById('homeOrderTrack');
-  if (!box) return;
+  const box = document.getElementById('homeOrderTrack'); if (!box) return;
   const u = state.loggedUser;
-  const l = state.orders
-    .filter(o => u && (String(o.userId) === String(u.id) || o.phone === u.phone))
-    .sort((a, b) => b.id - a.id);
-  if (!l.length){
-    box.innerHTML = '<span class="n">Poko gen kòmand. Lè w pase yon kòmand, w ap swiv li isit la.</span>';
-    return;
-  }
-  const o = l[0], st = String(o.status || '');
-  const step = st === 'Livre' ? 4 : (st === 'An livrezon' ? 3 : (st === 'Peye' || st === 'Ap prepare' ? 2 : 1));
-  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><span class="t">Kòmand #${String(o.id).slice(-4)}</span><span class="pill">${esc(st)}</span></div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">${[1,2,3,4].map(i => `<div style="height:6px;border-radius:3px;background:${i <= step ? '#D9AE5F' : '#E9ECF3'}"></div>`).join('')}</div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:11px;color:#5B6472;text-align:center">
-      <span style="${step >= 1 ? 'color:#0B1B3A;font-weight:700' : ''}">Peman</span>
-      <span style="${step >= 2 ? 'color:#0B1B3A;font-weight:700' : ''}">Konfime</span>
-      <span style="${step >= 3 ? 'color:#0B1B3A;font-weight:700' : ''}">Voye</span>
-      <span style="${step >= 4 ? 'color:#0B1B3A;font-weight:700' : ''}">Livre</span>
-    </div>
+  const l = state.orders.filter(o => u && (String(o.userId) === String(u.id) || o.phone === u.phone)).sort((a,b)=>b.id-a.id);
+  if (!l.length){ box.innerHTML = '<span class="n">Poko gen kòmand. Lè w pase yon kòmand, w ap swiv li isit la.</span>'; return; }
+  const o = l[0], idx = stepIndex(o.status);
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><span class="t">Kòmand #${String(o.id).slice(-4)}</span><span class="pill pill-b">${esc(orderStatusLabel(o.status))}</span></div>
+    <div style="display:flex;justify-content:space-between;gap:4px;margin-top:6px">${ORDER_STEPS.map((s, i) => `<div style="flex:1;text-align:center">
+      <div style="width:30px;height:30px;margin:0 auto;border-radius:50%;background:${i<=idx?'#0F6B3A':'#E9ECF3'};color:${i<=idx?'#fff':'#5B6472'};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800">${i<idx?'✓':s.icon}</div>
+      <div style="font-size:9px;margin-top:2px;color:${i<=idx?'#0B1B3A':'#5B6472'};font-weight:${i===idx?'800':'500'}">${esc(s.label)}</div>
+    </div>`).join('')}</div>
     <span class="n">Ou pral resevwa yon mesaj WhatsApp lè peman an apwouve.</span>`;
 }
+function orderStatusLabel(s){
+  return { pending:'Ap tann peman', confirmed:'Konfime', preparing:'Ap prepare', shipped:'An livrezon', delivered:'Livre', rejected:'Rejte' }[s] || s;
+}
 function renderHomeReviews(){
-  const box = document.getElementById('homeReviews');
-  if (!box) return;
+  const box = document.getElementById('homeReviews'); if (!box) return;
   const revs = toArr(state.reviews).slice(-1).reverse();
-  if (!revs.length){
-    box.innerHTML = '<span class="n">Poko gen revi kliyan.</span>';
-    return;
-  }
+  if (!revs.length){ box.innerHTML = '<span class="n">Poko gen revi kliyan.</span>'; return; }
   box.innerHTML = revs.map(r => `
     <div style="display:flex;gap:10px;align-items:center">
       <div style="width:46px;height:46px;border-radius:23px;background:#E9ECF3;display:flex;align-items:center;justify-content:center;font-weight:800">${esc((r.name || 'K')[0].toUpperCase())}</div>
@@ -939,11 +961,10 @@ function renderHomeReviews(){
   `).join('');
 }
 
-// ---------- 11. DETAY PWODWI ----------
+// DETAY
 function openDetail(id){
   currentDetailId = id;
-  const p = state.products.find(x => String(x.id) === String(id));
-  if (!p) return;
+  const p = state.products.find(x => String(x.id) === String(id)); if (!p) return;
   selectedSize = (p.sizes ? p.sizes.split(',')[0] : 'Unique').trim();
   selectedColor = (p.colors ? p.colors.split(',')[0] : 'Standard').trim();
   selectedQty = 1;
@@ -956,7 +977,7 @@ function openDetail(id){
       </div>
       <h2 style="font-size:18px">${esc(p.name)}</h2>
       <div style="font-size:20px;font-weight:800;color:#C62828;margin:4px 0">${fmt(p.price)} ${d.on ? `<span class="o" style="margin-left:6px">${fmt(d.old)}</span> <span class="bd" style="position:static;display:inline-block">-${d.pct}%</span>` : ''}</div>
-      <div class="n">Kategori: ${esc(p.cat)} | ⭐ ${p.rating || 5} (${p.reviews || 0} revi)</div>
+      <div class="n">Kategori: ${esc(p.cat)} | ⭐ ${p.rating || 5} (${p.reviews || 0} revi) | Vann: ${p.sold || 0}</div>
       <div class="pill ${st > 0 ? 'pill-g' : 'pill-r'}" style="margin-top:5px">${st > 0 ? 'An stòk (' + st + ')' : 'Fini'}</div>
       ${st > 0 && st <= 5 ? `<div class="urgent">🔥 Sèlman ${st} rete nan stòk!</div>` : ''}
       <p style="margin:8px 0;font-size:13px;color:#444">Pwodwi reyèl DERALEX. Peman MonCash/NatCash + Livrezon rapid.</p>
@@ -986,77 +1007,48 @@ function openDetail(id){
     </div>`;
   const sim = state.products.filter(x => String(x.id) !== String(id) && x.cat === p.cat).slice(0, 4);
   if (sim.length){
-    const sb = document.createElement('div');
-    sb.className = 'box';
+    const sb = document.createElement('div'); sb.className = 'box';
     sb.innerHTML = '<strong>Pwodwi ki sanble</strong><div class="sim-g">' + sim.map(cardHtml).join('') + '</div>';
     document.getElementById('detailContent').appendChild(sb);
   }
   showTab('detail');
 }
-function openFullImg(src){
-  document.getElementById('imgFullSrc').src = src;
-  document.getElementById('imgFullOverlay').style.display = 'flex';
-}
+function openFullImg(src){ document.getElementById('imgFullSrc').src = src; document.getElementById('imgFullOverlay').style.display = 'flex'; }
 function shareProduct(id){
-  const p = state.products.find(x => String(x.id) === String(id));
-  if (!p) return;
+  const p = state.products.find(x => String(x.id) === String(id)); if (!p) return;
   const txt = encodeURIComponent(`Gade pwodwi sa a sou DERALEX: ${p.name} — ${fmt(p.price)}. Lyen: https://simonderwin18-ux.github.io/deralex-app/`);
   window.open('https://wa.me/?text=' + txt, '_blank');
 }
-function pickSize(s, el){
-  selectedSize = s.trim();
-  el.parentElement.querySelectorAll('.size-btn').forEach(b => b.classList.remove('sel'));
-  el.classList.add('sel');
-}
-function pickColor(c, el){
-  selectedColor = c.trim();
-  el.parentElement.querySelectorAll('.size-btn').forEach(b => b.classList.remove('sel'));
-  el.classList.add('sel');
-}
-function changeDetailQty(d){
-  selectedQty = Math.max(1, selectedQty + d);
-  document.getElementById('detQty').textContent = selectedQty;
-}
-function addDetailToCart(){
-  addToCart(currentDetailId, selectedSize, selectedColor, selectedQty);
-}
+function pickSize(s, el){ selectedSize = s.trim(); el.parentElement.querySelectorAll('.size-btn').forEach(b => b.classList.remove('sel')); el.classList.add('sel'); }
+function pickColor(c, el){ selectedColor = c.trim(); el.parentElement.querySelectorAll('.size-btn').forEach(b => b.classList.remove('sel')); el.classList.add('sel'); }
+function changeDetailQty(d){ selectedQty = Math.max(1, selectedQty + d); document.getElementById('detQty').textContent = selectedQty; }
+function addDetailToCart(){ addToCart(currentDetailId, selectedSize, selectedColor, selectedQty); }
 function addReview(pid){
   const n = document.getElementById('revName').value.trim() || 'Kliyan';
   const t = document.getElementById('revText').value.trim();
   if (!t) return toast('Ekri yon revi.');
-  state.reviews.push({ productId: pid, name: n, text: t });
-  save();
-  openDetail(pid);
+  state.reviews.push({ productId: pid, name: n, text: t, date: new Date().toLocaleDateString('fr-FR') });
+  save(); openDetail(pid);
 }
 
-// ---------- 12. PANYE ----------
+// PANYE
 function quickAdd(id){
-  const p = state.products.find(x => String(x.id) === String(id));
-  if (!p) return;
+  const p = state.products.find(x => String(x.id) === String(id)); if (!p) return;
   addToCart(p.id, p.sizes ? p.sizes.split(',')[0] : 'Unique', p.colors ? p.colors.split(',')[0] : 'Standard', 1);
 }
 function addToCart(id, size, color, qty){
-  const p = state.products.find(x => String(x.id) === String(id));
-  if (!p) return;
+  const p = state.products.find(x => String(x.id) === String(id)); if (!p) return;
   const st = Number(p.stock || 0);
   if (st <= 0) return toast('Pwodwi sa a fini an stòk.');
   const key = id + '|' + size + '|' + color;
-  const it = state.cart.find(c => c.key === key);
-  const cur = it ? Number(it.qty) : 0;
+  const it = state.cart.find(c => c.key === key); const cur = it ? Number(it.qty) : 0;
   if (cur + qty > st) return toast('Stòk pa ase. Gen sèlman ' + st + ' disponib.');
-  if (it) it.qty += qty;
-  else state.cart.push({ key, id, name: p.name, price: Number(p.price), img: p.img, size, color, qty });
-  save();
-  updateBadges();
-  toast('Ajoute nan panye!');
+  if (it) it.qty += qty; else state.cart.push({ key, id, name: p.name, price: Number(p.price), img: p.img, size, color, qty });
+  save(); updateBadges(); toast('Ajoute nan panye!');
 }
 function renderCart(){
   const el = document.getElementById('cartItems'), sum = document.getElementById('cartSummary');
-  if (!state.cart.length){
-    el.innerHTML = '<div class="box">Panye ou vid.</div>';
-    sum.classList.add('hidden');
-    return;
-  }
+  if (!state.cart.length){ el.innerHTML = '<div class="box">Panye ou vid.</div>'; sum.classList.add('hidden'); return; }
   let tot = 0;
   el.innerHTML = state.cart.map(c => {
     tot += Number(c.price) * Number(c.qty);
@@ -1079,102 +1071,44 @@ function renderCart(){
   sum.classList.remove('hidden');
 }
 function changeCartQty(key, d){
-  const it = state.cart.find(c => c.key === key);
-  if (!it) return;
-  if (d > 0){
-    const p = state.products.find(x => String(x.id) === String(it.id));
-    if (p && Number(it.qty) + d > Number(p.stock || 0)) return toast('Stòk pa ase.');
-  }
-  it.qty += d;
-  if (it.qty <= 0) state.cart = state.cart.filter(c => c.key !== key);
-  save();
-  renderCart();
-  updateBadges();
+  const it = state.cart.find(c => c.key === key); if (!it) return;
+  if (d > 0){ const p = state.products.find(x => String(x.id) === String(it.id)); if (p && Number(it.qty) + d > Number(p.stock || 0)) return toast('Stòk pa ase.'); }
+  it.qty += d; if (it.qty <= 0) state.cart = state.cart.filter(c => c.key !== key);
+  save(); renderCart(); updateBadges();
 }
-function removeCart(key){
-  state.cart = state.cart.filter(c => c.key !== key);
-  save();
-  renderCart();
-  updateBadges();
-}
+function removeCart(key){ state.cart = state.cart.filter(c => c.key !== key); save(); renderCart(); updateBadges(); }
 
-// ---------- 13. CHECKOUT ----------
+// CHECKOUT
 async function applyCoupon(){
   const info = document.getElementById('coCouponInfo');
   const code = (document.getElementById('coCoupon').value || '').trim().toUpperCase();
   appliedCoupon = null;
-  if (!code){
-    info.textContent = 'Antre yon kòd kipon.';
-    info.style.color = '#C62828';
-    updateCheckoutTotal();
-    return;
-  }
-  if (code !== CFG.COUPON_CODE){
-    info.textContent = 'Kòd kipon sa a pa bon.';
-    info.style.color = '#C62828';
-    updateCheckoutTotal();
-    return;
-  }
+  if (!code){ info.textContent = 'Antre yon kòd kipon.'; info.style.color = '#C62828'; updateCheckoutTotal(); return; }
+  if (code !== CFG.COUPON_CODE){ info.textContent = 'Kòd kipon sa a pa bon.'; info.style.color = '#C62828'; updateCheckoutTotal(); return; }
   const sub = state.cart.reduce((s, i) => s + Number(i.price) * Number(i.qty), 0);
-  if (sub < CFG.COUPON_MIN){
-    info.textContent = `Kòmand ou dwe rive omwen ${fmt(CFG.COUPON_MIN)}.`;
-    info.style.color = '#C62828';
-    updateCheckoutTotal();
-    return;
-  }
+  if (sub < CFG.COUPON_MIN){ info.textContent = `Kòmand ou dwe rive omwen ${fmt(CFG.COUPON_MIN)}.`; info.style.color = '#C62828'; updateCheckoutTotal(); return; }
   const u = state.loggedUser;
-  if (!u){
-    info.textContent = 'Konekte anvan.';
-    info.style.color = '#C62828';
-    return;
-  }
-  const used = state.orders.some(o =>
-    String(o.userId) === String(u.id) &&
-    String(o.coupon || '').toUpperCase() === CFG.COUPON_CODE &&
-    !String(o.status || '').toLowerCase().startsWith('anile')
-  );
-  if (used){
-    info.textContent = 'Kòd DERALEX10 se pou premye kòmand sèlman. Ou deja itilize l.';
-    info.style.color = '#C62828';
-    updateCheckoutTotal();
-    return;
-  }
+  if (!u){ info.textContent = 'Konekte anvan.'; info.style.color = '#C62828'; return; }
+  if (u.couponUsed){ info.textContent = 'Kòd DERALEX10 se pou premye kòmand sèlman. Ou deja itilize l.'; info.style.color = '#C62828'; updateCheckoutTotal(); return; }
   const disc = Math.min(CFG.COUPON_MAX, Math.round(sub * CFG.COUPON_PCT / 100));
   appliedCoupon = { code: CFG.COUPON_CODE, discount: disc };
-  info.textContent = `✅ Kòd ${CFG.COUPON_CODE} aplike! Rabè: -${fmt(disc)}`;
-  info.style.color = '#0F6B3A';
+  info.textContent = `✅ Kòd ${CFG.COUPON_CODE} aplike! Rabè: -${fmt(disc)}`; info.style.color = '#0F6B3A';
   updateCheckoutTotal();
 }
-function toggleUseCredit(c){
-  useCredit = !!c;
-  updateCheckoutTotal();
-}
+function toggleUseCredit(c){ useCredit = !!c; updateCheckoutTotal(); }
 function updateCheckoutTotal(){
   const sub = state.cart.reduce((s, i) => s + Number(i.price) * Number(i.qty), 0);
   const zone = document.getElementById('coZone')?.value || 'Pòtoprens';
   const del = Number(CFG.ZONE_FEES[zone] || 200);
-  if (appliedCoupon && sub < CFG.COUPON_MIN){
-    appliedCoupon = null;
-    const inf = document.getElementById('coCouponInfo');
-    if (inf){ inf.textContent = 'Rabè a retire: kòmand ou anba minimòm.'; inf.style.color = '#C62828'; }
-  } else if (appliedCoupon){
-    appliedCoupon.discount = Math.min(CFG.COUPON_MAX, Math.round(sub * CFG.COUPON_PCT / 100));
-  }
+  if (appliedCoupon && sub < CFG.COUPON_MIN){ appliedCoupon = null; }
+  else if (appliedCoupon){ appliedCoupon.discount = Math.min(CFG.COUPON_MAX, Math.round(sub * CFG.COUPON_PCT / 100)); }
   const cdisc = appliedCoupon ? appliedCoupon.discount : 0;
   const after = Math.max(0, sub - cdisc);
-  const avail = Number(state.loggedUser?.credit || 0);
-  const cb = document.getElementById('coCreditBox');
-  const cc = document.getElementById('coUseCredit');
-  const cl = document.getElementById('coCreditLabel');
+  const avail = Number(state.loggedUser?.credit || 0) + Number((state.loggedUser?.points || 0) * CFG.POINTS_PER_HTG);
+  const cb = document.getElementById('coCreditBox'), cc = document.getElementById('coUseCredit'), cl = document.getElementById('coCreditLabel');
   if (cb && cl && cc){
-    if (avail > 0 && after > 0){
-      cb.style.display = 'block';
-      cl.textContent = `Sèvi ak kredi mwen (${fmt(avail)} disponib)`;
-    } else {
-      cb.style.display = 'none';
-      useCredit = false;
-      cc.checked = false;
-    }
+    if (avail > 0 && after > 0){ cb.style.display = 'block'; cl.textContent = `Sèvi ak kredi/pwen mwen (${fmt(avail)} disponib)`; }
+    else { cb.style.display = 'none'; useCredit = false; cc.checked = false; }
   }
   const cused = (useCredit && avail > 0) ? Math.min(avail, after) : 0;
   const total = Math.max(0, after - cused) + del;
@@ -1183,30 +1117,23 @@ function updateCheckoutTotal(){
     document.getElementById('coDel').textContent = fmt(del);
     document.getElementById('coTotal').textContent = fmt(total);
     const rows = document.getElementById('coBreakdownRows');
-    if (rows){
-      rows.innerHTML =
-        (cdisc > 0 ? `<div style="color:#0F6B3A">🎟️ Kipon ${CFG.COUPON_CODE}: -${fmt(cdisc)}</div>` : '') +
-        (cused > 0 ? `<div style="color:#0F6B3A">💳 Kredi: -${fmt(cused)}</div>` : '');
-    }
+    if (rows) rows.innerHTML =
+      (cdisc > 0 ? `<div style="color:#0F6B3A">🎟️ Kipon ${CFG.COUPON_CODE}: -${fmt(cdisc)}</div>` : '') +
+      (cused > 0 ? `<div style="color:#0F6B3A">💳 Kredi/Pwen: -${fmt(cused)}</div>` : '');
   }
 }
 function handleProofUpload(e){
-  const f = e.target.files[0];
-  if (!f) return;
+  const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
   r.onload = ev => {
     const img = new Image();
     img.onload = () => {
-      const c = document.createElement('canvas');
-      const sc = Math.min(480 / img.width, 480 / img.height, 1);
-      c.width = img.width * sc;
-      c.height = img.height * sc;
+      const c = document.createElement('canvas'), sc = Math.min(480 / img.width, 480 / img.height, 1);
+      c.width = img.width * sc; c.height = img.height * sc;
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       const data = c.toDataURL('image/jpeg', 0.65);
-      state.proofImg = data;
-      save();
-      document.getElementById('proofPreview').innerHTML =
-        `<img src="${data}" style="width:85px;height:85px;object-fit:cover;border-radius:8px">`;
+      state.proofImg = data; save();
+      document.getElementById('proofPreview').innerHTML = `<img src="${data}" style="width:85px;height:85px;object-fit:cover;border-radius:8px">`;
       toast('Foto prèv pare!');
     };
     img.src = ev.target.result;
@@ -1222,146 +1149,116 @@ function submitOrder(){
   const txn = document.getElementById('coTxn').value.trim();
   if (!name || !phone || !address) return toast('Ranpli non, telefòn ak adrès.');
   if (!state.cart.length) return toast('Panye ou vid.');
+  if (state.orders.some(o => o.txn && o.txn === txn)) return toast('Nimewo tranzaksyon sa a deja itilize.');
   submitting = true;
   const btn = document.querySelector('#tab-checkout button[onclick="submitOrder()"]');
   if (btn){ btn.disabled = true; btn.textContent = 'Ap voye...'; }
-
   const u = state.loggedUser;
-  const items = state.cart.map(c => ({
-    id: c.id, name: c.name, price: Number(c.price),
-    qty: Number(c.qty), size: c.size, color: c.color
-  }));
+  const items = state.cart.map(c => ({ id: c.id, name: c.name, price: Number(c.price), qty: Number(c.qty), size: c.size, color: c.color }));
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
   const delivery = Number(CFG.ZONE_FEES[zone] || 200);
-
   let discount = 0;
-  if (appliedCoupon && subtotal >= CFG.COUPON_MIN){
-    discount = Math.min(CFG.COUPON_MAX, Math.round(subtotal * CFG.COUPON_PCT / 100));
-  }
-
+  if (appliedCoupon && subtotal >= CFG.COUPON_MIN) discount = Math.min(CFG.COUPON_MAX, Math.round(subtotal * CFG.COUPON_PCT / 100));
   const after = Math.max(0, subtotal - discount);
-  const avail = Number(u?.credit || 0);
+  const avail = Number(u?.credit || 0) + Number((u?.points || 0) * CFG.POINTS_PER_HTG);
   const creditUsed = (useCredit && avail > 0) ? Math.min(avail, after) : 0;
   const total = Math.max(0, after - creditUsed) + delivery;
-
   const now = nowTs();
   const o = {
-    id: now, userId: u ? u.id : 0,
-    name, phone, zone, address, items,
-    subtotal, delivery, discount,
-    coupon: appliedCoupon ? appliedCoupon.code : '',
-    creditUsed, total, txn,
-    proofImg: state.proofImg || '',
-    status: txn ? 'Ap tann verifikasyon peman' : 'Ap tann peman',
-    createdAt: now,
-    expiresAt: now + 864e5,
+    id: now, userId: u ? u.id : 0, name, phone, zone, address, items,
+    subtotal, delivery, discount, coupon: appliedCoupon ? appliedCoupon.code : '',
+    creditUsed, total, txn, proofImg: state.proofImg || '',
+    status: txn ? 'pending' : 'pending',
+    createdAt: now, expiresAt: now + 864e5,
     date: new Date().toLocaleDateString('fr-FR'),
-    timeline: ['Kòmand resevwa']
+    history: [{ status:'pending', at: now, by: 'kliyan' }]
   };
-
   state.orders.push(o);
   if (creditUsed > 0 && u){
-    u.credit = Math.max(0, avail - creditUsed);
+    const totalAvail = Number(u.credit || 0) + Number((u.points || 0) * CFG.POINTS_PER_HTG);
+    const usePts = Math.min(Number(u.points || 0) * CFG.POINTS_PER_HTG, creditUsed);
+    const useC = creditUsed - usePts;
+    u.points = Math.max(0, Number(u.points || 0) - Math.floor(usePts / CFG.POINTS_PER_HTG));
+    u.credit = Math.max(0, Number(u.credit || 0) - useC);
     state.loggedUser = u;
   }
-
   items.forEach(it => {
     const p = state.products.find(x => String(x.id) === String(it.id));
-    if (p){
-      p.stock = Math.max(0, Number(p.stock || 0) - Number(it.qty || 1));
-      p.sold = Number(p.sold || 0) + Number(it.qty || 1);
-    }
+    if (p){ p.stock = Math.max(0, Number(p.stock || 0) - Number(it.qty || 1)); }
   });
-
-  state.cart = [];
-  state.proofImg = '';
-  appliedCoupon = null;
-  useCredit = false;
-  save();
-  updateBadges();
-
+  state.cart = []; state.proofImg = ''; appliedCoupon = null; useCredit = false;
+  if (u){ u.hasOrder = true; u.couponUsed = appliedCoupon?.code === CFG.COUPON_CODE; }
+  save(); updateBadges();
   document.getElementById('proofPreview').innerHTML = '';
   document.getElementById('coTxn').value = '';
   submitting = false;
   if (btn){ btn.disabled = false; btn.textContent = 'VOYE KÒMAND LAN'; }
-
-  toast('Kòmand ou voye!');
-  showTab('account');
+  toast('Kòmand ou voye!'); showTab('account');
 }
 
-// ---------- 14. KONT ----------
+// KONT
 function renderAccount(){
   const u = state.loggedUser;
   document.getElementById('userBox').innerHTML = u
-    ? `<strong>${esc(u.name)}</strong><div class="n">${esc(u.phone)} ${u.email ? '| ' + esc(u.email) : ''}</div><div class="n">Zòn: ${esc(u.zone || '-')} — ${esc(u.addr || '')}</div>`
+    ? `<strong>${esc(u.name)}</strong><div class="n">${esc(u.phone)} ${u.email ? '| ' + esc(u.email) : ''}</div><div class="n">Zòn: ${esc(u.zone || '-')} — ${esc(u.addr || '')}</div><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill pill-g">💳 ${fmt(u.credit || 0)}</span><span class="pill">⭐ ${u.points || 0} pwen</span></div>`
     : 'Pa gen kont.';
-
-  const l = state.orders
-    .filter(o => !u || String(o.userId) === String(u.id) || o.phone === u.phone)
-    .sort((a, b) => b.id - a.id);
-
+  const l = state.orders.filter(o => !u || String(o.userId) === String(u.id) || o.phone === u.phone).sort((a,b)=>b.id-a.id);
   document.getElementById('ordersList').innerHTML = l.length
-    ? l.map(o => `
-      <div class="box">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <strong>Kòmand #${String(o.id).slice(-4)}</strong>
-          <span class="pill ${String(o.status).startsWith('Anile') ? 'pill-r' : ''}">${esc(o.status)}</span>
-        </div>
-        <div class="n" style="margin:3px 0">${esc(o.date)} — ${esc(o.zone)}</div>
-        <div style="font-size:13px">${toArr(o.items).map(i => `${i.qty}x ${esc(i.name)} (${esc(i.size)}/${esc(i.color)})`).join(', ')}</div>
-        <div style="font-size:12px;margin-top:4px">Sous-total: <b>${fmt(o.subtotal)}</b> | Livrezon: <b>${fmt(o.delivery)}</b></div>
-        ${Number(o.discount || 0) > 0 ? `<div style="font-size:12px;color:#0F6B3A">🎟️ Kipon ${esc(o.coupon || '')}: -${fmt(o.discount)}</div>` : ''}
-        ${Number(o.creditUsed || 0) > 0 ? `<div style="font-size:12px;color:#0F6B3A">💳 Kredi: -${fmt(o.creditUsed)}</div>` : ''}
-        <div style="font-size:14px;color:#C62828">Total: <b>${fmt(o.total)}</b></div>
-        ${o.txn ? `<div style="font-size:12px">TXN: <b>${esc(o.txn)}</b></div>` : ''}
-        ${o.proofImg ? `<div style="margin-top:4px"><img src="${o.proofImg}" style="width:68px;height:68px;object-fit:cover;border-radius:6px"></div>` : ''}
-        <div class="timeline">${toArr(o.timeline).map(t => `<div>✔ ${esc(t)}</div>`).join('')}</div>
-        ${o.status === 'Ap tann peman' ? `<div style="background:#FFF6E0;padding:8px;border-radius:8px;margin-top:6px;font-size:12px">Voye <b>${fmt(o.total)}</b> sou MonCash/NatCash <b>+509 4155 2386</b>.<input class="input" id="txn-${o.id}" placeholder="Nimewo tranzaksyon" style="margin-top:4px"><button class="btn-gold" style="height:38px;font-size:12px" onclick="submitTxn(${o.id})">VOYE PRÈV PEMAN</button></div>` : ''}
-      </div>`).join('')
+    ? l.map(o => {
+        const idx = stepIndex(o.status);
+        return `<div class="box">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>Kòmand #${String(o.id).slice(-4)}</strong>
+            <span class="pill ${o.status === 'rejected' ? 'pill-r' : o.status === 'delivered' ? 'pill-g' : 'pill-b'}">${esc(orderStatusLabel(o.status))}</span>
+          </div>
+          <div class="n" style="margin:3px 0">${esc(o.date)} — ${esc(o.zone)}</div>
+          <div style="font-size:13px">${toArr(o.items).map(i => `${i.qty}x ${esc(i.name)} (${esc(i.size)}/${esc(i.color)})`).join(', ')}</div>
+          <div style="font-size:12px;margin-top:4px">Sous-total: <b>${fmt(o.subtotal)}</b> | Livrezon: <b>${fmt(o.delivery)}</b></div>
+          ${Number(o.discount || 0) > 0 ? `<div style="font-size:12px;color:#0F6B3A">🎟️ Kipon ${esc(o.coupon || '')}: -${fmt(o.discount)}</div>` : ''}
+          ${Number(o.creditUsed || 0) > 0 ? `<div style="font-size:12px;color:#0F6B3A">💳 Kredi/Pwen: -${fmt(o.creditUsed)}</div>` : ''}
+          <div style="font-size:14px;color:#C62828">Total: <b>${fmt(o.total)}</b></div>
+          ${o.txn ? `<div style="font-size:12px">TXN: <b>${esc(o.txn)}</b></div>` : ''}
+          ${o.proofImg ? `<div style="margin-top:4px"><img src="${o.proofImg}" style="width:68px;height:68px;object-fit:cover;border-radius:6px"></div>` : ''}
+          <div class="steps">
+            ${ORDER_STEPS.map((s, i) => `<div class="step ${i < idx ? 'done' : i === idx ? 'active' : ''}">
+              <span class="ic">${i < idx ? '✓' : s.icon}</span><span>${esc(s.label)}</span>
+            </div>`).join('')}
+          </div>
+          ${o.status === 'rejected' ? `<div class="pill pill-r" style="margin-top:6px">Rejte: ${esc(o.rejectReason || 'Peman pa verifye')}</div>` : ''}
+          ${o.status === 'delivered' ? `<button class="btn-gold" style="margin-top:8px;height:38px;font-size:12px" onclick="openDetail(${o.items[0].id})">Kite yon revi</button>` : ''}
+        </div>`;
+      }).join('')
     : '<div class="box">Poko gen kòmand.</div>';
-
   renderChat();
 }
-function submitTxn(id){
-  const v = document.getElementById('txn-' + id).value.trim();
-  if (!v) return toast('Antre nimewo tranzaksyon an.');
-  const o = state.orders.find(x => String(x.id) === String(id));
-  if (o){
-    o.txn = v;
-    o.status = 'Ap tann verifikasyon peman';
-    o.timeline = (o.timeline || []).concat(['Prèv peman voye']);
-    save();
-  }
-  renderAccount();
-}
 
-// ---------- 15. CHAT ----------
+// CHAT
 function renderChat(){
-  const b = document.getElementById('chatBox');
-  if (!b) return;
-  b.innerHTML = state.messages.map(m =>
-    `<div class="msg ${m.from === 'me' ? 'me' : 'admin'}">${esc(m.text)}</div>`
-  ).join('');
+  const b = document.getElementById('chatBox'); if (!b) return;
+  b.innerHTML = state.messages.map(m => `<div class="msg ${m.from === 'me' ? 'me' : 'admin'}">${esc(m.text)}</div>`).join('');
   b.scrollTop = b.scrollHeight;
 }
 function sendMsg(){
-  const i = document.getElementById('chatInput');
-  const t = i.value.trim();
-  if (!t) return;
-  state.messages.push({ from: 'me', text: t, name: state.loggedUser ? state.loggedUser.name : 'Kliyan' });
-  save();
-  i.value = '';
-  renderChat();
+  const i = document.getElementById('chatInput'); const t = i.value.trim(); if (!t) return;
+  state.messages.push({ from:'me', text:t, name: state.loggedUser ? state.loggedUser.name : 'Kliyan' });
+  save(); i.value = ''; renderChat();
 }
 
-// ---------- 16. ADMIN ----------
+// ADMIN
 function openAdmin(){
   const p = prompt('Antre kòd Admin (1234):');
-  if (p === CFG.ADMIN_CODE) showTab('admin');
-  else toast('Kòd pa bon.');
+  if (p === CFG.ADMIN_CODE) showTab('admin'); else toast('Kòd pa bon.');
+}
+function adminTab(t){
+  ['orders','products','users','coupons','reports'].forEach(x => {
+    const e = document.getElementById('admin-' + x); if (e) e.classList.add('hidden');
+  });
+  document.getElementById('admin-' + t).classList.remove('hidden');
+  document.querySelectorAll('#tab-admin .tab').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
 }
 function renderAdmin(){
-  const l = state.orders.slice().sort((a, b) => b.id - a.id);
+  const l = state.orders.slice().sort((a,b)=>b.id-a.id);
   document.getElementById('adminOrders').innerHTML = l.length
     ? l.map(o => `
       <div class="box">
@@ -1370,97 +1267,98 @@ function renderAdmin(){
         <div style="font-size:13px;margin:3px 0">${toArr(o.items).map(i => `${i.qty}x ${esc(i.name)} (${esc(i.size)}/${esc(i.color)})`).join(', ')}</div>
         <div style="font-size:12px">Sous-total: ${fmt(o.subtotal)} | Livrezon: ${fmt(o.delivery)} | Total: <b>${fmt(o.total)}</b></div>
         ${Number(o.discount || 0) > 0 ? `<div style="font-size:12px">Kipon: ${esc(o.coupon)} (-${fmt(o.discount)})</div>` : ''}
-        ${Number(o.creditUsed || 0) > 0 ? `<div style="font-size:12px">Kredi: -${fmt(o.creditUsed)}</div>` : ''}
         ${o.txn ? `<div style="font-size:12px">TXN: <b>${esc(o.txn)}</b></div>` : ''}
-        ${o.proofImg ? `<div style="margin:4px 0"><img src="${o.proofImg}" style="width:85px;height:85px;object-fit:cover;border-radius:8px"></div>` : ''}
+        ${o.proofImg ? `<div style="margin:4px 0"><img src="${o.proofImg}" style="width:85px;height:85px;object-fit:cover;border-radius:8px" onclick="openFullImg('${o.proofImg}')"></div>` : ''}
         <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap">
-          <span class="pill ${String(o.status).startsWith('Anile') ? 'pill-r' : ''}">${esc(o.status)}</span>
-          ${o.status === 'Ap tann verifikasyon peman' ? `<button class="btn-gold" style="height:34px;width:auto;padding:0 10px;font-size:12px" onclick="setStatus(${o.id},'Peye')">Apwouve ✔</button><button class="btn-red" style="height:34px;width:auto;padding:0 10px;font-size:12px" onclick="setStatus(${o.id},'Rejte Peman')">Rejte ✖</button>` : ''}
-          ${o.status === 'Peye' ? `<button class="btn-navy" style="height:34px;width:auto;padding:0 10px;font-size:12px" onclick="setStatus(${o.id},'Ap prepare')">Ap prepare 📦</button>` : ''}
-          ${o.status === 'Ap prepare' ? `<button class="btn-navy" style="height:34px;width:auto;padding:0 10px;font-size:12px" onclick="setStatus(${o.id},'An livrezon')">An livrezon 🚚</button>` : ''}
-          ${o.status === 'An livrezon' ? `<button class="btn-navy" style="height:34px;width:auto;padding:0 10px;font-size:12px" onclick="setStatus(${o.id},'Livre')">Livre ✔</button>` : ''}
+          <span class="pill ${o.status === 'rejected' ? 'pill-r' : o.status === 'delivered' ? 'pill-g' : 'pill-b'}">${esc(orderStatusLabel(o.status))}</span>
+          ${o.status === 'pending' ? `<button class="btn-gold" style="height:34px;width:auto;padding:0 10px;font-size:12px" onclick="setStatus(${o.id},'confirmed')">Apwouve ✔</button><button class="btn-red" style="height:34px;width:auto;padding:0 10px;font-size:12px" onclick="rejectOrder(${o.id})">Rejte ✖</button>` : ''}
+          ${o.status === 'confirmed' ? `<button class="btn-navy" style="height:34px;width:auto;padding:0 10px;font-size:12px" onclick="setStatus(${o.id},'preparing')">Ap prepare 📦</button>` : ''}
+          ${o.status === 'preparing' ? `<button class="btn-navy" style="height:34px;width:auto;padding:0 10px;font-size:12px" onclick="setStatus(${o.id},'shipped')">An livrezon 🚚</button>` : ''}
+          ${o.status === 'shipped' ? `<button class="btn-navy" style="height:34px;width:auto;padding:0 10px;font-size:12px" onclick="setStatus(${o.id},'delivered')">Livre ✔</button>` : ''}
         </div>
       </div>`).join('')
     : '<div class="box">Pa gen kòmand.</div>';
 }
 function setStatus(id, s){
-  const o = state.orders.find(x => String(x.id) === String(id));
-  if (o){
-    o.status = s;
-    o.timeline = (o.timeline || []).concat([s]);
-    save();
+  const o = state.orders.find(x => String(x.id) === String(id)); if (!o) return;
+  o.status = s; o.history = (o.history || []).concat([{ status:s, at: nowTs(), by: 'admin' }]);
+  if (s === 'delivered' && o.userId){
+    const u = state.users.find(x => String(x.id) === String(o.userId));
+    if (u && u.referredBy && !u.referralRewarded){
+      const ref = state.users.find(x => String(x.id) === String(u.referredBy));
+      if (ref){ ref.credit = Number(ref.credit || 0) + CFG.REF_BONUS; }
+      u.referralRewarded = true;
+      toast('Referans ' + u.name + ' resevwa ' + fmt(CFG.REF_BONUS) + ' kredi!');
+    }
   }
-  renderAdmin();
-  renderHomeTrack();
+  save(); renderAdmin(); renderHomeTrack();
+  sendNotify('DERALEX', 'Kòmand #' + String(id).slice(-4) + ' — ' + orderStatusLabel(s));
+}
+function rejectOrder(id){
+  const r = prompt('Rezon pou rejte? (egz: Peman pa verifye)');
+  if (!r) return;
+  const o = state.orders.find(x => String(x.id) === String(id)); if (!o) return;
+  o.status = 'rejected'; o.rejectReason = r;
+  o.history = (o.history || []).concat([{ status:'rejected', at: nowTs(), by: 'admin', reason: r }]);
+  save(); renderAdmin(); renderHomeTrack();
+  sendNotify('DERALEX', 'Kòmand #' + String(id).slice(-4) + ' rejte: ' + r);
 }
 function renderAdminChat(){
-  const b = document.getElementById('adminChatBox');
-  if (!b) return;
-  b.innerHTML = state.messages.map(m =>
-    `<div class="msg ${m.from === 'admin' ? 'me' : 'admin'}">${esc(m.text)}</div>`
-  ).join('');
+  const b = document.getElementById('adminChatBox'); if (!b) return;
+  b.innerHTML = state.messages.map(m => `<div class="msg ${m.from === 'admin' ? 'me' : 'admin'}">${esc(m.text)}</div>`).join('');
   b.scrollTop = b.scrollHeight;
 }
 function sendAdminMsg(){
-  const i = document.getElementById('adminChatInput');
-  const t = i.value.trim();
-  if (!t) return;
-  state.messages.push({ from: 'admin', text: t });
-  save();
-  i.value = '';
-  renderAdminChat();
+  const i = document.getElementById('adminChatInput'); const t = i.value.trim(); if (!t) return;
+  state.messages.push({ from:'admin', text:t }); save(); i.value = ''; renderAdminChat();
 }
 function renderAdminUsers(){
-  const users = state.users.slice().sort((a, b) => Number(b.id) - Number(a.id));
+  const users = state.users.slice().sort((a,b)=>Number(b.id)-Number(a.id));
   document.getElementById('adminUsersBox').innerHTML = users.length
     ? users.map(u => `
       <div class="box" style="padding:10px">
         <div style="display:flex;justify-content:space-between"><strong>${esc(u.name || 'Kliyan')}</strong><span class="pill pill-g">${fmt(u.credit || 0)}</span></div>
-        <div class="n">📞 ${esc(u.phone || '-')}</div>
+        <div class="n">📞 ${esc(u.phone || '-')} | ⭐ ${u.points || 0} pwen</div>
         <div style="font-size:12px">🎁 Kòd: <b>${esc(u.referralCode || '-')}</b>${u.referredByName ? ' | Envite pa: ' + esc(u.referredByName) : ''}</div>
         <div style="display:flex;gap:5px;margin-top:5px">
-          <button class="btn-gold" style="height:30px;width:auto;padding:0 8px;font-size:11px" onclick="adminCredit('${esc(u.id)}',100)">+100</button>
-          <button class="btn-red" style="height:30px;width:auto;padding:0 8px;font-size:11px" onclick="adminCredit('${esc(u.id)}',-100)">-100</button>
+          <button class="btn-gold" style="height:30px;width:auto;padding:0 8px;font-size:11px" onclick="adminCredit('${esc(u.id)}',100)">+100 HTG</button>
+          <button class="btn-red" style="height:30px;width:auto;padding:0 8px;font-size:11px" onclick="adminCredit('${esc(u.id)}',-100)">-100 HTG</button>
         </div>
       </div>`).join('')
     : '<div class="box">Poko gen kliyan.</div>';
 }
 function adminCredit(uid, d){
-  const u = state.users.find(x => String(x.id) === String(uid));
-  if (!u) return;
+  const u = state.users.find(x => String(x.id) === String(uid)); if (!u) return;
   u.credit = Math.max(0, Number(u.credit || 0) + d);
-  if (state.loggedUser && String(state.loggedUser.id) === String(uid)){
-    state.loggedUser.credit = u.credit;
-  }
-  save();
-  renderAdminUsers();
-  updateHomeRef();
-  updateAccountRef();
+  if (state.loggedUser && String(state.loggedUser.id) === String(uid)) state.loggedUser.credit = u.credit;
+  save(); renderAdminUsers(); updateHomeRef(); updateAccountRef();
   toast('Kredi mete ajou!');
 }
 
-// ---------- 17. PWODWI (ADMIN) ----------
+// PWODWI
 function handleProductImg(e){
-  const f = e.target.files[0];
-  if (!f) return;
+  const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
   r.onload = ev => {
     const img = new Image();
     img.onload = () => {
-      const c = document.createElement('canvas');
-      const sc = Math.min(500 / img.width, 500 / img.height, 1);
-      c.width = img.width * sc;
-      c.height = img.height * sc;
+      const c = document.createElement('canvas'), sc = Math.min(500 / img.width, 500 / img.height, 1);
+      c.width = img.width * sc; c.height = img.height * sc;
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       const data = c.toDataURL('image/jpeg', 0.62);
       newProductImg = data;
-      document.getElementById('pImgPreview').innerHTML =
-        `<img src="${data}" style="width:100px;height:100px;object-fit:cover;border-radius:8px;border:2px solid #D9AE5F">`;
+      document.getElementById('pImgPreview').innerHTML = `<img src="${data}" style="width:100px;height:100px;object-fit:cover;border-radius:8px;border:2px solid #D9AE5F">`;
       toast('Foto pwodwi pare!');
     };
     img.src = ev.target.result;
   };
   r.readAsDataURL(f);
+}
+function handleProductVideo(e){
+  const f = e.target.files[0]; if (!f) return;
+  if (f.size > 45 * 1024 * 1024){ toast('Videyo twò gwo (max 45 MB).'); e.target.value = ''; return; }
+  newProductVideo = f;
+  document.getElementById('pVideoPreview').innerHTML = 'Videyo pare: <b>' + esc(f.name) + '</b>';
 }
 function addProduct(){
   const name = document.getElementById('pName').value.trim();
@@ -1472,29 +1370,23 @@ function addProduct(){
   const stock = parseInt(document.getElementById('pStock').value) || 10;
   const urlImg = document.getElementById('pImg').value.trim();
   const img = newProductImg || urlImg;
-
   if (!name || isNaN(price)) return toast('Antre non ak pri.');
   if (!img) return toast('Chwazi yon foto.');
-
   const np = {
     id: nowTs(), name, price, oldPrice, cat, sizes, colors, stock, img,
-    rating: 5, reviews: 0, sold: 0
+    rating: 5, reviews: 0, sold: 0, active: true
   };
-  state.products.push(np);
-  save();
-
-  ['pName','pPrice','pOldPrice','pSizes','pColors','pStock','pImg','pImgFile'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.value = '';
+  state.products.push(np); save();
+  ['pName','pPrice','pOldPrice','pSizes','pColors','pStock','pImg','pImgFile','pVideoFile'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
   });
   document.getElementById('pImgPreview').innerHTML = '';
-  newProductImg = '';
-  toast('Pwodwi a monte!');
-  renderAllHome();
-  renderAdminStock();
+  document.getElementById('pVideoPreview').innerHTML = '';
+  newProductImg = ''; newProductVideo = null;
+  toast('Pwodwi a monte!'); renderAllHome(); renderAdminStock();
 }
 function renderAdminStock(){
-  const l = sortNewest(state.products);
+  const l = state.products.slice().sort((a,b)=>b.id-a.id);
   document.getElementById('adminStockList').innerHTML = l.length
     ? l.map(p => `
       <div class="box" style="display:flex;gap:8px;align-items:center">
@@ -1513,58 +1405,80 @@ function renderAdminStock(){
     : '<div class="box">Poko gen pwodwi.</div>';
 }
 function updateProduct(id){
-  const p = state.products.find(x => String(x.id) === String(id));
-  if (!p) return;
+  const p = state.products.find(x => String(x.id) === String(id)); if (!p) return;
   const stk = parseInt(document.getElementById('stk-' + id).value);
   const prc = parseFloat(document.getElementById('prc-' + id).value);
   if (isNaN(stk) || stk < 0 || isNaN(prc) || prc < 0) return toast('Valè pa bon.');
-  p.stock = stk;
-  p.price = prc;
-  save();
-  toast('Mete ajou!');
-  renderAdminStock();
-  renderAllHome();
+  p.stock = stk; p.price = prc; save();
+  toast('Mete ajou!'); renderAdminStock(); renderAllHome();
 }
 function deleteProduct(id){
   if (!confirm('Efase pwodwi sa a?')) return;
-  state.products = state.products.filter(x => String(x.id) !== String(id));
-  save();
-  toast('Efase!');
-  renderAdminStock();
-  renderAllHome();
+  state.products = state.products.filter(x => String(x.id) !== String(id)); save();
+  toast('Efase!'); renderAdminStock(); renderAllHome();
 }
 function clearAllProducts(){
   if (!confirm('Efase TOUT pwodwi yo?')) return;
-  state.products = [];
-  save();
-  toast('Tout efase!');
-  renderAdminStock();
-  renderAllHome();
+  state.products = []; save(); toast('Tout efase!'); renderAdminStock(); renderAllHome();
 }
 
-// ---------- 18. DONE DEMO ----------
+// KIPON
+function addCoupon(){
+  const code = document.getElementById('cpCode').value.trim().toUpperCase();
+  const type = document.getElementById('cpType').value.trim() || 'percent';
+  const value = parseFloat(document.getElementById('cpValue').value);
+  const min = parseFloat(document.getElementById('cpMin').value) || 0;
+  const max = parseFloat(document.getElementById('cpMax').value) || 0;
+  if (!code || isNaN(value)) return toast('Ranpli kòd ak valè.');
+  state.coupons.push({ id: nowTs(), code, type, value, minOrder: min, maxDiscount: max, active: true });
+  save(); renderAdminCoupons(); toast('Kipon ajoute!');
+}
+function renderAdminCoupons(){
+  const l = state.coupons || [];
+  document.getElementById('adminCouponsList').innerHTML = l.length
+    ? l.map(c => `<div class="box">
+      <div style="display:flex;justify-content:space-between"><strong>${esc(c.code)}</strong><span class="pill pill-g">${c.type === 'percent' ? c.value + '%' : fmt(c.value)}</span></div>
+      <div class="n">Min: ${fmt(c.minOrder)} | Max: ${fmt(c.maxDiscount)}</div>
+    </div>`).join('')
+    : '<div class="box">Poko gen kipon.</div>';
+}
+function renderAdminStats(){
+  const today = new Date().toLocaleDateString('fr-FR');
+  const todayOrders = state.orders.filter(o => o.date === today && o.status !== 'rejected');
+  const totalRev = todayOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+  const pending = state.orders.filter(o => o.status === 'pending').length;
+  const lowStock = state.products.filter(p => Number(p.stock || 0) <= 5 && Number(p.stock || 0) > 0).length;
+  const stats = document.getElementById('adminStats');
+  if (stats) stats.innerHTML = `
+    <div class="stat"><div class="num">${fmt(totalRev)}</div><div class="lbl">Vant jodi a</div></div>
+    <div class="stat"><div class="num">${todayOrders.length}</div><div class="lbl">Kòmand jodi a</div></div>
+    <div class="stat"><div class="num">${pending}</div><div class="lbl">Ap tann peman</div></div>
+    <div class="stat"><div class="num">${lowStock}</div><div class="lbl">Stòk ki ba</div></div>`;
+  const top = state.products.slice().sort((a,b)=>(b.sold||0)-(a.sold||0)).slice(0, 5);
+  document.getElementById('adminTopProducts').innerHTML = top.length
+    ? top.map(p => `<div class="box" style="display:flex;justify-content:space-between"><span>${esc(p.name)}</span><strong>${p.sold || 0} vann</strong></div>`).join('')
+    : '<div class="box">Poko gen done.</div>';
+  const low = state.products.filter(p => Number(p.stock || 0) <= 5);
+  document.getElementById('adminLowStock').innerHTML = low.length
+    ? low.map(p => `<div class="box" style="display:flex;justify-content:space-between"><span>${esc(p.name)}</span><strong style="color:#C62828">${p.stock} rete</strong></div>`).join('')
+    : '<div class="box">Tout stòk bon.</div>';
+}
+
+// DEMO
 function seedDemo(){
   if (state.products.length) return;
-  const demo = [
-    { id: 1001, name: 'Sac à dos Cat', price: 2000, oldPrice: 2800, cat: 'Sak', sizes: 'Unique', colors: 'Nwa', stock: 6, img: 'https://placehold.co/400x400/E9ECF3/5B6472?text=Sac+Cat', rating: 5, reviews: 12, sold: 30 },
-    { id: 1002, name: 'Ròb nwa ak blan', price: 1000, oldPrice: 1500, cat: 'Rad', sizes: 'S,M,L', colors: 'Nwa,Blan', stock: 3, img: 'https://placehold.co/400x400/E9ECF3/5B6472?text=Rob', rating: 4.8, reviews: 7, sold: 18 }
+  state.products = [
+    { id: 1001, name: 'Sac à dos Cat', price: 2000, oldPrice: 2800, cat: 'Sak', sizes: 'Unique', colors: 'Nwa', stock: 6, img: 'https://placehold.co/400x400/E9ECF3/5B6472?text=Sac+Cat', rating: 5, reviews: 12, sold: 30, active: true },
+    { id: 1002, name: 'Ròb nwa ak blan', price: 1000, oldPrice: 1500, cat: 'Rad', sizes: 'S,M,L', colors: 'Nwa,Blan', stock: 3, img: 'https://placehold.co/400x400/E9ECF3/5B6472?text=Rob', rating: 4.8, reviews: 7, sold: 18, active: true }
   ];
-  state.products = demo;
   save();
 }
 
-// ---------- 19. INISYALIZASYON ----------
+// INIT
 seedDemo();
-renderAllHome();
-updateBadges();
-renderRewards();
-
-if (state.loggedUser){
-  enterApp();
-} else {
-  document.getElementById('authScreen').classList.remove('hidden');
-  document.getElementById('appScreen').classList.add('hidden');
-}
+renderAllHome(); updateBadges(); renderRewards();
+if (state.loggedUser){ enterApp(); }
+else { document.getElementById('authScreen').classList.remove('hidden'); document.getElementById('appScreen').classList.add('hidden'); }
 </script>
 </body>
 </html>
